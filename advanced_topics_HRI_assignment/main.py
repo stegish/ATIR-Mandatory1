@@ -31,6 +31,11 @@ class Robot:
     mar_value = None
     expression_hint = None
 
+    # The speech thread's asyncio event loop, captured once it starts, so the
+    # main (pygame) thread can schedule coroutines like the proactive greeting on it.
+    event_loop = None
+    has_greeted = False
+
     def __init__(self):
         """Initialize all systems."""
         print("Initializing robot")
@@ -70,9 +75,30 @@ class Robot:
         if self.face_visible != self.last_face_visible:
             if self.face_visible:
                 print("👤 FACE DETECTED")
+                self.greetIfNewCustomer()
             else:
                 print("👤 FACE LOST")
+                # Allow a fresh greeting next time someone steps up to the counter
+                self.has_greeted = False
             self.last_face_visible = self.face_visible
+
+    def greetIfNewCustomer(self):
+        """Speak first when a customer arrives, instead of waiting to be spoken to."""
+        if self.has_greeted or not self.event_loop:
+            return
+        if self.robot_voice.is_speaking():
+            return
+        self.has_greeted = True
+        asyncio.run_coroutine_threadsafe(self.greetCustomer(), self.event_loop)
+
+    async def greetCustomer(self):
+        await self.llm_handler.send_prompt_streaming(
+            "[SYSTEM: A customer just walked up to the counter. Greet them and invite their order.]",
+            callback=self.handle_LLM_chunk,
+            final_callback=self.handle_LLM_complete,
+            add_to_history=False,
+            extra_context=self.build_expression_context()
+        )
 
     def build_expression_context(self):
         """Turn the current camera-derived expression hint into an ephemeral note for the LLM."""
@@ -89,6 +115,10 @@ class Robot:
     def start_speech_detection(self):
         """this method starts and runs the async voice activity detection in a separate thread"""  
         async def speech_loop():
+            # Capture this thread's running loop so the main thread can schedule
+            # coroutines on it (e.g. the proactive greeting).
+            self.event_loop = asyncio.get_running_loop()
+
             speech_handler = self.speech_detection
 
             if not speech_handler.start():

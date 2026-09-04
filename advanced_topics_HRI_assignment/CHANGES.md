@@ -66,3 +66,25 @@ and how*, not the robot's visual expression. Adding real visual emotion states w
 need new sprite frames.
 
 **Files:** `face_detector.py`, `llm_handler.py`, `main.py`
+
+---
+
+## 3. Robot speaks first (proactive greeting on face detection)
+
+**Problem:** The robot only ever responded after the human finished speaking. It
+never initiated -- a customer had to know to talk first.
+
+**Change:** `updateFaceRecognitionInfo()` in `main.py` now detects the
+not-visible -> visible transition (a customer stepping up) and calls
+`greetIfNewCustomer()`, which triggers a greeting. `has_greeted` resets to `False`
+when the face is lost again, so a new customer gets greeted too. Guarded so it won't
+fire again mid-conversation or while the robot is already talking.
+
+Implementation note: `greetIfNewCustomer()` runs on the main (pygame) thread, but the
+LLM call has to happen on the speech thread's asyncio event loop. `start_speech_detection()`
+now captures that loop into `self.event_loop` as soon as it starts, so the greeting can
+be scheduled onto it via `asyncio.run_coroutine_threadsafe()`.
+
+**Files:** `main.py`
+
+*(Superseded by #4 below -- the greeting is no longer an LLM call.)*
