@@ -215,7 +215,7 @@ class AsyncLLMHandler:
                 "model": self.model_name,
                 "messages": messages,
                 "temperature": 0.7,
-                "max_tokens": 600,
+                "max_tokens": 150,
                 "reasoning_effort": "none",
                 "stream": False,
                 "stop": ["\nUser:", "\nHuman:", "\nAssistant:", "\nRobot:", "User:", "Human:", "Assistant:", "Robot:"]
@@ -325,7 +325,7 @@ class AsyncLLMHandler:
                 "model": self.model_name,
                 "messages": messages,
                 "temperature": 0.7,
-                "max_tokens": 600,
+                "max_tokens": 150,
                 "reasoning_effort": "none",
                 "stream": True,
                 "stop": ["\nUser:", "\nHuman:", "\nAssistant:", "\nRobot:", "User:", "Human:", "Assistant:", "Robot:"]

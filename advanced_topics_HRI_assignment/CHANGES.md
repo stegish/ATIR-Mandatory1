@@ -147,3 +147,18 @@ generate) was being thrown away instead of used to start speaking sooner.
   each new turn, in case anything was left over from a prior interrupted turn.
 
 **Files:** `main.py`
+
+---
+
+## 6. Shorter `max_tokens` (faster generation)
+
+**Problem:** `max_tokens` was 600, sized for a general chatty assistant. This persona
+is instructed to reply in 1-2 sentences (see #1) and speech output makes long replies
+actively worse, not better -- but the model could still generate up to 600 tokens
+before stopping, adding latency for no benefit.
+
+**Change:** Lowered `max_tokens` from `600` to `150` in both `send_prompt()` and
+`send_prompt_streaming()` payloads in `llm_handler.py`. Still enough headroom for a
+couple of sentences plus an order confirmation, but caps worst-case generation time.
+
+**Files:** `llm_handler.py`
