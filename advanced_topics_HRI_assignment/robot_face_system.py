@@ -6,13 +6,24 @@ from dataclasses import dataclass
 from typing import List, Dict
 from enum import Enum
 
-# Animation state enumeration
+# Animation state enumeration -- governs which sprite animation is running (mouth
+# movement, blinking, etc). Independent of RobotExpression below.
 class RobotState(Enum):
     IDLE = "idle"
     SPEAKING = "speaking"
     BLINKING = "blinking"
     LISTENING = "listening"
-    PLAYFUL = "playful"  # brief tongue-out face shown right after an order is confirmed
+
+# Emotional expression -- an overlay drawn on top of whatever RobotState animation is
+# running, chosen by the LLM per reply (see main.py's EXPRESSION_TAG_RE / CHANGES.md
+# "LLM-driven expressions"). Kept separate from RobotState so the mouth can keep
+# animating talk/listen/idle while still showing e.g. a happy or surprised look.
+class RobotExpression(Enum):
+    NEUTRAL = "neutral"
+    HAPPY = "happy"
+    APOLOGETIC = "apologetic"
+    SURPRISED = "surprised"
+    PLAYFUL = "playful"  # tongue-out
 
 @dataclass
 class AnimationSequence:
@@ -47,6 +58,7 @@ class RobotFace:
         
         # Animation system
         self.current_state = RobotState.IDLE
+        self.current_expression = RobotExpression.NEUTRAL
         self.current_animation = None
         self.animation_frame = 0
         self.last_frame_time = time.time()
@@ -158,9 +170,6 @@ class RobotFace:
 
             # Speaking - smooth sequential animation, slower speed
             "listening": AnimationSequence("listening", [48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 59], 0.2, True, 5),
-
-            # Playful - static base frame; the tongue itself is drawn on top in draw()
-            "playful": AnimationSequence("playful", [1], float('inf'), False, 8),
         }
         
         return animations
@@ -313,10 +322,28 @@ class RobotFace:
             # Blinks will be interrupted
             self.start_animation("listening", force=False)
             print("started listening ani")
-        elif new_state == RobotState.PLAYFUL:
-            # Order just confirmed -- show the tongue-out face immediately
-            self.start_animation("playful", force=True)
-            print("started playful ani")
+
+    def set_expression(self, expression: RobotExpression):
+        """
+        Change the emotional overlay drawn on top of whatever animation is running.
+        Unlike set_state(), this doesn't touch the sprite animation -- the mouth
+        keeps talking/idling/listening as normal, just with this overlay on top.
+        """
+        if expression == self.current_expression:
+            return
+        self.current_expression = expression
+        self._needs_redraw = True
+
+    def draw_expression_overlay(self, mouth_rect, eye_rect):
+        """Draw whatever accent the current expression calls for, if any."""
+        if self.current_expression == RobotExpression.PLAYFUL:
+            self.draw_tongue(mouth_rect)
+        elif self.current_expression == RobotExpression.HAPPY:
+            self.draw_mouth_curve(mouth_rect, smile=True, color=(255, 205, 60))
+        elif self.current_expression == RobotExpression.APOLOGETIC:
+            self.draw_mouth_curve(mouth_rect, smile=False, color=(90, 160, 255))
+        elif self.current_expression == RobotExpression.SURPRISED:
+            self.draw_surprise_rings(eye_rect, color=(180, 230, 255))
 
     def draw_tongue(self, mouth_rect):
         """
@@ -342,6 +369,34 @@ class RobotFace:
             (tongue_rect.centerx, tongue_rect.bottom - 4),
             max(2, tongue_width // 10)
         )
+
+    def draw_mouth_curve(self, mouth_rect, smile: bool, color, width: int = 5):
+        """
+        Draw a simple smile (curls up at the ends, dips in the middle) or frown
+        (curls down at the ends, peaks in the middle) accent below the mouth sprite.
+        No sprite art exists for these expressions, so this is a plain parabola
+        sampled as a polyline, positioned like a chin accent under the existing
+        abstract mouth sprite.
+        """
+        baseline_y = mouth_rect.bottom + 6
+        span = max(20, int(mouth_rect.width * 0.5))
+        depth = max(8, int(mouth_rect.height * 0.35)) * (1 if smile else -1)
+
+        left_x = mouth_rect.centerx - span // 2
+        points = []
+        steps = 10
+        for i in range(steps + 1):
+            t = i / steps
+            x = left_x + t * span
+            y = baseline_y + depth * (1 - (2 * t - 1) ** 2)
+            points.append((x, y))
+
+        pygame.draw.lines(self.screen, color, False, points, width)
+
+    def draw_surprise_rings(self, eye_rect, color, width: int = 4, padding: int = 18):
+        """Draw a wide-eyed highlight ring around the eyes for a surprised look."""
+        ring_rect = eye_rect.inflate(padding * 2, padding * 2)
+        pygame.draw.ellipse(self.screen, color, ring_rect, width)
 
     def draw(self):
         """Draw the current robot face with independent eye movement"""
@@ -399,8 +454,7 @@ class RobotFace:
             self.screen.blit(current_mouth_sprite, mouth_rect)
             self.screen.blit(current_eye_sprite, eye_rect)
 
-            if self.current_state == RobotState.PLAYFUL:
-                self.draw_tongue(mouth_rect)
+            self.draw_expression_overlay(mouth_rect, eye_rect)
 
         pygame.display.flip()
         self._needs_redraw = False

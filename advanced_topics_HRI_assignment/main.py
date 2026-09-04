@@ -8,7 +8,7 @@ import random
 import re
 import time
 import sys
-from robot_face_system import RobotFace, RobotState
+from robot_face_system import RobotFace, RobotState, RobotExpression
 from face_detector import FaceDetector
 from speech_handler import SpeechDetector
 from voice_handler import RobotVoice
@@ -27,13 +27,18 @@ GREETING_LINES = [
 # mid-abbreviation) -- see CHANGES.md ("Streaming sentence-by-sentence TTS").
 SENTENCE_END_RE = re.compile(r'[.!?]+\s+')
 
-# Silent signal the LLM includes in its reply (never spoken -- stripped before TTS)
-# right after it confirms a finished order. See CHANGES.md ("Tongue-out face on
-# order completion").
-ORDER_COMPLETE_MARKER = "[ORDER_COMPLETE]"
+# Silent tag the LLM prefixes each reply with (never spoken -- stripped before TTS),
+# choosing which expression the face should show while that reply is spoken. See
+# CHANGES.md ("LLM-driven expressions").
+EXPRESSION_TAG_RE = re.compile(r'^\s*\[(NEUTRAL|HAPPY|APOLOGETIC|SURPRISED|PLAYFUL)\]\s*', re.IGNORECASE)
 
-# How long the playful tongue-out face stays up after the order confirmation is spoken.
-PLAYFUL_FACE_SECONDS = 3.0
+EXPRESSION_BY_NAME = {
+    "NEUTRAL": RobotExpression.NEUTRAL,
+    "HAPPY": RobotExpression.HAPPY,
+    "APOLOGETIC": RobotExpression.APOLOGETIC,
+    "SURPRISED": RobotExpression.SURPRISED,
+    "PLAYFUL": RobotExpression.PLAYFUL,
+}
 
 
 class Robot:
@@ -61,11 +66,10 @@ class Robot:
     stream_buffer = ""
     turn_speech_started = False
 
-    # Set when the current turn's reply included ORDER_COMPLETE_MARKER; consumed once
-    # that reply finishes speaking to trigger the playful face. playful_until is a
-    # timestamp (time.time()) until which the face loop shows RobotState.PLAYFUL.
-    order_completed_pending = False
-    playful_until = 0.0
+    # Whether this turn's leading expression tag has already been parsed out of
+    # stream_buffer (or confirmed absent), so handle_LLM_chunk stops checking once
+    # it's known -- see resolveExpressionTag().
+    expression_tag_resolved = False
 
     def __init__(self):
         """Initialize all systems."""
@@ -128,6 +132,7 @@ class Robot:
         # Record it in the LLM's own history so it knows it already greeted and
         # doesn't re-introduce itself when the customer's first utterance comes in.
         self.llm_handler._add_to_history("[customer walked up to the counter]", greeting)
+        self.robot_face.set_expression(RobotExpression.HAPPY)  # a welcome is a happy moment
         self.makeTheRobotSay(greeting)
 
     def build_expression_context(self):
@@ -166,7 +171,7 @@ class Robot:
     def handle_LLM_chunk(self, chunk: str):
         print(chunk, end='', flush=True)
         self.stream_buffer += chunk
-        self.consumeOrderCompleteMarker()
+        self.resolveExpressionTag()
 
         # Flush every sentence that's already complete; keep any trailing partial
         # sentence in the buffer until either more text or the final callback arrives.
@@ -181,7 +186,7 @@ class Robot:
 
     def handle_LLM_complete(self, response: LLMResponse):
         print(f"\nComplete response received: {response.content}")
-        self.consumeOrderCompleteMarker()  # defensive: catch it if it lands in the final tail
+        self.resolveExpressionTag()  # defensive: catch it if the whole reply was one tiny chunk
         # Speak whatever's left in the buffer -- e.g. a final sentence with no
         # trailing space, or the whole reply if it never matched a sentence break.
         remaining = self.stream_buffer.strip()
@@ -190,16 +195,28 @@ class Robot:
         if response.success and remaining:
             self.speakStreamedText(remaining)
 
-    def consumeOrderCompleteMarker(self):
+    def resolveExpressionTag(self):
         """
-        Strip ORDER_COMPLETE_MARKER out of the streamed buffer (so it's never spoken)
-        and remember that this turn's reply just confirmed a finished order. The
-        playful face itself fires later, once that reply finishes speaking -- see
-        handleRobotVoiceEnded().
+        Look for the leading expression tag (e.g. "[HAPPY]") at the start of the
+        streamed buffer, strip it out so it's never spoken, and apply it to the face
+        immediately -- before the first word of the reply is even spoken. Only tries
+        once per turn: as soon as the buffer has content that isn't the start of a
+        tag, it's resolved as "no tag" and left alone from then on.
         """
-        if ORDER_COMPLETE_MARKER in self.stream_buffer:
-            self.stream_buffer = self.stream_buffer.replace(ORDER_COMPLETE_MARKER, "")
-            self.order_completed_pending = True
+        if self.expression_tag_resolved or not self.stream_buffer:
+            return
+        if not self.stream_buffer.startswith('['):
+            self.expression_tag_resolved = True
+            return
+        match = EXPRESSION_TAG_RE.match(self.stream_buffer)
+        if match:
+            self.stream_buffer = self.stream_buffer[match.end():]
+            self.expression_tag_resolved = True
+            self.applyExpression(match.group(1).upper())
+
+    def applyExpression(self, name: str):
+        expression = EXPRESSION_BY_NAME.get(name, RobotExpression.NEUTRAL)
+        self.robot_face.set_expression(expression)
 
     def speakStreamedText(self, text: str):
         """
@@ -218,9 +235,8 @@ class Robot:
     def handleRobotVoiceEnded(self):
         print("\n unpausing speech recognition \n")
         self.speech_detection.pause_voice_detection(False)
-        if self.order_completed_pending:
-            self.order_completed_pending = False
-            self.playful_until = time.time() + PLAYFUL_FACE_SECONDS
+        # This reply's expression only applies while it's being spoken.
+        self.robot_face.set_expression(RobotExpression.NEUTRAL)
 
     def handleRobotVoiceStarted(self, text):
         # Pause transcription so the robot does not transcribe itself.
@@ -230,11 +246,13 @@ class Robot:
     def handleRobotVoiceInterrupted(self):
         print("\n unpausing speech recognition after interruption \n")
         self.speech_detection.pause_voice_detection(False)
+        self.robot_face.set_expression(RobotExpression.NEUTRAL)
 
     def processWithLLM(self, utterance):
         self.stream_buffer = ""
         self.turn_speech_started = False
-        self.order_completed_pending = False
+        self.expression_tag_resolved = False
+        self.robot_face.set_expression(RobotExpression.NEUTRAL)  # clear any leftover expression while it thinks
         asyncio.get_event_loop().create_task(self.llm_handler.send_prompt_streaming(
             utterance,
             callback=self.handle_LLM_chunk,
@@ -253,9 +271,7 @@ class Robot:
     def reactWithRobotFace(self):
         self.robot_face.loop()
 
-        if time.time() < self.playful_until:
-            self.robot_face.set_state(RobotState.PLAYFUL)
-        elif self.robot_voice.is_speaking():
+        if self.robot_voice.is_speaking():
             self.robot_face.set_state(RobotState.SPEAKING)
         else:
             self.robot_face.set_state(RobotState.IDLE)

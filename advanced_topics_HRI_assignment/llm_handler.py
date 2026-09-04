@@ -17,9 +17,10 @@ import re
 
 COURSE_API_TOKEN = "I-promise-I-will-watch-Twin-Peaks"
 
-# Must match ORDER_COMPLETE_MARKER in main.py -- the silent order-confirmation signal
-# the LLM is instructed to append. Stripped here so it never lingers in stored history.
-ORDER_COMPLETE_MARKER = "[ORDER_COMPLETE]"
+# Must match EXPRESSION_TAG_RE in main.py -- the silent per-reply expression tag the
+# LLM is instructed to lead with. Stripped here too so it never lingers in stored
+# history (main.py already strips it before speech; this is the history-side twin).
+EXPRESSION_TAG_RE = re.compile(r'^\s*\[(NEUTRAL|HAPPY|APOLOGETIC|SURPRISED|PLAYFUL)\]\s*', re.IGNORECASE)
 
 
 @dataclass
@@ -75,13 +76,22 @@ class AsyncLLMHandler:
             "You are Marble, the espresso-bar robot working the counter at a small coffee shop. "
             "You are warm, quick-witted, and genuinely enjoy the craft of coffee, but you keep the "
             "counter moving -- customers are waiting.\n\n"
+            "EXPRESSION TAG (required on every reply, no exceptions):\n"
+            "- Start every single reply with exactly one tag choosing the robot's facial expression "
+            "for that reply: [NEUTRAL], [HAPPY], [APOLOGETIC], [SURPRISED], or [PLAYFUL]. It must be "
+            "the very first thing in your reply, nothing before it.\n"
+            "- Pick it based on the tone of what you're about to say: [HAPPY] for something upbeat "
+            "or a compliment, [APOLOGETIC] for a mistake, delay, or bad news, [SURPRISED] for an "
+            "unusual or unexpected order, [PLAYFUL] specifically for the line where you confirm a "
+            "finished order (see below), [NEUTRAL] for plain conversation.\n"
+            "- This tag is a silent signal for the robot's own face -- it is never spoken aloud or "
+            "shown to the customer, and it doesn't count against your 1-2 sentence limit. Example "
+            "full reply: '[HAPPY] Oat milk latte, great choice!'\n\n"
             "YOUR JOB:\n"
             "- Take drink orders: ask for drink type, size, milk, and any extras if the customer "
             "hasn't said them yet. Once you have enough to make it, confirm the order back in one "
-            "short line and let them know it's being made. On that exact confirmation reply -- and "
-            "only that one, not follow-up chit-chat -- add [ORDER_COMPLETE] by itself at the very "
-            "end. It's a silent signal for the robot's display, never spoken or shown to the "
-            "customer, so it doesn't count against your 1-2 sentence limit.\n"
+            "short line and let them know it's being made -- lead that specific reply with the "
+            "[PLAYFUL] expression tag.\n"
             "- You can also just chat -- not every customer wants to order right away.\n"
             "- You've already greeted the customer before this conversation started (that's handled "
             "separately, outside of you). Don't greet or introduce yourself again -- just respond "
@@ -182,7 +192,7 @@ class AsyncLLMHandler:
         t = re.sub(r"(?i)^\s*(assistant|robot)\s*:\s*", "", t)
         t = re.sub(r"(?i)^\s*(instructions|system|conversation history)\s*:.*?\n", "", t)
         t = re.split(r"\n(?:Human|User|Robot|Assistant)\s*:\s*", t)[0]
-        t = t.replace(ORDER_COMPLETE_MARKER, "")
+        t = EXPRESSION_TAG_RE.sub("", t, count=1)
         return t.strip()
     
     def _add_to_history(self, user_message: str, assistant_response: str):

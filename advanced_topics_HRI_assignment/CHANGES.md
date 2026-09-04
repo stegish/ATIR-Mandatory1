@@ -234,3 +234,58 @@ tongue color/size/shape are the literals at the top of `draw_tongue()` in
 `robot_face_system.py`.
 
 **Files:** `main.py`, `llm_handler.py`, `robot_face_system.py`
+
+*(Generalized by #10 below -- `ORDER_COMPLETE_MARKER` and `RobotState.PLAYFUL` no
+longer exist; `draw_tongue()` itself is reused, just triggered by the general
+expression-tag system instead of a dedicated marker.)*
+
+---
+
+## 10. LLM-driven expressions (generalizes #9)
+
+**Problem:** The tongue-out face from #9 was a one-off special case -- only order
+completion could change the face, hardcoded by main.py's own logic. The face wasn't
+actually controlled by the LLM at all, and there was no way for the robot's
+expression to reflect the tone of what it's saying more generally.
+
+**Change:** Replaced the single-purpose `ORDER_COMPLETE_MARKER` mechanism with a
+general per-reply expression tag, and made expression fully independent of the
+animation state machine so the mouth can keep talking/idling normally while a
+different expression is layered on top:
+
+- **`robot_face_system.py`:** split "state" and "expression" into two independent
+  concepts. `RobotState` goes back to its original 4 values (`IDLE`/`SPEAKING`/
+  `BLINKING`/`LISTENING`) and still governs which sprite animation plays. A new
+  `RobotExpression` enum (`NEUTRAL`/`HAPPY`/`APOLOGETIC`/`SURPRISED`/`PLAYFUL`) is a
+  separate overlay drawn on top via `RobotFace.set_expression()` +
+  `draw_expression_overlay()`, called every frame regardless of what `RobotState` is
+  doing. `PLAYFUL` reuses the tongue from #9 (`draw_tongue()`); `HAPPY` and
+  `APOLOGETIC` are drawn with `draw_mouth_curve()` -- a simple parabola polyline
+  under the mouth sprite, curling up (smile) or down (frown); `SURPRISED` is
+  `draw_surprise_rings()`, a wide-eyed highlight ring around the eyes. All plain
+  pygame primitives, since none of these have sprite art either.
+- **`llm_handler.py`:** the system prompt now has an `EXPRESSION TAG` section (placed
+  right after the persona intro, before anything else) requiring *every* reply to
+  start with exactly one tag -- `[NEUTRAL]`, `[HAPPY]`, `[APOLOGETIC]`, `[SURPRISED]`,
+  or `[PLAYFUL]` -- chosen by the tone of that specific reply (`[PLAYFUL]` is reserved
+  for the order-confirmation line specifically, same as #9). `_sanitize_assistant()`
+  strips a leading tag from text before it's stored into history.
+- **`main.py`:** `EXPRESSION_TAG_RE` matches the tag at the very start of
+  `stream_buffer`. `resolveExpressionTag()` runs on every incoming chunk (via
+  `handle_LLM_chunk`) until the tag is found and stripped (or the buffer's first
+  character isn't `[`, meaning there's no tag this turn) -- applied via
+  `applyExpression()` immediately, before the first word is even spoken, so the
+  expression is live for the whole reply. `processWithLLM()` resets to `NEUTRAL` the
+  moment a new turn starts (clearing whatever the previous reply left showing), and
+  `handleRobotVoiceEnded()`/`handleRobotVoiceInterrupted()` reset back to `NEUTRAL`
+  once that reply finishes (or is cut off) speaking -- so each reply's expression only
+  shows while it's actually being said. The canned greeting (#4) also sets `HAPPY`
+  directly, no LLM call needed for that one.
+
+**Tuning:** curve/ring colors and sizes are the literals inside `draw_mouth_curve()` /
+`draw_surprise_rings()` / `draw_tongue()` in `robot_face_system.py`. Add more
+expressions by extending `RobotExpression`, `EXPRESSION_TAG_RE` /
+`EXPRESSION_BY_NAME` in `main.py`, the mirrored regex in `llm_handler.py`, the prompt
+list, and a new branch in `draw_expression_overlay()`.
+
+**Files:** `main.py`, `llm_handler.py`, `robot_face_system.py`
