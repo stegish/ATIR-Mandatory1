@@ -195,3 +195,42 @@ on disk, just no longer tracked.
 
 **Files:** `.gitignore` (new), removes tracking of
 `advanced_topics_HRI_assignment/__pycache__/*`, `advanced_topics_HRI_assignment/.DS_Store`
+
+---
+
+## 9. Tongue-out face on order completion
+
+**Problem:** No feedback marked the moment an order was actually finalized -- the
+robot just kept its normal idle/speaking face throughout.
+
+**Change:**
+- **Signal from the LLM, without speaking it:** the system prompt (`llm_handler.py`)
+  now tells the model that, on the exact reply where it confirms a finished order
+  (and only that reply), it should append `[ORDER_COMPLETE]` by itself at the very
+  end -- described as a silent signal, never spoken to the customer. `main.py`'s
+  `consumeOrderCompleteMarker()` strips that literal string out of `stream_buffer`
+  the moment it appears (checked in `handle_LLM_chunk`, with a defensive re-check in
+  `handle_LLM_complete`), so it's never sent to the TTS voice, and sets
+  `order_completed_pending = True`. `_sanitize_assistant()` in `llm_handler.py` also
+  strips it from the text stored into conversation history, so it doesn't linger
+  there across turns either.
+- **Timing:** the face doesn't flip the instant the marker is seen (that could be
+  mid-sentence, before the confirmation has even been spoken) -- it fires in
+  `handleRobotVoiceEnded()`, once the whole confirmation reply has finished playing,
+  via a `playful_until` timestamp (`PLAYFUL_FACE_SECONDS = 3.0`).
+  `reactWithRobotFace()` checks that window before its normal speaking/idle logic, so
+  the playful face has priority for those 3 seconds without fighting the per-frame
+  state updates.
+- **The face itself:** there's no sprite art for a tongue-out expression (the sprite
+  sheets only cover blink/talk/listen frames), so `robot_face_system.py` draws one
+  directly with pygame primitives instead of needing new image assets. Added
+  `RobotState.PLAYFUL`, a static `"playful"` animation entry (reuses the idle base
+  frame), and `RobotFace.draw_tongue()`, called from `draw()` when in that state: a
+  rounded-rectangle "tongue" in pink, with a thin darker center line for texture,
+  positioned hanging below the mouth sprite.
+
+**Tuning:** `PLAYFUL_FACE_SECONDS` in `main.py` controls how long the face holds;
+tongue color/size/shape are the literals at the top of `draw_tongue()` in
+`robot_face_system.py`.
+
+**Files:** `main.py`, `llm_handler.py`, `robot_face_system.py`

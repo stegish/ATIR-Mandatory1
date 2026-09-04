@@ -27,6 +27,14 @@ GREETING_LINES = [
 # mid-abbreviation) -- see CHANGES.md ("Streaming sentence-by-sentence TTS").
 SENTENCE_END_RE = re.compile(r'[.!?]+\s+')
 
+# Silent signal the LLM includes in its reply (never spoken -- stripped before TTS)
+# right after it confirms a finished order. See CHANGES.md ("Tongue-out face on
+# order completion").
+ORDER_COMPLETE_MARKER = "[ORDER_COMPLETE]"
+
+# How long the playful tongue-out face stays up after the order confirmation is spoken.
+PLAYFUL_FACE_SECONDS = 3.0
+
 
 class Robot:
     """Manages robot state and responses"""
@@ -52,6 +60,12 @@ class Robot:
     # mic has already been gated for this turn -- see "Streaming sentence-by-sentence TTS".
     stream_buffer = ""
     turn_speech_started = False
+
+    # Set when the current turn's reply included ORDER_COMPLETE_MARKER; consumed once
+    # that reply finishes speaking to trigger the playful face. playful_until is a
+    # timestamp (time.time()) until which the face loop shows RobotState.PLAYFUL.
+    order_completed_pending = False
+    playful_until = 0.0
 
     def __init__(self):
         """Initialize all systems."""
@@ -152,6 +166,7 @@ class Robot:
     def handle_LLM_chunk(self, chunk: str):
         print(chunk, end='', flush=True)
         self.stream_buffer += chunk
+        self.consumeOrderCompleteMarker()
 
         # Flush every sentence that's already complete; keep any trailing partial
         # sentence in the buffer until either more text or the final callback arrives.
@@ -166,6 +181,7 @@ class Robot:
 
     def handle_LLM_complete(self, response: LLMResponse):
         print(f"\nComplete response received: {response.content}")
+        self.consumeOrderCompleteMarker()  # defensive: catch it if it lands in the final tail
         # Speak whatever's left in the buffer -- e.g. a final sentence with no
         # trailing space, or the whole reply if it never matched a sentence break.
         remaining = self.stream_buffer.strip()
@@ -173,6 +189,17 @@ class Robot:
         self.turn_speech_started = False
         if response.success and remaining:
             self.speakStreamedText(remaining)
+
+    def consumeOrderCompleteMarker(self):
+        """
+        Strip ORDER_COMPLETE_MARKER out of the streamed buffer (so it's never spoken)
+        and remember that this turn's reply just confirmed a finished order. The
+        playful face itself fires later, once that reply finishes speaking -- see
+        handleRobotVoiceEnded().
+        """
+        if ORDER_COMPLETE_MARKER in self.stream_buffer:
+            self.stream_buffer = self.stream_buffer.replace(ORDER_COMPLETE_MARKER, "")
+            self.order_completed_pending = True
 
     def speakStreamedText(self, text: str):
         """
@@ -191,6 +218,9 @@ class Robot:
     def handleRobotVoiceEnded(self):
         print("\n unpausing speech recognition \n")
         self.speech_detection.pause_voice_detection(False)
+        if self.order_completed_pending:
+            self.order_completed_pending = False
+            self.playful_until = time.time() + PLAYFUL_FACE_SECONDS
 
     def handleRobotVoiceStarted(self, text):
         # Pause transcription so the robot does not transcribe itself.
@@ -204,6 +234,7 @@ class Robot:
     def processWithLLM(self, utterance):
         self.stream_buffer = ""
         self.turn_speech_started = False
+        self.order_completed_pending = False
         asyncio.get_event_loop().create_task(self.llm_handler.send_prompt_streaming(
             utterance,
             callback=self.handle_LLM_chunk,
@@ -221,8 +252,10 @@ class Robot:
 
     def reactWithRobotFace(self):
         self.robot_face.loop()
-        
-        if self.robot_voice.is_speaking():
+
+        if time.time() < self.playful_until:
+            self.robot_face.set_state(RobotState.PLAYFUL)
+        elif self.robot_voice.is_speaking():
             self.robot_face.set_state(RobotState.SPEAKING)
         else:
             self.robot_face.set_state(RobotState.IDLE)

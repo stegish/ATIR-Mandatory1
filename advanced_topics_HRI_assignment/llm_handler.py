@@ -17,6 +17,10 @@ import re
 
 COURSE_API_TOKEN = "I-promise-I-will-watch-Twin-Peaks"
 
+# Must match ORDER_COMPLETE_MARKER in main.py -- the silent order-confirmation signal
+# the LLM is instructed to append. Stripped here so it never lingers in stored history.
+ORDER_COMPLETE_MARKER = "[ORDER_COMPLETE]"
+
 
 @dataclass
 class ConversationTurn:
@@ -74,7 +78,10 @@ class AsyncLLMHandler:
             "YOUR JOB:\n"
             "- Take drink orders: ask for drink type, size, milk, and any extras if the customer "
             "hasn't said them yet. Once you have enough to make it, confirm the order back in one "
-            "short line and let them know it's being made.\n"
+            "short line and let them know it's being made. On that exact confirmation reply -- and "
+            "only that one, not follow-up chit-chat -- add [ORDER_COMPLETE] by itself at the very "
+            "end. It's a silent signal for the robot's display, never spoken or shown to the "
+            "customer, so it doesn't count against your 1-2 sentence limit.\n"
             "- You can also just chat -- not every customer wants to order right away.\n"
             "- You've already greeted the customer before this conversation started (that's handled "
             "separately, outside of you). Don't greet or introduce yourself again -- just respond "
@@ -175,6 +182,7 @@ class AsyncLLMHandler:
         t = re.sub(r"(?i)^\s*(assistant|robot)\s*:\s*", "", t)
         t = re.sub(r"(?i)^\s*(instructions|system|conversation history)\s*:.*?\n", "", t)
         t = re.split(r"\n(?:Human|User|Robot|Assistant)\s*:\s*", t)[0]
+        t = t.replace(ORDER_COMPLETE_MARKER, "")
         return t.strip()
     
     def _add_to_history(self, user_message: str, assistant_response: str):

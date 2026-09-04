@@ -12,6 +12,7 @@ class RobotState(Enum):
     SPEAKING = "speaking"
     BLINKING = "blinking"
     LISTENING = "listening"
+    PLAYFUL = "playful"  # brief tongue-out face shown right after an order is confirmed
 
 @dataclass
 class AnimationSequence:
@@ -157,6 +158,9 @@ class RobotFace:
 
             # Speaking - smooth sequential animation, slower speed
             "listening": AnimationSequence("listening", [48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 59], 0.2, True, 5),
+
+            # Playful - static base frame; the tongue itself is drawn on top in draw()
+            "playful": AnimationSequence("playful", [1], float('inf'), False, 8),
         }
         
         return animations
@@ -309,7 +313,36 @@ class RobotFace:
             # Blinks will be interrupted
             self.start_animation("listening", force=False)
             print("started listening ani")
-    
+        elif new_state == RobotState.PLAYFUL:
+            # Order just confirmed -- show the tongue-out face immediately
+            self.start_animation("playful", force=True)
+            print("started playful ani")
+
+    def draw_tongue(self, mouth_rect):
+        """
+        Draw a playful tongue sticking out below the mouth. There's no sprite art
+        for this expression, so it's drawn directly with pygame primitives instead
+        of needing new sprite frames.
+        """
+        tongue_width = max(10, int(mouth_rect.width * 0.35))
+        tongue_height = max(14, int(mouth_rect.height * 1.1))
+
+        tongue_rect = pygame.Rect(0, 0, tongue_width, tongue_height)
+        tongue_rect.centerx = mouth_rect.centerx
+        tongue_rect.top = mouth_rect.centery
+
+        pygame.draw.rect(
+            self.screen, (255, 70, 160), tongue_rect,
+            border_radius=tongue_width // 2
+        )
+        # Center crease for a bit of texture
+        pygame.draw.line(
+            self.screen, (200, 30, 110),
+            (tongue_rect.centerx, tongue_rect.top + 4),
+            (tongue_rect.centerx, tongue_rect.bottom - 4),
+            max(2, tongue_width // 10)
+        )
+
     def draw(self):
         """Draw the current robot face with independent eye movement"""
         self.screen.fill((0, 0, 0))
@@ -365,7 +398,10 @@ class RobotFace:
             # Draw mouth first, then eyes on top
             self.screen.blit(current_mouth_sprite, mouth_rect)
             self.screen.blit(current_eye_sprite, eye_rect)
-        
+
+            if self.current_state == RobotState.PLAYFUL:
+                self.draw_tongue(mouth_rect)
+
         pygame.display.flip()
         self._needs_redraw = False
     
