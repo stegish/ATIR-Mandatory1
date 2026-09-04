@@ -4,6 +4,7 @@ Virtual Robot Face with MAR Detection and FAST Speech Recognition
 Ultra-fast streaming speech recognition with real-time transcription feedback.
 """
 import asyncio
+import random
 import time
 import sys
 from robot_face_system import RobotFace, RobotState
@@ -12,6 +13,14 @@ from speech_handler import SpeechDetector
 from voice_handler import RobotVoice
 from llm_handler import AsyncLLMHandler, LLMResponse
 import threading
+
+# Fixed opening lines spoken the instant a customer is seen, with zero LLM round-trip.
+# See CHANGES.md ("Instant canned greeting") for why this is hardcoded instead of generated.
+GREETING_LINES = [
+    "Hey there, welcome in! What can I get started for you?",
+    "Hi! What can I make you today?"
+]
+
 
 class Robot:
     """Manages robot state and responses"""
@@ -31,9 +40,6 @@ class Robot:
     mar_value = None
     expression_hint = None
 
-    # The speech thread's asyncio event loop, captured once it starts, so the
-    # main (pygame) thread can schedule coroutines like the proactive greeting on it.
-    event_loop = None
     has_greeted = False
 
     def __init__(self):
@@ -83,22 +89,21 @@ class Robot:
             self.last_face_visible = self.face_visible
 
     def greetIfNewCustomer(self):
-        """Speak first when a customer arrives, instead of waiting to be spoken to."""
-        if self.has_greeted or not self.event_loop:
+        """
+        Speak first when a customer arrives, instead of waiting to be spoken to.
+        Uses a fixed canned line rather than an LLM call -- see CHANGES.md
+        ("Instant canned greeting") for why.
+        """
+        if self.has_greeted:
             return
         if self.robot_voice.is_speaking():
             return
         self.has_greeted = True
-        asyncio.run_coroutine_threadsafe(self.greetCustomer(), self.event_loop)
-
-    async def greetCustomer(self):
-        await self.llm_handler.send_prompt_streaming(
-            "[SYSTEM: A customer just walked up to the counter. Greet them and invite their order.]",
-            callback=self.handle_LLM_chunk,
-            final_callback=self.handle_LLM_complete,
-            add_to_history=False,
-            extra_context=self.build_expression_context()
-        )
+        greeting = random.choice(GREETING_LINES)
+        # Record it in the LLM's own history so it knows it already greeted and
+        # doesn't re-introduce itself when the customer's first utterance comes in.
+        self.llm_handler._add_to_history("[customer walked up to the counter]", greeting)
+        self.makeTheRobotSay(greeting)
 
     def build_expression_context(self):
         """Turn the current camera-derived expression hint into an ephemeral note for the LLM."""
@@ -115,10 +120,6 @@ class Robot:
     def start_speech_detection(self):
         """this method starts and runs the async voice activity detection in a separate thread"""  
         async def speech_loop():
-            # Capture this thread's running loop so the main thread can schedule
-            # coroutines on it (e.g. the proactive greeting).
-            self.event_loop = asyncio.get_running_loop()
-
             speech_handler = self.speech_detection
 
             if not speech_handler.start():

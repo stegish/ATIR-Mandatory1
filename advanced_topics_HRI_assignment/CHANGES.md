@@ -88,3 +88,26 @@ be scheduled onto it via `asyncio.run_coroutine_threadsafe()`.
 **Files:** `main.py`
 
 *(Superseded by #4 below -- the greeting is no longer an LLM call.)*
+
+---
+
+## 4. Instant canned greeting (replaces LLM-generated greeting)
+
+**Problem:** Even a short LLM call has network + inference latency (at minimum a few
+hundred ms to a few seconds on the local model). Making the customer wait for a
+generated greeting defeats the point of "speaking first" -- the whole value of
+greeting immediately is that it happens *immediately*.
+
+**Change:** `greetIfNewCustomer()` in `main.py` no longer calls the LLM. It picks a
+random line from a fixed `GREETING_LINES` list and speaks it directly via
+`makeTheRobotSay()` -- zero round-trip. The line is still recorded into the LLM's own
+conversation history (`llm_handler._add_to_history(...)`) so that when the customer's
+first real utterance comes in, the model knows it already greeted and won't
+re-introduce itself. The system prompt in `llm_handler.py` was updated accordingly
+("You've already greeted the customer... don't greet again"). The now-unused
+`event_loop`/`asyncio.run_coroutine_threadsafe` plumbing from #3 was removed along
+with it.
+
+**Tuning:** add/edit lines in `GREETING_LINES` at the top of `main.py` for variety.
+
+**Files:** `main.py`, `llm_handler.py`
