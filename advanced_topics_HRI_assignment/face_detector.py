@@ -59,6 +59,13 @@ class FaceDetector:
         self.RIGHT_FACE = [454]  # Right side of face
         self.CHIN = [175]
         self.FOREHEAD = [10]
+
+        # Rough expression landmarks: eyebrow-to-eye gap, used as a coarse
+        # raised/furrowed heuristic (not a validated emotion classifier)
+        self.LEFT_EYEBROW = [105]
+        self.LEFT_EYE_UPPER = [159]
+        self.RIGHT_EYEBROW = [334]
+        self.RIGHT_EYE_UPPER = [386]
         
         # Configuration
         self.camera_index = camera_index
@@ -74,6 +81,9 @@ class FaceDetector:
         self.speaking_buffer = deque(maxlen=self.speaking_buffer_size)  # Track speaking over time
         self.head_position_buffer_x = deque(maxlen=5)  # Smaller buffer for smoother head tracking
         self.head_position_buffer_y = deque(maxlen=5)
+        # Rolling per-person baseline for brow height, so "raised" / "lowered" is
+        # judged relative to this face's own resting expression, not an absolute number
+        self.brow_baseline_buffer = deque(maxlen=max(1, int(self.fps_estimate * 10)))
         
         # Thread-safe data storage
         self.lock = threading.Lock()
@@ -83,6 +93,7 @@ class FaceDetector:
         self.head_x = 0.0  # Normalized coordinates (-1.0 to 1.0, left to right)
         self.head_y = 0.0  # Normalized coordinates (-1.0 to 1.0, up to down)
         self.face_size = 0.0  # For selecting nearest face
+        self.expression_hint = None  # Rough, human-readable non-verbal cue for the LLM
         
         # Threading controls
         self.thread = None
@@ -135,7 +146,98 @@ class FaceDetector:
             return width * height  # Face area as proxy for distance (larger = closer)
         except (IndexError, AttributeError):
             return 0.0
-    
+
+    def calculate_mouth_curvature(self, landmarks, image_w, image_h):
+        """
+        Rough smile/frown heuristic based on mouth-corner height relative to the
+        mouth's vertical center, normalized by mouth width so it doesn't depend on
+        distance to the camera.
+
+        Returns a signed value: positive = corners raised above center (smile-like),
+        negative = corners lower than center (frown-like), ~0 = neutral.
+        """
+        try:
+            top = (
+                landmarks[self.TOP_LIP[0]].x * image_w,
+                landmarks[self.TOP_LIP[0]].y * image_h
+            )
+            bottom = (
+                landmarks[self.BOTTOM_LIP[0]].x * image_w,
+                landmarks[self.BOTTOM_LIP[0]].y * image_h
+            )
+            left = (
+                landmarks[self.LEFT_MOUTH[0]].x * image_w,
+                landmarks[self.LEFT_MOUTH[0]].y * image_h
+            )
+            right = (
+                landmarks[self.RIGHT_MOUTH[0]].x * image_w,
+                landmarks[self.RIGHT_MOUTH[0]].y * image_h
+            )
+
+            mouth_center_y = (top[1] + bottom[1]) / 2.0
+            corner_avg_y = (left[1] + right[1]) / 2.0
+            mouth_width = self.euclidean_distance(left, right)
+
+            if mouth_width <= 0:
+                return 0.0
+
+            # Image y grows downward, so a smaller corner y than center y means
+            # the corners are pulled upward (smile-like).
+            return (mouth_center_y - corner_avg_y) / mouth_width
+        except (IndexError, AttributeError):
+            return 0.0
+
+    def calculate_brow_height(self, landmarks, image_w, image_h):
+        """
+        Average vertical gap between eyebrow and eye, normalized by face width.
+        Larger gap = eyebrows raised further from the eyes; smaller gap = eyebrows
+        pulled down toward the eyes (furrowed).
+        """
+        try:
+            left_brow_y = landmarks[self.LEFT_EYEBROW[0]].y * image_h
+            left_eye_y = landmarks[self.LEFT_EYE_UPPER[0]].y * image_h
+            right_brow_y = landmarks[self.RIGHT_EYEBROW[0]].y * image_h
+            right_eye_y = landmarks[self.RIGHT_EYE_UPPER[0]].y * image_h
+
+            face_width = abs(
+                landmarks[self.RIGHT_FACE[0]].x - landmarks[self.LEFT_FACE[0]].x
+            ) * image_w
+
+            if face_width <= 0:
+                return 0.0
+
+            gap = ((left_eye_y - left_brow_y) + (right_eye_y - right_brow_y)) / 2.0
+            return gap / face_width
+        except (IndexError, AttributeError):
+            return 0.0
+
+    def build_expression_hint(self, curvature, brow_height, brow_baseline):
+        """
+        Turn the raw geometry into a short, human-readable non-verbal cue for the LLM.
+
+        This is a coarse heuristic (mouth-corner curvature + brow height relative to
+        this face's own recent baseline), not a validated emotion classifier -- it's
+        meant as a soft hint the LLM weighs alongside what the customer actually says,
+        never as a ground-truth label.
+        """
+        parts = []
+
+        if curvature > 0.06:
+            parts.append("mouth corners raised (possible smile)")
+        elif curvature < -0.06:
+            parts.append("mouth corners lowered (possible frown)")
+
+        if brow_baseline > 0:
+            relative_change = (brow_height - brow_baseline) / brow_baseline
+            if relative_change > 0.15:
+                parts.append("eyebrows raised (possible surprise)")
+            elif relative_change < -0.15:
+                parts.append("eyebrows lowered (possible frustration/concentration)")
+
+        if not parts:
+            return "neutral expression"
+        return ", ".join(parts)
+
     def calculate_head_position(self, landmarks, image_w, image_h):
         """Calculate normalized head position (-1 to 1 for both X and Y)"""
         try:
@@ -247,16 +349,25 @@ class FaceDetector:
                         
                         # Update speaking status: True if ANY recent frame was speaking
                         self.speaking = any(self.speaking_buffer) if self.speaking_buffer else False
-                        
+
                         # Store face size for reference
                         self.face_size = self.calculate_face_size(selected_face.landmark, image_w, image_h)
+
+                        # Rough non-verbal expression hint (mouth curvature + relative brow height)
+                        curvature = self.calculate_mouth_curvature(selected_face.landmark, image_w, image_h)
+                        brow_height = self.calculate_brow_height(selected_face.landmark, image_w, image_h)
+                        self.brow_baseline_buffer.append(brow_height)
+                        brow_baseline = sum(self.brow_baseline_buffer) / len(self.brow_baseline_buffer)
+                        self.expression_hint = self.build_expression_hint(curvature, brow_height, brow_baseline)
                     else:
                         self.face_visible = False
+                        self.expression_hint = None
                         # Add False to speaking buffer when no face is detected
                         self.speaking_buffer.append(False)
                         self.speaking = any(self.speaking_buffer) if self.speaking_buffer else False
                 else:
                     self.face_visible = False
+                    self.expression_hint = None
                     # Add False to speaking buffer when no face is detected
                     self.speaking_buffer.append(False)
                     self.speaking = any(self.speaking_buffer) if self.speaking_buffer else False
@@ -329,7 +440,12 @@ class FaceDetector:
         """Get current face size (larger = closer to camera) (thread-safe)"""
         with self.lock:
             return self.face_size
-    
+
+    def get_expression_hint(self):
+        """Get current rough non-verbal expression hint, or None if no face (thread-safe)"""
+        with self.lock:
+            return self.expression_hint
+
     def get_status(self):
         """Get all current status information (thread-safe)"""
         with self.lock:
@@ -339,7 +455,8 @@ class FaceDetector:
                 'head_x': self.head_x,
                 'head_y': self.head_y,
                 'mar': self.current_mar,
-                'face_size': self.face_size
+                'face_size': self.face_size,
+                'expression_hint': self.expression_hint
             }
     
     def set_speaking_threshold(self, threshold):

@@ -78,6 +78,14 @@ class AsyncLLMHandler:
             "- You can also just chat -- not every customer wants to order right away.\n"
             "- If a customer walks up and you haven't spoken yet, greet them first, briefly, and "
             "invite their order. Don't wait to be spoken to.\n\n"
+            "NON-VERBAL CUES:\n"
+            "- Some turns start with a line like '[camera hint: mouth corners raised (possible "
+            "smile)]'. This is a rough, unreliable read of the customer's facial expression -- not "
+            "a certain diagnosis. Treat it as a soft signal only: a smile-like hint means you can be "
+            "warmer and more playful; a frown or furrowed-brow hint means slow down, be more "
+            "patient, and check if something's wrong; a neutral or missing hint means just go by "
+            "their words and tone. Never mention the hint, the camera, or that you're 'reading "
+            "their face' -- just let it quietly shape how you respond.\n\n"
             "STYLE:\n"
             "- Keep replies short, 1-2 sentences, like a real barista mid-shift -- this is spoken "
             "out loud, not read.\n"
@@ -133,9 +141,13 @@ class AsyncLLMHandler:
         return "\n".join(prompt_parts)
 
     # Build messages using chat roles.
-    def _build_messages(self, user_text: str) -> List[Dict[str, str]]:
+    def _build_messages(self, user_text: str, extra_context: Optional[str] = None) -> List[Dict[str, str]]:
         """
         Build a role-aware messages array for /chat/completions.
+
+        extra_context is an ephemeral system note (e.g. the current camera/expression
+        hint) inserted right before the new user turn. It is NOT stored in conversation
+        history -- it reflects the customer's state right now, not what was said.
         """
         messages: List[Dict[str, str]] = []
 
@@ -147,6 +159,9 @@ class AsyncLLMHandler:
                 messages.append({"role": "user", "content": turn.user_message})
             if turn.assistant_response:
                 messages.append({"role": "assistant", "content": turn.assistant_response})
+
+        if extra_context:
+            messages.append({"role": "system", "content": extra_context})
 
         messages.append({"role": "user", "content": user_text})
         return messages
@@ -178,10 +193,11 @@ class AsyncLLMHandler:
         
         print(f"📝 Added to history (total: {len(self.conversation_history)} turns)")
     
-    async def send_prompt(self, 
-                         user_text: str, 
+    async def send_prompt(self,
+                         user_text: str,
                          callback: Optional[Callable[[LLMResponse], None]] = None,
-                         add_to_history: bool = True) -> Optional[str]:
+                         add_to_history: bool = True,
+                         extra_context: Optional[str] = None) -> Optional[str]:
         """
         Send a prompt to the LLM and return the response.
         """
@@ -189,10 +205,10 @@ class AsyncLLMHandler:
             error_msg = "Warning: Empty user text provided"
             print(error_msg)
             return None
-        
+
         try:
             # Build well-formed chat messages with roles
-            messages = self._build_messages(user_text.strip())
+            messages = self._build_messages(user_text.strip(), extra_context=extra_context)
             
             payload = {
                 "model": self.model_name,
@@ -284,11 +300,12 @@ class AsyncLLMHandler:
                 callback(LLMResponse(error=error_msg, success=False))
             return None
     
-    async def send_prompt_streaming(self, 
+    async def send_prompt_streaming(self,
                                    user_text: str,
                                    callback: Callable[[str], None],
                                    final_callback: Optional[Callable[[LLMResponse], None]] = None,
-                                   add_to_history: bool = True) -> Optional[str]:
+                                   add_to_history: bool = True,
+                                   extra_context: Optional[str] = None) -> Optional[str]:
         """
         Send a prompt to the LLM with streaming response.
         """
@@ -298,10 +315,10 @@ class AsyncLLMHandler:
             if final_callback:
                 final_callback(LLMResponse(error=error_msg, success=False))
             return None
-        
+
         try:
             # Build well-formed chat messages with roles
-            messages = self._build_messages(user_text.strip())
+            messages = self._build_messages(user_text.strip(), extra_context=extra_context)
             
             payload = {
                 "model": self.model_name,

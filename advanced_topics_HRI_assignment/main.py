@@ -29,6 +29,7 @@ class Robot:
     head_x = None
     head_y = None
     mar_value = None
+    expression_hint = None
 
     def __init__(self):
         """Initialize all systems."""
@@ -63,7 +64,8 @@ class Robot:
         self.head_x = status['head_x']
         self.head_y = status['head_y']
         self.mar_value = status['mar']
- 
+        self.expression_hint = status['expression_hint']
+
         # Handle face detection changes
         if self.face_visible != self.last_face_visible:
             if self.face_visible:
@@ -71,6 +73,12 @@ class Robot:
             else:
                 print("👤 FACE LOST")
             self.last_face_visible = self.face_visible
+
+    def build_expression_context(self):
+        """Turn the current camera-derived expression hint into an ephemeral note for the LLM."""
+        if not self.face_visible or not self.expression_hint:
+            return None
+        return f"[camera hint: {self.expression_hint}]"
 
 
     async def handle_human_speech_end(self, transcription: str):
@@ -122,9 +130,10 @@ class Robot:
 
     def processWithLLM(self, utterance):
         asyncio.get_event_loop().create_task(self.llm_handler.send_prompt_streaming(
-            utterance, 
+            utterance,
             callback=self.handle_LLM_chunk,
-            final_callback=self.handle_LLM_complete
+            final_callback=self.handle_LLM_complete,
+            extra_context=self.build_expression_context()
         ))
 
     def makeTheRobotSay(self, utterance):

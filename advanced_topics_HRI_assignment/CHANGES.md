@@ -21,3 +21,48 @@ message sent on every request) to define the robot as "Marble", a barista that:
 - keeps replies to 1-2 sentences, since output is spoken aloud, not read.
 
 **Files:** `llm_handler.py`
+
+---
+
+## 2. Facial-expression hint fed to the LLM
+
+**Problem:** The camera pipeline (`face_detector.py`) only tracked mouth-open-ness
+(for speaking detection), head position, and face visibility -- no signal about the
+customer's expression existed anywhere in the system. The goal was to let the *LLM*
+decide how to react to a customer's mood (happy/annoyed/etc.), rather than hand-coding
+emotion categories in Python.
+
+**Change:**
+- Added two geometry heuristics in `face_detector.py`, computed each frame from the
+  MediaPipe FaceMesh landmarks already being read:
+  - `calculate_mouth_curvature()` -- mouth-corner height vs. mouth center, normalized
+    by mouth width. Positive = corners raised (smile-like), negative = corners
+    lowered (frown-like).
+  - `calculate_brow_height()` -- eyebrow-to-eye gap, normalized by face width, tracked
+    against a **rolling 10s personal baseline** (`brow_baseline_buffer`) so "raised" /
+    "lowered" is relative to that person's own resting face, not an absolute number.
+  - `build_expression_hint()` turns those two numbers into a short string, e.g.
+    `"mouth corners raised (possible smile)"`, or `"neutral expression"`. Exposed via
+    `get_expression_hint()` / `get_status()['expression_hint']`.
+- **Important:** this is a coarse heuristic, not a trained emotion classifier. The
+  thresholds (`0.06` curvature, `0.15` relative brow change) are starting guesses and
+  will likely need tuning once tested on camera.
+- Added `extra_context` parameter to `AsyncLLMHandler._build_messages()` /
+  `send_prompt()` / `send_prompt_streaming()` in `llm_handler.py`: an ephemeral system
+  note inserted right before the new user turn, *not* saved into conversation history
+  (it describes the customer's current state, not something they said).
+- `main.py` builds this note each turn via `build_expression_context()` -> e.g.
+  `"[camera hint: mouth corners raised (possible smile)]"` -- and passes it as
+  `extra_context` into every `send_prompt_streaming()` call.
+- The system prompt (`llm_handler.py`) tells the LLM how to use it: treat it as a soft
+  signal alongside what the customer actually says, adjust tone accordingly (warmer if
+  smile-like, more patient if frown/furrowed-brow-like), and never mention the hint,
+  the camera, or "reading their face" out loud.
+
+**Note on scope:** the robot's on-screen face (`robot_face_system.py`) only has
+`IDLE / SPEAKING / BLINKING / LISTENING` sprite states -- there's no "happy / angry /
+sad" sprite art. So right now "the LLM decides the mood" only changes *what it says
+and how*, not the robot's visual expression. Adding real visual emotion states would
+need new sprite frames.
+
+**Files:** `face_detector.py`, `llm_handler.py`, `main.py`
