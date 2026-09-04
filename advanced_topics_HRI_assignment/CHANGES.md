@@ -176,3 +176,22 @@ read out as a garbled word -- either way, wrong for spoken output.
 out badly) so the instruction makes sense in context.
 
 **Files:** `llm_handler.py`
+
+---
+
+## 8. `.gitignore` and untrack build artifacts
+
+**Problem:** `__pycache__/*.pyc` (compiled bytecode) and `.DS_Store` (a macOS Finder
+metadata file) had been committed into the repo. Both regenerate automatically and
+differ per machine/Python version, so every run of the robot was showing up as noisy
+"modified" diffs unrelated to any real code change.
+
+**Change:** Added a repo-root `.gitignore` covering Python artifacts
+(`__pycache__/`, `*.pyc`, caches), virtual environments, `.env` files, OS junk
+(`.DS_Store`, `Thumbs.db`), and common editor folders. Ran
+`git rm -r --cached` on the already-tracked `__pycache__/` and `.DS_Store` so they
+stop showing up in `git status` going forward -- the files themselves are untouched
+on disk, just no longer tracked.
+
+**Files:** `.gitignore` (new), removes tracking of
+`advanced_topics_HRI_assignment/__pycache__/*`, `advanced_topics_HRI_assignment/.DS_Store`
