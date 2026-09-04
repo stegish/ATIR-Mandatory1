@@ -5,6 +5,7 @@ Ultra-fast streaming speech recognition with real-time transcription feedback.
 """
 import asyncio
 import random
+import re
 import time
 import sys
 from robot_face_system import RobotFace, RobotState
@@ -20,6 +21,11 @@ GREETING_LINES = [
     "Hey there, welcome in! What can I get started for you?",
     "Hi! What can I make you today?"
 ]
+
+# A streamed chunk is flushed to speech once sentence-ending punctuation is followed
+# by whitespace (confirming it wasn't just a chunk boundary landing on a period, e.g.
+# mid-abbreviation) -- see CHANGES.md ("Streaming sentence-by-sentence TTS").
+SENTENCE_END_RE = re.compile(r'[.!?]+\s+')
 
 
 class Robot:
@@ -41,6 +47,11 @@ class Robot:
     expression_hint = None
 
     has_greeted = False
+
+    # Buffer of not-yet-spoken text for the in-progress LLM turn, and whether the
+    # mic has already been gated for this turn -- see "Streaming sentence-by-sentence TTS".
+    stream_buffer = ""
+    turn_speech_started = False
 
     def __init__(self):
         """Initialize all systems."""
@@ -140,11 +151,42 @@ class Robot:
 
     def handle_LLM_chunk(self, chunk: str):
         print(chunk, end='', flush=True)
+        self.stream_buffer += chunk
+
+        # Flush every sentence that's already complete; keep any trailing partial
+        # sentence in the buffer until either more text or the final callback arrives.
+        last_break = 0
+        for match in SENTENCE_END_RE.finditer(self.stream_buffer):
+            last_break = match.end()
+        if last_break > 0:
+            ready_text = self.stream_buffer[:last_break].strip()
+            self.stream_buffer = self.stream_buffer[last_break:]
+            if ready_text:
+                self.speakStreamedText(ready_text)
 
     def handle_LLM_complete(self, response: LLMResponse):
         print(f"\nComplete response received: {response.content}")
-        if response.success and response.content:
-            self.makeTheRobotSay(response.content)
+        # Speak whatever's left in the buffer -- e.g. a final sentence with no
+        # trailing space, or the whole reply if it never matched a sentence break.
+        remaining = self.stream_buffer.strip()
+        self.stream_buffer = ""
+        self.turn_speech_started = False
+        if response.success and remaining:
+            self.speakStreamedText(remaining)
+
+    def speakStreamedText(self, text: str):
+        """
+        Queue one sentence of a streaming reply. The first sentence of a turn gates
+        the mic (like makeTheRobotSay did) and starts a new speech burst; later
+        sentences in the same turn are appended to that same burst instead of
+        interrupting it. See CHANGES.md ("Streaming sentence-by-sentence TTS").
+        """
+        if not text:
+            return
+        if not self.turn_speech_started:
+            self.speech_detection.pause_voice_detection(True)
+            self.turn_speech_started = True
+        self.robot_voice.enqueue(text)
 
     def handleRobotVoiceEnded(self):
         print("\n unpausing speech recognition \n")
@@ -160,6 +202,8 @@ class Robot:
         self.speech_detection.pause_voice_detection(False)
 
     def processWithLLM(self, utterance):
+        self.stream_buffer = ""
+        self.turn_speech_started = False
         asyncio.get_event_loop().create_task(self.llm_handler.send_prompt_streaming(
             utterance,
             callback=self.handle_LLM_chunk,

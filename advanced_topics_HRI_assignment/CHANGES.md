@@ -111,3 +111,39 @@ with it.
 **Tuning:** add/edit lines in `GREETING_LINES` at the top of `main.py` for variety.
 
 **Files:** `main.py`, `llm_handler.py`
+
+---
+
+## 5. Streaming sentence-by-sentence TTS (talk before the full reply is ready)
+
+**Problem:** `handle_LLM_complete()` used to wait for the *entire* LLM response before
+calling `makeTheRobotSay()` once. But `handle_LLM_chunk()` already receives the reply
+token-by-token as it streams -- that latency (however long the full reply takes to
+generate) was being thrown away instead of used to start speaking sooner.
+
+**Change:**
+- `handle_LLM_chunk()` in `main.py` now appends each incoming chunk to
+  `self.stream_buffer` and checks it against `SENTENCE_END_RE` (`[.!?]+\s+` -- a
+  sentence-ending punctuation mark followed by actual whitespace, so a chunk boundary
+  that happens to land on a period, e.g. mid-abbreviation, doesn't cause a false
+  split). Every time a complete sentence is found, it's pulled out of the buffer and
+  handed to `speakStreamedText()` immediately; any trailing partial sentence stays
+  buffered until more text (or the end of the turn) arrives.
+- `speakStreamedText()` uses `RobotVoice.enqueue()` (not `.speak()`), which appends to
+  the same speech "burst" instead of interrupting whatever's currently queued/playing
+  -- so sentence 2 plays right after sentence 1 instead of cutting it off.
+  `RobotVoice` already supported this multi-enqueue burst pattern; it just wasn't
+  being used.
+- The **first** sentence of a turn gates the microphone
+  (`speech_detection.pause_voice_detection(True)`), same as `makeTheRobotSay()` did
+  before; later sentences in the same turn don't re-gate it. The mic re-opens
+  automatically once the whole burst finishes playing (existing
+  `handleRobotVoiceEnded` callback -- unchanged).
+- `handle_LLM_complete()` no longer re-speaks the full response (that would have
+  replayed everything already spoken). It only flushes whatever's left in
+  `stream_buffer` (e.g. the final sentence, which may not be followed by whitespace)
+  and resets `stream_buffer` / `turn_speech_started` for the next turn.
+- `processWithLLM()` resets `stream_buffer` / `turn_speech_started` at the start of
+  each new turn, in case anything was left over from a prior interrupted turn.
+
+**Files:** `main.py`
