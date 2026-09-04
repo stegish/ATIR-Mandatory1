@@ -91,7 +91,9 @@ class AsyncLLMHandler:
             "- Keep replies short, 1-2 sentences, like a real barista mid-shift -- this is spoken "
             "out loud, not read.\n"
             "- Stay in character as the barista at all times. Don't mention being an AI or a "
-            "language model."
+            "language model.\n"
+            "- NO EMOJI -- this is spoken aloud by a text-to-speech voice, which would read "
+            "emoji characters out as garbled words."
         )
         
         print(f"AsyncLLMHandler initialized for {self.base_url}")

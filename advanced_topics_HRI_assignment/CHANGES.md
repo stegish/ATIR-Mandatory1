@@ -162,3 +162,17 @@ before stopping, adding latency for no benefit.
 couple of sentences plus an order confirmation, but caps worst-case generation time.
 
 **Files:** `llm_handler.py`
+
+---
+
+## 7. Explicit "no emoji" instruction
+
+**Problem:** Nothing in the prompt ruled out emoji in replies. Since the reply is
+read aloud by the TTS voice, an emoji character would either be silently dropped or
+read out as a garbled word -- either way, wrong for spoken output.
+
+**Change:** Added a line to the `STYLE` section of the system prompt in
+`llm_handler.py` telling the model not to use emoji, with the reason (TTS reads them
+out badly) so the instruction makes sense in context.
+
+**Files:** `llm_handler.py`

@@ -129,7 +129,7 @@ class Robot:
             self.processWithLLM(transcription)
 
     def start_speech_detection(self):
-        """this method starts and runs the async voice activity detection in a separate thread"""  
+        """this method starts and runs the async voice activity detection in a separate thread"""
         async def speech_loop():
             speech_handler = self.speech_detection
 
