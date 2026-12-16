@@ -33,3 +33,7 @@ advanced_topics_HRI_assignment/logs/
 
 # Course slides / readings (copyrighted, large)
 slides/
+
+# Real study data (participants' answers) and the demo analysis output
+study/data/*.csv
+analysis/results_demo/
