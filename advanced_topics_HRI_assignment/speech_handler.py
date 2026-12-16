@@ -62,6 +62,10 @@ class SpeechDetector:
         self._pause_evt = threading.Event()
         self._skip_silence_evt = threading.Event()
         self._latest_spl = None
+        # Monotonic time of the last audio block above the voice threshold. Used
+        # to measure response latency from when the person actually stopped
+        # talking, not from when the silence timeout expired.
+        self.last_voice_time: Optional[float] = None
 
         print(f"SpeechDetector initialized with Faster-Whisper {model_size}")
 
@@ -321,6 +325,7 @@ class SpeechDetector:
 
                 voice_detected = spl > voice_threshold
                 if voice_detected:
+                    self.last_voice_time = time.monotonic()
                     if not self.is_recording:
                         print(f"🎤 Voice detected ({spl:.1f} dB)")
                         self.start_recording()

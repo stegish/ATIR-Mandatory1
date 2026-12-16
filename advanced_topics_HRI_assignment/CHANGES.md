@@ -289,3 +289,85 @@ expressions by extending `RobotExpression`, `EXPRESSION_TAG_RE` /
 list, and a new branch in `draw_expression_overlay()`.
 
 **Files:** `main.py`, `llm_handler.py`, `robot_face_system.py`
+
+---
+
+## 11. Study mode: one codebase, two conditions
+
+**Problem:** The assignment needs a within-subjects comparison of a baseline and an
+improved robot, but the improved version differed from the original in many ways at
+once (prompt, streaming, greeting, camera hint, expressions), so any difference in the
+questionnaires couldn't be attributed to one change. There was also no way to reset
+the robot between participants (the LLM history carried over), the greeting could
+re-fire mid-conversation when the face tracker dropped a frame, and nothing was logged.
+
+**Change:**
+- **Independent variable = facial expression only.** `python main.py --participant P01
+  --condition baseline|improved`. Both conditions use the *same* prompt, menu, canned
+  greeting, streaming speech and timing; the LLM writes its expression tag in both.
+  `Robot.showExpression()` is the single switch: in `improved` the face shows the tag,
+  in `baseline` it always stays neutral (the tag is still logged).
+- **Camera hint off by default** (`--camera-hint` to enable): it is an untuned heuristic
+  and changes what the robot *says*, which would confound the manipulation. Its prompt
+  section is only included when enabled (`AsyncLLMHandler(use_camera_hint=...)`).
+- **Experimenter keys** in the robot window: `R` restart (new session, history
+  cleared), `B` / `I` switch to baseline / improved (also restart), `Esc` quit.
+  Implemented via a new `RobotFace.on_key` hook.
+- **Stale replies ignored:** each LLM turn carries a `turn_id`; chunks/completions from
+  an older turn (e.g. still streaming when `R` is pressed) are dropped and never reach
+  the history of the new session. History is now written by `main.py` only for the
+  current turn (`add_to_history=False` on the request).
+- **No mid-reply floor handover:** with streaming, the voice could run out of queued
+  sentences while the LLM was still generating, which reopened the mic and cleared the
+  expression between sentences. `reply_in_progress` / `finishRobotTurn()` now keep the
+  mic closed and the expression shown until the whole reply has been spoken.
+- **Greeting debounce:** greet once a face has been visible for 0.8 s; treat the next
+  face as a new customer (forget the conversation, greet again) only after 10 s with no
+  face. `R`/`B`/`I` also re-arm the greeting, so it marks the start of each session.
+- **Robust tag handling:** unknown bracketed tags (`[EXCITED]`) are stripped, tags that
+  appear mid-reply are still applied and never spoken, a bare tag word
+  (`"... -- PLAYFUL"`) is removed before TTS, and nothing is spoken until it is known
+  whether the reply starts with a tag.
+- **Tags kept in history.** Pilot (34 scripted replies, local nemotron-3-nano-4b): when
+  history stored replies *without* tags, the model imitated itself and only 19/34
+  replies were tagged (the first reply of a conversation always, later ones rarely).
+  Storing each reply with its tag (untagged ones as `[NEUTRAL]`, the canned greeting as
+  `[HAPPY]`) raised this to 34/34.
+- **Fixed menu in the prompt**, so the robot offers the same items in every session
+  instead of inventing them, plus a stricter rule for when to confirm the order.
+- **Fallback line** ("Sorry, I didn't quite catch that...") if the LLM request fails or
+  returns nothing, identical in both conditions.
+- **Session logs** (`session_logger.py`): one JSONL file per participant x condition in
+  `logs/` (git-ignored: contains transcripts). Logs user utterances, replies, tag per
+  reply, response latency (from the last audio block above the voice threshold --
+  `SpeechDetector.last_voice_time`, new -- to the moment the first sentence is queued
+  for speech), greeting, face found/lost, errors, and a summary at session end.
+- **Mic and LLM URL configurable**: `--mic` (`default` = system default, `--list-mics`
+  to see devices), `--llm-url`.
+
+**Files:** `main.py`, `llm_handler.py`, `robot_face_system.py`, `speech_handler.py`,
+`session_logger.py` (new), `.gitignore`
+
+---
+
+## 12. LED-grid expressions (replaces the overlays from #9/#10)
+
+**Problem:** The overlays from #10 were thin coloured lines and an ellipse drawn
+outside the face (a yellow parabola under the mouth for HAPPY, a large ring around
+both eyes for SURPRISED, a smooth pink rectangle for the tongue). They didn't match the
+LED-matrix look of the sprites and were easy to miss -- a problem since the expression
+is now the experiment's manipulation.
+
+**Change:** `robot_face_system.py` draws expressions as lit/unlit cells on the
+sprites' own LED grid (7 px cells, 10 px pitch, scaled by `face_scale`), in the
+sprites' colour with the same glow:
+- HAPPY: eyes become upward arcs (smiling, squinting eyes) + pink cheek cells
+- APOLOGETIC: worried eyebrows (inner ends raised) + drooping outer eye corners
+- SURPRISED: raised arched eyebrows + wider eyes
+- PLAYFUL: wink (right eye as an arc) + a small pink tongue under the mouth
+
+The mouth sprite is left untouched so the talking animation keeps running while an
+expression is shown. Grid positions are the class constants `LEFT_EYE_COLS`,
+`RIGHT_EYE_COLS`, `EYE_ROWS`, `MOUTH_COLS`, `MOUTH_ROWS`.
+
+**Files:** `robot_face_system.py`

@@ -81,6 +81,11 @@ class RobotFace:
         # Clock for smooth animation
         self.clock = pygame.time.Clock()
         self._needs_redraw = True
+
+        # Optional keyboard hook (set by main.py) so the experimenter can reset the
+        # conversation / switch study condition without restarting the program.
+        # Called with the pygame key code of every KEYDOWN event.
+        self.on_key = None
         
     def load_split_sprites(self):
         """Load all split sprites (eyes and mouth) from separate folders"""
@@ -334,69 +339,119 @@ class RobotFace:
         self.current_expression = expression
         self._needs_redraw = True
 
+    # ---------- expression overlays (LED-grid style) ----------
+    #
+    # The face sprites are an LED matrix: 7x7 px cells on a 10 px pitch, offset 2 px,
+    # in the original 320-px-wide sprites (scaled by face_scale on load). Expressions
+    # are drawn as extra lit / unlit cells on that same grid, in the sprites' own
+    # colour and glow, so they read as part of the face rather than stickers on top.
+    # Grid coordinates below are (column, row) in sprite cells.
+    GRID_PITCH = 10
+    GRID_CELL = 7
+    GRID_OFFSET = 2
+    LEFT_EYE_COLS = (4, 9)     # inclusive range of the left eye's columns
+    RIGHT_EYE_COLS = (22, 27)
+    EYE_ROWS = (10, 14)
+    MOUTH_COLS = (13, 18)
+    MOUTH_ROWS = (3, 4)
+    PINK = (255, 80, 170)
+
+    def _cell_rect(self, sprite_rect, col, row):
+        s = self.face_scale
+        x = sprite_rect.x + (self.GRID_OFFSET + self.GRID_PITCH * col) * s
+        y = sprite_rect.y + (self.GRID_OFFSET + self.GRID_PITCH * row) * s
+        size = round(self.GRID_CELL * s)
+        return pygame.Rect(round(x), round(y), size, size)
+
+    def _led_color(self):
+        """The lit-cell colour of the sprites, sampled once (falls back to cyan)."""
+        if getattr(self, "_cached_led_color", None) is None:
+            color = (0, 255, 255)
+            try:
+                sprite = self.eye_sprites[0]
+                best = 0
+                for col in range(*self.LEFT_EYE_COLS):
+                    r = self._cell_rect(pygame.Rect(0, 0, 0, 0), col, 12)
+                    px = sprite.get_at(r.center)
+                    if sum(px[:3]) > best:
+                        best, color = sum(px[:3]), tuple(px[:3])
+            except Exception:
+                pass
+            self._cached_led_color = color
+        return self._cached_led_color
+
+    def _leds(self, sprite_rect, cells, color=None):
+        """Light the given (col, row) cells, with a soft glow like the sprites have."""
+        color = color or self._led_color()
+        glow = tuple(c // 4 for c in color)
+        rects = [self._cell_rect(sprite_rect, c, r) for c, r in cells]
+        for rect in rects:
+            pygame.draw.rect(self.screen, glow, rect.inflate(8, 8), border_radius=5)
+        for rect in rects:
+            pygame.draw.rect(self.screen, color, rect, border_radius=2)
+
+    def _blank(self, sprite_rect, cols, rows):
+        """Switch off every cell in an inclusive (cols, rows) block, glow included."""
+        top_left = self._cell_rect(sprite_rect, cols[0], rows[0])
+        bottom_right = self._cell_rect(sprite_rect, cols[1], rows[1])
+        pad = round(self.GRID_OFFSET * self.face_scale) + 2
+        area = top_left.union(bottom_right).inflate(pad * 2, pad * 2)
+        pygame.draw.rect(self.screen, (0, 0, 0), area)
+
+    @staticmethod
+    def _cols(span):
+        return list(range(span[0], span[1] + 1))
+
+    def _closed_happy_eye(self, eye_rect, span):
+        """Replace one eye with an upward arc (a smiling, squinting eye: ^)."""
+        c = self._cols(span)
+        self._blank(eye_rect, (span[0] - 1, span[1] + 1), (self.EYE_ROWS[0] - 1, self.EYE_ROWS[1] + 1))
+        arc = [(c[0], 13), (c[1], 12), (c[2], 11), (c[3], 11), (c[4], 12), (c[5], 13),
+               (c[1], 13), (c[2], 12), (c[3], 12), (c[4], 13)]
+        self._leds(eye_rect, arc)
+
     def draw_expression_overlay(self, mouth_rect, eye_rect):
-        """Draw whatever accent the current expression calls for, if any."""
-        if self.current_expression == RobotExpression.PLAYFUL:
-            self.draw_tongue(mouth_rect)
-        elif self.current_expression == RobotExpression.HAPPY:
-            self.draw_mouth_curve(mouth_rect, smile=True, color=(255, 205, 60))
-        elif self.current_expression == RobotExpression.APOLOGETIC:
-            self.draw_mouth_curve(mouth_rect, smile=False, color=(90, 160, 255))
-        elif self.current_expression == RobotExpression.SURPRISED:
-            self.draw_surprise_rings(eye_rect, color=(180, 230, 255))
+        """Draw whatever the current expression calls for, if anything."""
+        e = self.current_expression
+        if e == RobotExpression.NEUTRAL:
+            return
+        left, right = self.LEFT_EYE_COLS, self.RIGHT_EYE_COLS
+        L, R = self._cols(left), self._cols(right)
 
-    def draw_tongue(self, mouth_rect):
-        """
-        Draw a playful tongue sticking out below the mouth. There's no sprite art
-        for this expression, so it's drawn directly with pygame primitives instead
-        of needing new sprite frames.
-        """
-        tongue_width = max(10, int(mouth_rect.width * 0.35))
-        tongue_height = max(14, int(mouth_rect.height * 1.1))
+        if e == RobotExpression.HAPPY:
+            # Smiling eyes plus rosy cheeks.
+            self._closed_happy_eye(eye_rect, left)
+            self._closed_happy_eye(eye_rect, right)
+            cheeks = [(L[0] - 1, 15), (L[0], 15), (R[-1], 15), (R[-1] + 1, 15)]
+            self._leds(eye_rect, cheeks, color=self.PINK)
 
-        tongue_rect = pygame.Rect(0, 0, tongue_width, tongue_height)
-        tongue_rect.centerx = mouth_rect.centerx
-        tongue_rect.top = mouth_rect.centery
+        elif e == RobotExpression.APOLOGETIC:
+            # Worried brows (inner ends raised) and drooping outer eye corners.
+            brows = [(L[0], 9), (L[1], 9), (L[2], 8), (L[3], 8), (L[4], 7), (L[5], 7),
+                     (R[0], 7), (R[1], 7), (R[2], 8), (R[3], 8), (R[4], 9), (R[5], 9)]
+            self._blank(eye_rect, left, (10, 10))
+            self._blank(eye_rect, right, (10, 10))
+            self._blank(eye_rect, (L[0], L[1]), (11, 11))
+            self._blank(eye_rect, (R[4], R[5]), (11, 11))
+            self._leds(eye_rect, brows)
 
-        pygame.draw.rect(
-            self.screen, (255, 70, 160), tongue_rect,
-            border_radius=tongue_width // 2
-        )
-        # Center crease for a bit of texture
-        pygame.draw.line(
-            self.screen, (200, 30, 110),
-            (tongue_rect.centerx, tongue_rect.top + 4),
-            (tongue_rect.centerx, tongue_rect.bottom - 4),
-            max(2, tongue_width // 10)
-        )
+        elif e == RobotExpression.SURPRISED:
+            # Raised, arched brows and wider eyes.
+            brows = []
+            for cols in (L, R):
+                brows += [(cols[0], 7), (cols[1], 6), (cols[2], 6), (cols[3], 6), (cols[4], 6), (cols[5], 7)]
+            wider = []
+            for cols in (L, R):
+                wider += [(c, 9) for c in cols[1:5]] + [(c, 15) for c in cols[1:5]]
+                wider += [(cols[0] - 1, r) for r in (11, 12, 13)] + [(cols[5] + 1, r) for r in (11, 12, 13)]
+            self._leds(eye_rect, brows + wider)
 
-    def draw_mouth_curve(self, mouth_rect, smile: bool, color, width: int = 5):
-        """
-        Draw a simple smile (curls up at the ends, dips in the middle) or frown
-        (curls down at the ends, peaks in the middle) accent below the mouth sprite.
-        No sprite art exists for these expressions, so this is a plain parabola
-        sampled as a polyline, positioned like a chin accent under the existing
-        abstract mouth sprite.
-        """
-        baseline_y = mouth_rect.bottom + 6
-        span = max(20, int(mouth_rect.width * 0.5))
-        depth = max(8, int(mouth_rect.height * 0.35)) * (1 if smile else -1)
-
-        left_x = mouth_rect.centerx - span // 2
-        points = []
-        steps = 10
-        for i in range(steps + 1):
-            t = i / steps
-            x = left_x + t * span
-            y = baseline_y + depth * (1 - (2 * t - 1) ** 2)
-            points.append((x, y))
-
-        pygame.draw.lines(self.screen, color, False, points, width)
-
-    def draw_surprise_rings(self, eye_rect, color, width: int = 4, padding: int = 18):
-        """Draw a wide-eyed highlight ring around the eyes for a surprised look."""
-        ring_rect = eye_rect.inflate(padding * 2, padding * 2)
-        pygame.draw.ellipse(self.screen, color, ring_rect, width)
+        elif e == RobotExpression.PLAYFUL:
+            # A wink and a tongue poking out under the mouth.
+            self._closed_happy_eye(eye_rect, right)
+            m = self._cols(self.MOUTH_COLS)
+            tongue = [(m[2], 5), (m[3], 5), (m[2], 6), (m[3], 6)]
+            self._leds(mouth_rect, tongue, color=self.PINK)
 
     def draw(self):
         """Draw the current robot face with independent eye movement"""
@@ -464,6 +519,11 @@ class RobotFace:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return False
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    return False
+                if self.on_key:
+                    self.on_key(event.key)
         return True
     
     def loop(self):    

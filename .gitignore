@@ -26,3 +26,10 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# Study session logs: contain participants' transcribed speech (personal data)
+logs/
+advanced_topics_HRI_assignment/logs/
+
+# Course slides / readings (copyrighted, large)
+slides/

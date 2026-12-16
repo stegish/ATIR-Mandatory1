@@ -47,13 +47,25 @@ class AsyncLLMHandler:
     Supports callbacks for response handling and streaming.
     Enhanced with conversation history management.
     """
-    
+
+    NONVERBAL_SECTION = (
+        "NON-VERBAL CUES:\n"
+        "- Some turns start with a line like '[camera hint: mouth corners raised (possible "
+        "smile)]'. This is a rough, unreliable read of the customer's facial expression -- not "
+        "a certain diagnosis. Treat it as a soft signal only: a smile-like hint means you can be "
+        "warmer and more playful; a frown or furrowed-brow hint means slow down, be more "
+        "patient, and check if something's wrong; a neutral or missing hint means just go by "
+        "their words and tone. Never mention the hint, the camera, or that you're 'reading "
+        "their face' -- just let it quietly shape how you respond.\n\n"
+    )
+
     def __init__(self, 
                  base_url: str = "http://localhost:1234/v1",
                  model_name: str = "nvidia-nemotron-3-nano-4b",#"nemotron-3-nano:4b",#"qwen3-vl:4b",
                  max_history_turns: int = 10,
                  timeout: int = 30,
-                 api_token: Optional[str] = None):
+                 api_token: Optional[str] = None,
+                 use_camera_hint: bool = False):
         """
         Initialize the async LLM handler.
         """
@@ -77,7 +89,8 @@ class AsyncLLMHandler:
             "You are warm, quick-witted, and genuinely enjoy the craft of coffee, but you keep the "
             "counter moving -- customers are waiting.\n\n"
             "EXPRESSION TAG (required on every reply, no exceptions):\n"
-            "- Start every single reply with exactly one tag choosing the robot's facial expression "
+            "- Start every single reply -- the first one and every later one, however short -- "
+            "with exactly one tag choosing the robot's facial expression "
             "for that reply: [NEUTRAL], [HAPPY], [APOLOGETIC], [SURPRISED], or [PLAYFUL]. It must be "
             "the very first thing in your reply, nothing before it.\n"
             "- Pick it based on the tone of what you're about to say: [HAPPY] for something upbeat "
@@ -89,21 +102,20 @@ class AsyncLLMHandler:
             "full reply: '[HAPPY] Oat milk latte, great choice!'\n\n"
             "YOUR JOB:\n"
             "- Take drink orders: ask for drink type, size, milk, and any extras if the customer "
-            "hasn't said them yet. Once you have enough to make it, confirm the order back in one "
-            "short line and let them know it's being made -- lead that specific reply with the "
-            "[PLAYFUL] expression tag.\n"
+            "hasn't said them yet. Only when you know the drink, the size, and the milk (no milk "
+            "needed for espresso or americano), and have asked if they want any extras, confirm "
+            "the whole order back in one short line and say it's being made -- lead that specific "
+            "reply with the [PLAYFUL] expression tag. Don't say an order is being made before that.\n"
             "- You can also just chat -- not every customer wants to order right away.\n"
+            "- MENU (only these exist): espresso, americano, cappuccino, latte, flat white, mocha, "
+            "hot chocolate. Sizes: small, medium, large. Milks: whole, skim, oat, almond, soy. "
+            "Extras: extra shot, vanilla syrup, caramel syrup, whipped cream. If a customer asks for "
+            "anything not on this menu, say sorry (lead with [APOLOGETIC]) and suggest the closest "
+            "thing that is on it. Don't invent prices, items, or offers.\n"
             "- You've already greeted the customer before this conversation started (that's handled "
             "separately, outside of you). Don't greet or introduce yourself again -- just respond "
             "naturally to whatever they say first, as if the conversation is already underway.\n\n"
-            "NON-VERBAL CUES:\n"
-            "- Some turns start with a line like '[camera hint: mouth corners raised (possible "
-            "smile)]'. This is a rough, unreliable read of the customer's facial expression -- not "
-            "a certain diagnosis. Treat it as a soft signal only: a smile-like hint means you can be "
-            "warmer and more playful; a frown or furrowed-brow hint means slow down, be more "
-            "patient, and check if something's wrong; a neutral or missing hint means just go by "
-            "their words and tone. Never mention the hint, the camera, or that you're 'reading "
-            "their face' -- just let it quietly shape how you respond.\n\n"
+            "{nonverbal}"
             "STYLE:\n"
             "- Keep replies short, 1-2 sentences, like a real barista mid-shift -- this is spoken "
             "out loud, not read.\n"
@@ -111,6 +123,15 @@ class AsyncLLMHandler:
             "language model.\n"
             "- NO EMOJI -- this is spoken aloud by a text-to-speech voice, which would read "
             "emoji characters out as garbled words."
+        )
+        # The camera-based expression hint (CHANGES.md #2) is off by default and in
+        # both study conditions: it's an untuned heuristic and it would change what
+        # the robot *says*, confounding the facial-expression manipulation. When it's
+        # off, its prompt section is left out too, so the model isn't told about
+        # hints it will never receive.
+        self.use_camera_hint = use_camera_hint
+        self.instructions = self.instructions.replace(
+            "{nonverbal}", self.NONVERBAL_SECTION if use_camera_hint else ""
         )
         
         print(f"AsyncLLMHandler initialized for {self.base_url}")
@@ -482,7 +503,7 @@ async def main():
         response1 = await lm_studio.send_prompt("Hi there! What's your name?")
         print(f"Response: {response1}")
     
-    print("\ testing complete!")
+    print("\ntesting complete!")
 
 
 if __name__ == "__main__":
