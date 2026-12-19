@@ -1,0 +1,18 @@
+{"t": 0.0, "wall": "2026-12-17T15:39:07.187", "event": "session_start", "participant": "P04", "condition": "improved", "session_index": 1, "camera_hint": false, "simulated": true, "card": "B"}
+{"t": 0.0, "wall": "2026-12-17T15:39:07.187", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T15:39:07.187", "event": "greeting", "text": "Hey there, welcome in! What can I get started for you?"}
+{"t": 4.874, "wall": "2026-12-17T15:39:07.187", "event": "robot_turn_end"}
+{"t": 14.874, "wall": "2026-12-17T15:39:31.451", "event": "user_utterance", "text": "Hi, before I order, could I just ask whether you have a matcha latte?", "turn": 1}
+{"t": 16.379, "wall": "2026-12-17T15:39:32.955", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 18.245, "wall": "2026-12-17T15:39:34.822", "event": "robot_reply", "text": "We don't make matcha lattes, but we do have oat milk lattes — how about that instead?"}
+{"t": 18.246, "wall": "2026-12-17T15:39:34.822", "event": "robot_speech_queued", "since_request_s": 3.371}
+{"t": 18.246, "wall": "2026-12-17T15:39:34.822", "event": "response_latency", "seconds": 6.772}
+{"t": 24.542, "wall": "2026-12-17T15:39:34.824", "event": "robot_turn_end"}
+{"t": 36.943, "wall": "2026-12-17T15:40:08.989", "event": "user_utterance", "text": "No problem, thanks. In that case, could I please have a large cappuccino with whole milk and an extra shot?", "turn": 2}
+{"t": 38.644, "wall": "2026-12-17T15:40:10.690", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 39.993, "wall": "2026-12-17T15:40:12.039", "event": "robot_reply", "text": "Large cappuccino with whole milk and an extra shot — coming right up!"}
+{"t": 39.993, "wall": "2026-12-17T15:40:12.039", "event": "robot_speech_queued", "since_request_s": 3.05}
+{"t": 39.993, "wall": "2026-12-17T15:40:12.039", "event": "response_latency", "seconds": 6.45}
+{"t": 44.808, "wall": "2026-12-17T15:40:12.041", "event": "robot_turn_end"}
+{"t": 44.808, "wall": "2026-12-17T15:40:12.041", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 44.808, "wall": "2026-12-17T15:40:12.041", "event": "session_end", "reason": "order_confirmed", "duration_s": 44.808, "user_turns": 2, "replies_with_tag": 2, "replies_without_tag": 0, "tag_counts": {"APOLOGETIC": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 38.644, "mean_response_latency_s": 6.610670048000088}

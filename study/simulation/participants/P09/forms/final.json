@@ -1,0 +1,16 @@
+{
+ "participant": "P09",
+ "submitted": "2026-12-17T16:25:34",
+ "preferred": "1",
+ "preferred_why": "First one got my order exactly right and read it back correctly. Second one turned my large cappuccino into a 'large espresso with whole milk' and said something weird about matcha. For me getting the drink right is what matters.",
+ "noticed_difference": "yes",
+ "difference_description": "The face moved a lot more in the second one: happy squinty eyes with pink cheeks, eyebrows, a wink with tongue out at the end. First one was mostly just round eyes and a smile. The second one also made mistakes in what it said, the first didn't.",
+ "comments": "Pause before every answer is too long, around 5-6 seconds. It never asks follow-up stuff like hot or iced, here or to go, or 'anything else'. And it should catch obvious order mistakes. Would be fun to see if it could actually handle a busy rush.",
+ "raw": {
+  "q2": "1",
+  "q3": "First one got my order exactly right and read it back correctly. Second one turned my large cappuccino into a 'large espresso with whole milk' and said something weird about matcha. For me getting the drink right is what matters.",
+  "q4": "yes",
+  "q5": "The face moved a lot more in the second one: happy squinty eyes with pink cheeks, eyebrows, a wink with tongue out at the end. First one was mostly just round eyes and a smile. The second one also made mistakes in what it said, the first didn't.",
+  "q6": "Pause before every answer is too long, around 5-6 seconds. It never asks follow-up stuff like hot or iced, here or to go, or 'anything else'. And it should catch obvious order mistakes. Would be fun to see if it could actually handle a busy rush."
+ }
+}

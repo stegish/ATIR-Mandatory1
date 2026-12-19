@@ -1,0 +1,1 @@
+That one was a mess. Asked for the pumpkin spice, it said nothing for ages, I had to ask again, and then it said something about "space" and putting it on the menu soon?? Never even got to order my latte. Useless. Face mostly just stared at me with big round eyes, not much going on. Waiting again too long, hungry man here.

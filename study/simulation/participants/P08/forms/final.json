@@ -1,0 +1,16 @@
+{
+ "participant": "P08",
+ "submitted": "2026-12-17T16:25:03",
+ "preferred": "1",
+ "preferred_why": "It got my order right and the little face seemed more lively and sweet, with a blush and everything.",
+ "noticed_difference": "yes",
+ "difference_description": "In the first one the face moved more, I think, with little changes while it talked. In the second the face was calmer, and the robot mixed up my order.",
+ "comments": "It was lovely and polite. A shorter wait before it answers would be nice.",
+ "raw": {
+  "q2": "1",
+  "q3": "It got my order right and the little face seemed more lively and sweet, with a blush and everything.",
+  "q4": "yes",
+  "q5": "In the first one the face moved more, I think, with little changes while it talked. In the second the face was calmer, and the robot mixed up my order.",
+  "q6": "It was lovely and polite. A shorter wait before it answers would be nice."
+ }
+}

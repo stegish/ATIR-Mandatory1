@@ -1,0 +1,16 @@
+{
+ "participant": "P03",
+ "submitted": "2026-12-17T16:29:02",
+ "preferred": "2",
+ "preferred_why": "It was faster. Both times it got my order wrong, but the second time I did not have to repeat myself five times.",
+ "noticed_difference": "yes",
+ "difference_description": "First time it did not understand cappuccino at all and kept saying mocha. Second time the face did more things, pink cheeks, a sad look, it winked at the end. Also shorter.",
+ "comments": "Too slow to answer, and it does not listen. It says 'got it' when it has not got it. I prefer a person behind the counter.",
+ "raw": {
+  "q2": "2",
+  "q3": "It was faster. Both times it got my order wrong, but the second time I did not have to repeat myself five times.",
+  "q4": "yes",
+  "q5": "First time it did not understand cappuccino at all and kept saying mocha. Second time the face did more things, pink cheeks, a sad look, it winked at the end. Also shorter.",
+  "q6": "Too slow to answer, and it does not listen. It says 'got it' when it has not got it. I prefer a person behind the counter."
+ }
+}

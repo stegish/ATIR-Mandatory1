@@ -1,0 +1,16 @@
+{
+ "participant": "P16",
+ "submitted": "2026-12-17T16:26:10",
+ "preferred": "1",
+ "preferred_why": "At least I actually got my coffee ordered in the first one. The second one didn't get anywhere.",
+ "noticed_difference": "yes",
+ "difference_description": "First one the face moved around more, eyes and mouth changing. Second one it mostly just stared with round eyes. Also the second one gave a weird answer and I never got to order.",
+ "comments": "Too slow, and it mishears or says weird stuff. Fix that and it's fine.",
+ "raw": {
+  "q2": "1",
+  "q3": "At least I actually got my coffee ordered in the first one. The second one didn't get anywhere.",
+  "q4": "yes",
+  "q5": "First one the face moved around more, eyes and mouth changing. Second one it mostly just stared with round eyes. Also the second one gave a weird answer and I never got to order.",
+  "q6": "Too slow, and it mishears or says weird stuff. Fix that and it's fine."
+ }
+}

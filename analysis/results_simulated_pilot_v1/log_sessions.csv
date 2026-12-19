@@ -1,0 +1,25 @@
+file,participant,condition,session_index,duration_s,user_turns,robot_replies,tagged_replies,non_neutral_tags,tag_counts,median_latency_s,time_to_first_confirmation_s,llm_errors
+P01_baseline_sim-s1.jsonl,P01,baseline,1,33.929,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.193,18.052,0
+P01_improved_sim-s2.jsonl,P01,improved,2,60.26,3,3,3,2,"{'SURPRISED': 1, 'NEUTRAL': 1, 'PLAYFUL': 1}",7.197,45.502,0
+P02_baseline_sim-s2.jsonl,P02,baseline,2,25.291,1,1,1,1,{'PLAYFUL': 1},6.541,1.4379999999999988,0
+P02_improved_sim-s1.jsonl,P02,improved,1,51.332,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.487,28.032999999999998,0
+P03_baseline_sim-s1.jsonl,P03,baseline,1,35.325,2,2,2,2,"{'SURPRISED': 1, 'PLAYFUL': 1}",6.291,19.363,0
+P03_improved_sim-s2.jsonl,P03,improved,2,36.633,2,2,2,2,"{'SURPRISED': 1, 'PLAYFUL': 1}",6.359500000000001,20.416999999999998,0
+P04_baseline_sim-s2.jsonl,P04,baseline,2,41.48,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.5165,22.447,0
+P04_improved_sim-s1.jsonl,P04,improved,1,44.808,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.611000000000001,23.769999999999996,0
+P05_baseline_sim-s1.jsonl,P05,baseline,1,47.951,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.2780000000000005,24.865000000000002,0
+P05_improved_sim-s2.jsonl,P05,improved,2,54.499,2,2,2,2,"{'HAPPY': 1, 'PLAYFUL': 1}",6.6259999999999994,28.137999999999998,0
+P06_baseline_sim-s2.jsonl,P06,baseline,2,46.131,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",7.25,26.005000000000003,0
+P06_improved_sim-s1.jsonl,P06,improved,1,37.737,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.357,20.476,0
+P07_baseline_sim-s1.jsonl,P07,baseline,1,40.791,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.1129999999999995,21.374000000000002,0
+P07_improved_sim-s2.jsonl,P07,improved,2,44.888,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.836,24.656,0
+P08_baseline_sim-s2.jsonl,P08,baseline,2,47.592,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.558,24.523000000000003,0
+P08_improved_sim-s1.jsonl,P08,improved,1,49.304,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.6434999999999995,24.244999999999997,0
+P09_baseline_sim-s1.jsonl,P09,baseline,1,37.666,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.306,20.719,0
+P09_improved_sim-s2.jsonl,P09,improved,2,38.658,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.587,22.705,0
+P10_baseline_sim-s2.jsonl,P10,baseline,2,54.998,3,3,3,3,"{'APOLOGETIC': 2, 'PLAYFUL': 1}",6.795,39.41,0
+P10_improved_sim-s1.jsonl,P10,improved,1,58.206,3,3,3,3,"{'APOLOGETIC': 1, 'HAPPY': 1, 'PLAYFUL': 1}",5.998,38.919000000000004,0
+P11_baseline_sim-s1.jsonl,P11,baseline,1,36.623,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.229,19.796,0
+P11_improved_sim-s2.jsonl,P11,improved,2,38.926,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.3955,20.108999999999998,0
+P12_baseline_sim-s2.jsonl,P12,baseline,2,60.079,2,2,2,2,"{'APOLOGETIC': 1, 'HAPPY': 1}",6.4975000000000005,,0
+P12_improved_sim-s1.jsonl,P12,improved,1,66.654,2,2,2,2,"{'SURPRISED': 1, 'PLAYFUL': 1}",6.8445,38.372,0

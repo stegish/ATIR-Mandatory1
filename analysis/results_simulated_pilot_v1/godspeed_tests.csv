@@ -1,0 +1,6 @@
+Scale,Median diff,W,n≠0,p,r_rb,p (Holm)
+Anthropomorphism,0.50,0.0,11,< .001,1.00,0.004
+Animacy,0.50,0.0,12,< .001,1.00,0.002
+Likeability,0.20,0.0,10,0.002,1.00,0.004
+Perceived Intelligence,0.00,17.0,8,0.961,-0.06,0.961
+Perceived Safety,-0.33,1.5,12,0.001,-0.96,0.004

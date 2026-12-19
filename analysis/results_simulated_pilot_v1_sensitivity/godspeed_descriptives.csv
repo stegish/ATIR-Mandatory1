@@ -1,0 +1,11 @@
+Scale,Condition,M,SD,Median,Mode (items),α
+Anthropomorphism,Baseline,2.33,0.26,2.40,2,0.69
+Anthropomorphism,Improved,2.82,0.39,3.00,3,0.85
+Animacy,Baseline,2.83,0.29,3.00,2/3,0.83
+Animacy,Improved,3.39,0.31,3.50,4,0.85
+Likeability,Baseline,3.80,0.40,4.00,4,0.97
+Likeability,Improved,4.02,0.51,4.20,4,0.96
+Perceived Intelligence,Baseline,3.60,0.32,3.60,4,0.79
+Perceived Intelligence,Improved,3.33,0.44,3.40,3,0.87
+Perceived Safety,Baseline,4.00,0.17,4.00,4,0.17
+Perceived Safety,Improved,3.59,0.28,3.67,4,0.60

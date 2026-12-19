@@ -1,0 +1,18 @@
+{"t": 0.0, "wall": "2026-12-17T15:40:12.942", "event": "session_start", "participant": "P03", "condition": "improved", "session_index": 2, "camera_hint": false, "simulated": true, "card": "A"}
+{"t": 0.0, "wall": "2026-12-17T15:40:12.943", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T15:40:12.943", "event": "greeting", "text": "Hi! What can I make you today?"}
+{"t": 3.393, "wall": "2026-12-17T15:40:12.943", "event": "robot_turn_end"}
+{"t": 11.393, "wall": "2026-12-17T15:40:30.899", "event": "user_utterance", "text": "Hello again. Do you have the pumpkin spice latte?", "turn": 1}
+{"t": 12.977, "wall": "2026-12-17T15:40:32.483", "event": "reply_tag", "tag": "SURPRISED"}
+{"t": 14.741, "wall": "2026-12-17T15:40:34.247", "event": "robot_reply", "text": "We don’t do pumpkin spice here, but we’ve got caramel syrup that’s close!"}
+{"t": 14.741, "wall": "2026-12-17T15:40:34.247", "event": "robot_speech_queued", "since_request_s": 3.348}
+{"t": 14.741, "wall": "2026-12-17T15:40:34.247", "event": "response_latency", "seconds": 6.748}
+{"t": 19.556, "wall": "2026-12-17T15:40:34.249", "event": "robot_turn_end"}
+{"t": 30.357, "wall": "2026-12-17T15:40:59.533", "event": "user_utterance", "text": "Caramel is not pumpkin. No. I want a medium latte, with oat milk and vanilla syrup.", "turn": 2}
+{"t": 31.81, "wall": "2026-12-17T15:41:00.986", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 32.928, "wall": "2026-12-17T15:41:02.104", "event": "robot_reply", "text": "Medium oat latte with vanilla syrup — on the way!"}
+{"t": 32.928, "wall": "2026-12-17T15:41:02.104", "event": "robot_speech_queued", "since_request_s": 2.571}
+{"t": 32.928, "wall": "2026-12-17T15:41:02.104", "event": "response_latency", "seconds": 5.971}
+{"t": 36.632, "wall": "2026-12-17T15:41:02.106", "event": "robot_turn_end"}
+{"t": 36.633, "wall": "2026-12-17T15:41:02.107", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 36.633, "wall": "2026-12-17T15:41:02.107", "event": "session_end", "reason": "order_confirmed", "duration_s": 36.633, "user_turns": 2, "replies_with_tag": 2, "replies_without_tag": 0, "tag_counts": {"SURPRISED": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 31.81, "mean_response_latency_s": 6.359457432499994}

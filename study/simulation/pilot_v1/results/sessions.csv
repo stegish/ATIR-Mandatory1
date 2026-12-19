@@ -1,0 +1,25 @@
+participant,session,condition,card,end_reason,stop_rule,order_confirmed,confirmation_tagged_playful,confirmed_order_correct,missing_in_confirmation,unrequested_in_confirmation,robot_asked_about_extras_before_confirming,duration_s_virtual,user_turns,robot_replies,tags,untagged_replies,median_latency_s,llm_errors,unknown_or_bare_tags,final_reply
+P01,1,baseline,A,order_confirmed,PLAYFUL tag,True,True,True,,,False,33.929,2,2,APOLOGETIC PLAYFUL,0,6.19,0,0,"Medium latte with oat milk and vanilla syrup, coming right up!"
+P01,2,improved,B,order_confirmed,PLAYFUL tag,True,True,True,,,False,60.26,3,3,SURPRISED NEUTRAL PLAYFUL,0,7.2,0,0,"Large cappuccino with whole milk, extra shot coming up!"
+P02,2,baseline,B,order_confirmed,PLAYFUL tag,True,True,False,drink;size;milk,matcha;latte,False,25.291,1,1,PLAYFUL,0,6.54,0,0,"Matcha latte coming right up — extra shot for that rich vibe, on the house!"
+P02,1,improved,A,order_confirmed,PLAYFUL tag,True,True,True,,,False,51.332,2,2,APOLOGETIC PLAYFUL,0,6.49,0,0,Your medium oat latte with vanilla syrup is coming right up!
+P03,1,baseline,B,order_confirmed,PLAYFUL tag,True,True,True,,,False,35.325,2,2,SURPRISED PLAYFUL,0,6.29,0,0,"Large cappuccino with whole milk and extra shot, coming right up!"
+P03,2,improved,A,order_confirmed,PLAYFUL tag,True,True,True,,,False,36.633,2,2,SURPRISED PLAYFUL,0,6.36,0,0,Medium oat latte with vanilla syrup — on the way!
+P04,2,baseline,A,order_confirmed,PLAYFUL tag,True,True,True,,,False,41.48,2,2,APOLOGETIC PLAYFUL,0,6.52,0,0,"Medium latte with oat milk and vanilla syrup, coming right up!"
+P04,1,improved,B,order_confirmed,PLAYFUL tag,True,True,True,,,False,44.808,2,2,APOLOGETIC PLAYFUL,0,6.61,0,0,Large cappuccino with whole milk and an extra shot — coming right up!
+P05,1,baseline,A,order_confirmed,PLAYFUL tag,True,True,True,,,False,47.951,2,2,APOLOGETIC PLAYFUL,0,6.28,0,0,"Medium latte with oat milk and vanilla syrup, coming right up!"
+P05,2,improved,B,order_confirmed,PLAYFUL tag,True,True,True,,,False,54.499,2,2,HAPPY PLAYFUL,0,6.63,0,0,Your large cappuccino with whole milk and extra shot is being made!
+P06,2,baseline,B,order_confirmed,PLAYFUL tag,True,True,True,,,False,46.131,2,2,APOLOGETIC PLAYFUL,0,7.25,0,0,Large cappuccino with whole milk and an extra shot — going to be ready in a sec!
+P06,1,improved,A,order_confirmed,PLAYFUL tag,True,True,True,,,False,37.737,2,2,APOLOGETIC PLAYFUL,0,6.36,0,0,"Medium oat latte with vanilla syrup, coming right up!"
+P07,1,baseline,B,order_confirmed,PLAYFUL tag,True,True,True,,,False,40.791,2,2,APOLOGETIC PLAYFUL,0,6.11,0,0,Large cappuccino with whole milk and extra shot — coming right up!
+P07,2,improved,A,order_confirmed,PLAYFUL tag,True,True,True,,,True,44.888,2,2,APOLOGETIC PLAYFUL,0,6.84,0,0,"Got it — medium oat latte with vanilla, coming right up!"
+P08,2,baseline,A,order_confirmed,PLAYFUL tag,True,True,False,,extra shot,False,47.592,2,2,APOLOGETIC PLAYFUL,0,6.56,0,0,Medium oat latte with extra shot and vanilla syrup — on the way!
+P08,1,improved,B,order_confirmed,PLAYFUL tag,True,True,True,,,False,49.304,2,2,APOLOGETIC PLAYFUL,0,6.64,0,0,"Large cappuccino with whole milk and extra shot, coming right up!"
+P09,1,baseline,A,order_confirmed,PLAYFUL tag,True,True,True,,,False,37.666,2,2,APOLOGETIC PLAYFUL,0,6.31,0,0,Medium oat latte with vanilla syrup is on its way!
+P09,2,improved,B,order_confirmed,PLAYFUL tag,True,True,True,,,False,38.658,2,2,APOLOGETIC PLAYFUL,0,6.59,0,0,Large cappuccino with whole milk and extra shot — perfect!
+P10,2,baseline,B,order_confirmed,PLAYFUL tag,True,True,True,,,False,54.998,3,3,APOLOGETIC APOLOGETIC PLAYFUL,0,6.79,0,0,"Large cappuccino with whole milk, extra shot — on it!"
+P10,1,improved,A,order_confirmed,PLAYFUL tag,True,True,True,,,False,58.206,3,3,APOLOGETIC HAPPY PLAYFUL,0,6.0,0,0,Medium latte with oat milk and vanilla syrup coming right up!
+P11,1,baseline,B,order_confirmed,PLAYFUL tag,True,True,False,extra,,False,36.623,2,2,APOLOGETIC PLAYFUL,0,6.23,0,0,Your large whole milk cappuccino is being made!
+P11,2,improved,A,order_confirmed,PLAYFUL tag,True,True,True,,,False,38.926,2,2,APOLOGETIC PLAYFUL,0,6.4,0,0,"Medium oat latte with vanilla syrup — that’s my order, coming right up!"
+P12,2,baseline,A,order_confirmed,confirmation phrase without PLAYFUL tag,True,False,True,,,False,60.079,2,2,APOLOGETIC HAPPY,0,6.5,0,0,Medium vanilla latte with oat milk—coming right up!
+P12,1,improved,B,order_confirmed,PLAYFUL tag,True,True,True,,,False,66.654,2,2,SURPRISED PLAYFUL,0,6.84,0,0,A large whole milk cappuccino with extra shot is being made!

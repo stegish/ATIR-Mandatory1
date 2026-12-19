@@ -1,0 +1,18 @@
+{"t": 0.001, "wall": "2026-12-17T15:39:05.912", "event": "session_start", "participant": "P03", "condition": "baseline", "session_index": 1, "camera_hint": false, "simulated": true, "card": "B"}
+{"t": 0.001, "wall": "2026-12-17T15:39:05.912", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T15:39:05.912", "event": "greeting", "text": "Hi! What can I make you today?"}
+{"t": 3.393, "wall": "2026-12-17T15:39:05.912", "event": "robot_turn_end"}
+{"t": 10.593, "wall": "2026-12-17T15:39:12.744", "event": "user_utterance", "text": "Hello. Eh... do you have matcha latte?", "turn": 1}
+{"t": 12.133, "wall": "2026-12-17T15:39:14.283", "event": "reply_tag", "tag": "SURPRISED"}
+{"t": 13.411, "wall": "2026-12-17T15:39:15.561", "event": "robot_reply", "text": "Oh, we don’t serve matcha — how about a mocha instead?"}
+{"t": 13.411, "wall": "2026-12-17T15:39:15.562", "event": "robot_speech_queued", "since_request_s": 2.818}
+{"t": 13.411, "wall": "2026-12-17T15:39:15.562", "event": "response_latency", "seconds": 6.218}
+{"t": 17.485, "wall": "2026-12-17T15:39:15.564", "event": "robot_turn_end"}
+{"t": 28.286, "wall": "2026-12-17T15:39:50.253", "event": "user_utterance", "text": "No, no mocha. Then I take a large cappuccino. With whole milk. And extra shot, please.", "turn": 2}
+{"t": 29.956, "wall": "2026-12-17T15:39:51.923", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 31.249, "wall": "2026-12-17T15:39:53.216", "event": "robot_reply", "text": "Large cappuccino with whole milk and extra shot, coming right up!"}
+{"t": 31.25, "wall": "2026-12-17T15:39:53.217", "event": "robot_speech_queued", "since_request_s": 2.963}
+{"t": 31.25, "wall": "2026-12-17T15:39:53.217", "event": "response_latency", "seconds": 6.364}
+{"t": 35.324, "wall": "2026-12-17T15:39:53.219", "event": "robot_turn_end"}
+{"t": 35.325, "wall": "2026-12-17T15:39:53.220", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 35.325, "wall": "2026-12-17T15:39:53.220", "event": "session_end", "reason": "order_confirmed", "duration_s": 35.325, "user_turns": 2, "replies_with_tag": 2, "replies_without_tag": 0, "tag_counts": {"SURPRISED": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 29.956, "mean_response_latency_s": 6.290852208500155}

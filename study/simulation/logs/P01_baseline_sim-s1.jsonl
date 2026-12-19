@@ -1,0 +1,20 @@
+{"t": 0.0, "wall": "2026-12-17T16:18:15.077", "event": "session_start", "participant": "P01", "condition": "baseline", "session_index": 1, "camera_hint": false, "simulated": true, "card": "A"}
+{"t": 0.0, "wall": "2026-12-17T16:18:15.078", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T16:18:15.078", "event": "greeting", "text": "Hi! What can I make you today?"}
+{"t": 3.227, "wall": "2026-12-17T16:18:22.849", "event": "robot_turn_end"}
+{"t": 7.304, "wall": "2026-12-17T16:19:32.720", "event": "sim_participant_said", "text": "Hi. Do you have pumpkin spice latte?", "heard": "Hi, do you have pumpkin spice latte?", "voice": "en_GB-alan-medium", "asr_s": 0.303, "speech_s": 3.077}
+{"t": 10.607, "wall": "2026-12-17T16:19:32.720", "event": "user_utterance", "text": "Hi, do you have pumpkin spice latte?", "turn": 1}
+{"t": 12.114, "wall": "2026-12-17T16:19:34.227", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 14.059, "wall": "2026-12-17T16:19:36.172", "event": "robot_reply", "text": "We don't have pumpkin spice, but a regular latte with caramel syrup is our closest match."}
+{"t": 14.059, "wall": "2026-12-17T16:19:36.172", "event": "robot_speech_queued", "since_request_s": 3.452}
+{"t": 14.059, "wall": "2026-12-17T16:19:36.172", "event": "response_latency", "seconds": 6.755}
+{"t": 20.026, "wall": "2026-12-17T16:19:37.224", "event": "robot_turn_end"}
+{"t": 26.786, "wall": "2026-12-17T16:21:39.847", "event": "sim_participant_said", "text": "Okay, no. Then I'll take a medium latte with oat milk and vanilla syrup.", "heard": "Okay, no. Then I'll take a medium-larty with oat milk and vanilla syrup.", "voice": "en_GB-alan-medium", "asr_s": 0.398, "speech_s": 5.712}
+{"t": 30.184, "wall": "2026-12-17T16:21:39.848", "event": "user_utterance", "text": "Okay, no. Then I'll take a medium-larty with oat milk and vanilla syrup.", "turn": 2}
+{"t": 32.088, "wall": "2026-12-17T16:21:41.752", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 33.48, "wall": "2026-12-17T16:21:43.143", "event": "robot_reply", "text": "Medium large latte with oat milk and vanilla syrup, being made!"}
+{"t": 33.48, "wall": "2026-12-17T16:21:43.144", "event": "robot_speech_queued", "since_request_s": 3.296}
+{"t": 33.48, "wall": "2026-12-17T16:21:43.144", "event": "response_latency", "seconds": 6.694}
+{"t": 38.077, "wall": "2026-12-17T16:21:44.168", "event": "robot_turn_end"}
+{"t": 38.132, "wall": "2026-12-17T16:21:44.223", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 38.132, "wall": "2026-12-17T16:21:44.223", "event": "session_end", "reason": "order_confirmed", "duration_s": 38.132, "user_turns": 2, "replies_with_tag": 2, "replies_without_tag": 0, "tag_counts": {"APOLOGETIC": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 32.088, "mean_response_latency_s": 6.724348231499789}

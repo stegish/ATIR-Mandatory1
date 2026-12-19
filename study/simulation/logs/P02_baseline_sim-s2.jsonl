@@ -1,0 +1,20 @@
+{"t": 0.0, "wall": "2026-12-17T16:24:50.134", "event": "session_start", "participant": "P02", "condition": "baseline", "session_index": 2, "camera_hint": false, "simulated": true, "card": "B"}
+{"t": 0.0, "wall": "2026-12-17T16:24:50.134", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T16:24:50.135", "event": "greeting", "text": "Hi! What can I make you today?"}
+{"t": 3.25, "wall": "2026-12-17T16:24:52.384", "event": "robot_turn_end"}
+{"t": 9.846, "wall": "2026-12-17T16:26:29.424", "event": "sim_participant_said", "text": "Ciao again! Hello! So, I wanted to ask, do you have matcha latte? I love matcha.", "heard": "Ciao again. Hello. So I wanted to ask, do you have metallate? I love metcha.", "voice": "en_US-lessac-medium", "asr_s": 0.357, "speech_s": 5.596}
+{"t": 13.203, "wall": "2026-12-17T16:26:29.425", "event": "user_utterance", "text": "Ciao again. Hello. So I wanted to ask, do you have metallate? I love metcha.", "turn": 1}
+{"t": 14.838, "wall": "2026-12-17T16:26:31.060", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 16.765, "wall": "2026-12-17T16:26:32.987", "event": "robot_reply", "text": "Sorry, we don’t serve metallate, but our mocha might be what you’re craving!"}
+{"t": 16.765, "wall": "2026-12-17T16:26:32.987", "event": "robot_speech_queued", "since_request_s": 3.562}
+{"t": 16.765, "wall": "2026-12-17T16:26:32.987", "event": "response_latency", "seconds": 6.919}
+{"t": 21.328, "wall": "2026-12-17T16:26:34.017", "event": "robot_turn_end"}
+{"t": 32.034, "wall": "2026-12-17T16:27:27.354", "event": "sim_participant_said", "text": "Metallate! Ha, no, matcha, the green tea one. But it's fine, no problem. So can I have a large cappuccino, please, with whole milk and one extra shot of espresso?", "heard": "Medlate, hot no matcha, the green T1, but it's fine, no problem. So can I have a large cappuccino? Please, with whole milk and one extra shot of espresso.", "voice": "en_US-lessac-medium", "asr_s": 0.38, "speech_s": 9.636}
+{"t": 35.414, "wall": "2026-12-17T16:27:27.354", "event": "user_utterance", "text": "Medlate, hot no matcha, the green T1, but it's fine, no problem. So can I have a large cappuccino? Please, with whole milk and one extra shot of espresso.", "turn": 2}
+{"t": 37.619, "wall": "2026-12-17T16:27:29.560", "event": "reply_tag", "tag": "HAPPY"}
+{"t": 39.269, "wall": "2026-12-17T16:27:31.209", "event": "robot_reply", "text": "A large cappuccino with whole milk and an extra shot is being made!"}
+{"t": 39.269, "wall": "2026-12-17T16:27:31.209", "event": "robot_speech_queued", "since_request_s": 3.855}
+{"t": 39.269, "wall": "2026-12-17T16:27:31.209", "event": "response_latency", "seconds": 7.234}
+{"t": 43.843, "wall": "2026-12-17T16:27:32.474", "event": "robot_turn_end"}
+{"t": 43.976, "wall": "2026-12-17T16:27:32.607", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "confirmation phrase without PLAYFUL tag"}
+{"t": 43.976, "wall": "2026-12-17T16:27:32.607", "event": "session_end", "reason": "order_confirmed", "duration_s": 43.976, "user_turns": 2, "replies_with_tag": 2, "replies_without_tag": 0, "tag_counts": {"APOLOGETIC": 1, "HAPPY": 1}, "time_to_order_confirmed_s": null, "mean_response_latency_s": 7.0767593324999325}

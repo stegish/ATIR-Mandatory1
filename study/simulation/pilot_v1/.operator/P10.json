@@ -1,0 +1,59 @@
+{
+ "participant": "P10",
+ "stage": "done",
+ "sessions": {
+  "1": {
+   "condition": "improved",
+   "card": "A"
+  },
+  "2": {
+   "condition": "baseline",
+   "card": "B"
+  }
+ },
+ "current": {
+  "session": 2,
+  "condition": "baseline",
+  "card": "B",
+  "history": [
+   [
+    "[customer walked up to the counter]",
+    "[HAPPY] Hi! What can I make you today?"
+   ],
+   [
+    "Hi. Do you have a matcha latte?",
+    "[APOLOGETIC] Sorry, we don't do matcha — how about a lavender cold brew instead?"
+   ],
+   [
+    "No, thank you. Is that a real recommendation, or just something you're supposed to suggest?",
+    "[APOLOGETIC] It's a suggestion — our regulars love the oat milk flat white more often."
+   ],
+   [
+    "Okay. I'll just have a large cappuccino with whole milk and an extra shot, please.",
+    "[PLAYFUL] Large cappuccino with whole milk, extra shot — on it!"
+   ]
+  ],
+  "vclock": 54.998,
+  "has_greeted": true,
+  "replies": 4,
+  "log_path": "/home/stego/uni/ATIR/ATIR-Mandatory1/study/simulation/logs/P10_baseline_sim-s2.jsonl",
+  "logger": {
+   "_turns": 3,
+   "_tagged_replies": 3,
+   "_untagged_replies": 0,
+   "_tag_counts": {
+    "APOLOGETIC": 2,
+    "PLAYFUL": 1
+   },
+   "_first_order_confirmed_at": 50.003,
+   "_latencies": [
+    6.481171894999989,
+    6.794823068000142,
+    6.822627055000112
+   ]
+  },
+  "ended": "order_confirmed"
+ },
+ "created": "2026-12-17T15:38:56",
+ "finished": "2026-12-17T15:42:35"
+}

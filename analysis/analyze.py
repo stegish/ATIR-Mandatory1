@@ -133,11 +133,12 @@ def rank_biserial(diff):
 
 def wilcoxon(a, b):
     """Paired test of a vs b. Returns (W, p, r_rb, n_nonzero)."""
-    diff = np.asarray(a, float) - np.asarray(b, float)
+    # Round so equal differences of item means (e.g. 3.2-2.6 and 4.0-3.4) tie exactly.
+    diff = np.round(np.asarray(a, float) - np.asarray(b, float), 9)
     nz = int((diff != 0).sum())
     if nz == 0:
         return np.nan, 1.0, 0.0, 0
-    res = stats.wilcoxon(a, b, zero_method="wilcox")
+    res = stats.wilcoxon(diff, zero_method="wilcox")
     return res.statistic, res.pvalue, rank_biserial(diff), nz
 
 
@@ -216,7 +217,7 @@ def load_logs(log_dir, participants):
             "participant": pid,
             "condition": start.get("condition"),
             "session_index": start.get("session_index"),
-            "duration_s": end["duration_s"] if end else (events[-1]["t"] if events else np.nan),
+            "duration_s": end.get("duration_s", end["t"]) if end else (events[-1]["t"] if events else np.nan),
             "user_turns": sum(e["event"] == "user_utterance" for e in events),
             "robot_replies": len(tags),
             "tagged_replies": sum(t is not None for t in tags),
@@ -249,11 +250,15 @@ def style_axes(ax):
     ax.set_axisbelow(True)
 
 
-def paired_panels(wide_by_measure, path, title, note=None):
+def paired_panels(wide_by_measure, path, title, note=None, for_report=False):
     """One panel per measure: each participant's two ratings joined by a line,
-    with the median of each condition as a short black bar."""
+    with the median of each condition as a short black bar.
+    for_report: no title or explanation (the report's caption gives them) and larger
+    text, for a figure set at full text width. A data label (note) is still drawn."""
     names = list(wide_by_measure)
-    fig, axes = plt.subplots(1, len(names), figsize=(2.3 * len(names) + 0.6, 3.6),
+    fs = 1.35 if for_report else 1.0
+    fig, axes = plt.subplots(1, len(names),
+                             figsize=(2.3 * len(names) + 0.6, 3.0 if for_report else 3.6),
                              sharey=True, dpi=200)
     axes = np.atleast_1d(axes)
     rng = np.random.default_rng(0)
@@ -273,9 +278,17 @@ def paired_panels(wide_by_measure, path, title, note=None):
         ax.set_xlim(-0.5, 1.5)
         ax.set_ylim(0.8, 5.2)
         ax.set_yticks([1, 2, 3, 4, 5])
-        ax.set_title(name, fontsize=10, color=TEXT)
+        ax.set_title(name, fontsize=10 * fs, color=TEXT)
         style_axes(ax)
-    axes[0].set_ylabel("Rating (1–5)", color=TEXT2, fontsize=9)
+        ax.tick_params(labelsize=9 * fs)
+    axes[0].set_ylabel("Rating (1–5)", color=TEXT2, fontsize=9 * fs)
+    if for_report:
+        if note:
+            fig.text(0.01, 0.005, note, fontsize=8 * fs, color=TEXT2, ha="left", va="bottom")
+        fig.tight_layout(rect=(0, 0.05 if note else 0, 1, 1))
+        fig.savefig(path, facecolor="white")
+        plt.close(fig)
+        return
     fig.suptitle(title, fontsize=11, color=TEXT, x=0.01, ha="left")
     caption = "Lines join each participant's two ratings; black bars are medians."
     if note:
@@ -395,9 +408,12 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--exclude", default="", help="Comma-separated participant IDs to drop")
     ap.add_argument("--demo", action="store_true", help="Run on simulated data")
+    ap.add_argument("--label", default=None,
+                    help="Data label shown in the summary title and figure captions, "
+                         "e.g. for the LLM-agent simulation")
     args = ap.parse_args()
 
-    note = None
+    note = args.label
     if args.demo:
         tmp = tempfile.mkdtemp(prefix="hri_demo_")
         args.data_dir, args.log_dir = make_demo(tmp)
@@ -446,7 +462,10 @@ def main():
     if n == 0:
         sys.exit("No participant has questionnaires for both conditions yet.")
 
-    lines = ["# Results" + (" — SIMULATED DATA (pipeline test)" if args.demo else ""), ""]
+    title_suffix = " — SIMULATED DATA (pipeline test)" if args.demo else ""
+    if args.label and not args.demo:
+        title_suffix = f" — {args.label}"
+    lines = ["# Results" + title_suffix, ""]
     lines.append(f"Participants with both sessions: **N = {n}**"
                  + (f" (excluded: {', '.join(sorted(excluded))})" if excluded else ""))
     order_counts = post_c.drop_duplicates("participant")["order"].value_counts()
@@ -522,7 +541,7 @@ def main():
     ord_rows = []
     for scale in GODSPEED:
         wide = wides[scale]
-        diff = wide["improved"] - wide["baseline"]
+        diff = (wide["improved"] - wide["baseline"]).round(9)
         orders = post_c.drop_duplicates("participant").set_index("participant")["order"]
         g1 = diff[orders.reindex(diff.index) == "baseline first"]
         g2 = diff[orders.reindex(diff.index) == "improved first"]
@@ -620,12 +639,16 @@ def main():
     # ---- figures
     paired_panels(wides, os.path.join(out, "fig_godspeed_paired.png"),
                   "Godspeed scores per participant, baseline vs improved", note)
+    paired_panels(wides, os.path.join(out, "fig_godspeed_paired_report.png"),
+                  None, note, for_report=True)
     difference_plot(wides, os.path.join(out, "fig_godspeed_differences.png"),
                     "Within-participant difference per Godspeed scale", note)
     paired_panels(single_wides, os.path.join(out, "fig_checks_paired.png"),
                   "Manipulation check and task items", note)
     lines += ["## Figures", "",
               "- `fig_godspeed_paired.png`: each participant's two scores per scale",
+              "- `fig_godspeed_paired_report.png`: the same without title, larger text, "
+              "for the report at full width",
               "- `fig_godspeed_differences.png`: improved − baseline per participant",
               "- `fig_checks_paired.png`: manipulation check and task items", ""]
 

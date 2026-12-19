@@ -1,0 +1,20 @@
+{"t": 0.0, "wall": "2026-12-17T16:28:17.137", "event": "session_start", "participant": "P03", "condition": "improved", "session_index": 2, "camera_hint": false, "simulated": true, "card": "A"}
+{"t": 0.0, "wall": "2026-12-17T16:28:17.137", "event": "face_detected"}
+{"t": 0.809, "wall": "2026-12-17T16:28:17.146", "event": "greeting", "text": "Hi! What can I make you today?"}
+{"t": 3.247, "wall": "2026-12-17T16:28:19.508", "event": "robot_turn_end"}
+{"t": 7.382, "wall": "2026-12-17T16:28:28.065", "event": "sim_participant_said", "text": "Hello. Do you have the pumpkin spice latte?", "heard": "below the pumpkin spice latte.", "voice": "en_GB-northern_english_male-medium", "asr_s": 0.673, "speech_s": 3.135}
+{"t": 11.055, "wall": "2026-12-17T16:28:28.065", "event": "user_utterance", "text": "below the pumpkin spice latte.", "turn": 1}
+{"t": 12.788, "wall": "2026-12-17T16:28:29.798", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 14.526, "wall": "2026-12-17T16:28:31.536", "event": "robot_reply", "text": "Sorry, we don't have pumpkin spice — how about a classic latte instead?"}
+{"t": 14.526, "wall": "2026-12-17T16:28:31.536", "event": "robot_speech_queued", "since_request_s": 3.471}
+{"t": 14.526, "wall": "2026-12-17T16:28:31.536", "event": "response_latency", "seconds": 7.144}
+{"t": 19.448, "wall": "2026-12-17T16:28:31.788", "event": "robot_turn_end"}
+{"t": 26.036, "wall": "2026-12-17T16:28:39.608", "event": "sim_participant_said", "text": "Yes, okay. A latte. Medium. With oat milk and vanilla syrup.", "heard": "Yes, okay. I love it. Medium without milk and vanilla syrup.", "voice": "en_GB-northern_english_male-medium", "asr_s": 0.646, "speech_s": 5.538}
+{"t": 29.682, "wall": "2026-12-17T16:28:39.608", "event": "user_utterance", "text": "Yes, okay. I love it. Medium without milk and vanilla syrup.", "turn": 2}
+{"t": 30.942, "wall": "2026-12-17T16:28:40.868", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 32.1, "wall": "2026-12-17T16:28:42.025", "event": "robot_reply", "text": "Your medium espresso with vanilla syrup is on the way!"}
+{"t": 32.1, "wall": "2026-12-17T16:28:42.026", "event": "robot_speech_queued", "since_request_s": 2.418}
+{"t": 32.1, "wall": "2026-12-17T16:28:42.026", "event": "response_latency", "seconds": 6.064}
+{"t": 35.711, "wall": "2026-12-17T16:28:42.319", "event": "robot_turn_end"}
+{"t": 35.78, "wall": "2026-12-17T16:28:42.388", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 35.78, "wall": "2026-12-17T16:28:42.388", "event": "session_end", "reason": "order_confirmed", "duration_s": 35.78, "user_turns": 2, "replies_with_tag": 2, "replies_without_tag": 0, "tag_counts": {"APOLOGETIC": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 30.942, "mean_response_latency_s": 6.603890981999939}

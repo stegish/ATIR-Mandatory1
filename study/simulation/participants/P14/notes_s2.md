@@ -1,0 +1,1 @@
+it didnt get the matcha thing, offered a small oat latte which i didnt ask for. then said it didnt understand and asked flat white or cappuccino even though i said cappuccino. then at the end it said apple pie cappuccino with oat milk?? i said whole milk. whatever, it ended so i didnt bother correcting. kinda annoying. face mostly just eyes, didnt notice much.

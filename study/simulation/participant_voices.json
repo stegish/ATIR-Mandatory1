@@ -1,0 +1,82 @@
+{
+ "P01": {
+  "voice": "en_GB-alan-medium",
+  "length_scale": 1.0,
+  "snr_db": 25
+ },
+ "P02": {
+  "voice": "en_US-lessac-medium",
+  "length_scale": 0.92,
+  "snr_db": 24
+ },
+ "P03": {
+  "voice": "en_GB-northern_english_male-medium",
+  "length_scale": 1.1,
+  "snr_db": 23
+ },
+ "P04": {
+  "voice": "en_GB-jenny_dioco-medium",
+  "length_scale": 1.0,
+  "snr_db": 26
+ },
+ "P05": {
+  "voice": "en_US-joe-medium",
+  "length_scale": 0.92,
+  "snr_db": 23
+ },
+ "P06": {
+  "voice": "en_US-kristin-medium",
+  "length_scale": 1.12,
+  "snr_db": 16
+ },
+ "P07": {
+  "voice": "en_GB-alba-medium",
+  "length_scale": 1.0,
+  "snr_db": 25
+ },
+ "P08": {
+  "voice": "en_US-lessac-medium",
+  "length_scale": 1.0,
+  "snr_db": 25
+ },
+ "P09": {
+  "voice": "en_US-ryan-medium",
+  "length_scale": 1.0,
+  "snr_db": 25
+ },
+ "P10": {
+  "voice": "en_GB-alba-medium",
+  "length_scale": 1.05,
+  "snr_db": 24
+ },
+ "P11": {
+  "voice": "en_US-ryan-medium",
+  "length_scale": 0.85,
+  "snr_db": 23
+ },
+ "P12": {
+  "voice": "en_US-kristin-medium",
+  "length_scale": 1.2,
+  "snr_db": 22
+ },
+ "P13": {
+  "voice": "en_GB-jenny_dioco-medium",
+  "length_scale": 0.95,
+  "snr_db": 26
+ },
+ "P14": {
+  "voice": "en_US-joe-medium",
+  "length_scale": 1.05,
+  "snr_db": 15
+ },
+ "P15": {
+  "voice": "en_US-lessac-medium",
+  "length_scale": 1.1,
+  "snr_db": 22
+ },
+ "P16": {
+  "voice": "en_GB-northern_english_male-medium",
+  "length_scale": 0.9,
+  "snr_db": 27
+ }
+}

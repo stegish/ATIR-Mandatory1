@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Build report/report.pdf from report/report_draft.md. No local TeX is needed.
+#   ./report/compile         -> report/report.pdf
+#   ./report/compile clean   -> remove report/build/
+# Pandoc (on the host) converts the Markdown to LaTeX. latexmk/pdflatex then run in the
+# pinned TeX Live container also used by ~/uni/Research_Project/report/compile.
+# Edit report_draft.md, not build/report.tex: the .tex file is regenerated on every run.
+set -euo pipefail
+cd "$(dirname "$(realpath "$0")")"
+image=texlive/texlive@sha256:3a3949a847929f989eb70a4c92ba43b38dcd4242e08a8a6a0b6f5ef3db1525ee
+case "${1:-pdf}" in
+  pdf)
+    mkdir -p build
+    pandoc report_draft.md -s -o build/report.tex \
+      --shift-heading-level-by=-1 --lua-filter=tex/figures.lua -H tex/header.tex \
+      -V papersize=a4 -V geometry:margin=2cm -V fontsize=11pt -V colorlinks=true
+    # Mount the project root so the figure path ../analysis/... resolves from report/.
+    docker run --rm --network none -u "$(id -u):$(id -g)" -e HOME=/tmp \
+      -v "$PWD/..:/work" -w /work/report "$image" \
+      latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error \
+      -outdir=build build/report.tex > build/latexmk.out 2>&1 \
+      || { grep -A5 -E '^!|Error' build/latexmk.out >&2; echo "LaTeX failed: see report/build/latexmk.out" >&2; exit 1; }
+    cp build/report.pdf report.pdf
+    # Warn about anything still to fill in: [brackets] in the text or the placeholder note.
+    left=$(perl -0777 -ne 'print "  $&\n" while /(?<!`)\[[^\]`]+\](?!\()|Placeholder numbers/g' report_draft.md)
+    if [ -n "$left" ]; then
+      printf 'WARNING: still to fill in or delete in report_draft.md:\n%s\n' "$left" >&2
+    fi
+    echo "Wrote report/report.pdf ($(pdfinfo report.pdf | awk '/^Pages:/ {print $2}') pages)" ;;
+  clean) rm -rf build ;;
+  *) echo "Usage: $0 [pdf|clean]" >&2; exit 2 ;;
+esac

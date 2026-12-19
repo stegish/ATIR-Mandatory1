@@ -1,0 +1,1 @@
+Same deal, easy. No matcha, fine. This time the face did more, happy squinty eyes with little pink cheeks, even a wink with a tongue out at the end, which made me smile. Felt friendlier and more alive than the first time. Still waits a few seconds before answering, and the "we're about coffee, not art" line was a funny reply. Order repeated back correctly.

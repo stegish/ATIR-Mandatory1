@@ -1,0 +1,20 @@
+{"t": 0.0, "wall": "2026-12-17T16:20:52.066", "event": "session_start", "participant": "P05", "condition": "improved", "session_index": 2, "camera_hint": false, "simulated": true, "card": "B"}
+{"t": 0.0, "wall": "2026-12-17T16:20:52.066", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T16:20:52.067", "event": "greeting", "text": "Hey there, welcome in! What can I get started for you?"}
+{"t": 4.609, "wall": "2026-12-17T16:20:54.366", "event": "robot_turn_end"}
+{"t": 11.472, "wall": "2026-12-17T16:23:04.767", "event": "sim_participant_said", "text": "Yo dude, nice to meet you! Do you guys happen to have a matcha latte? Asking for a friend.", "heard": "You all did. Nice to meet you. Do you guys happen to have a match a lot to ask me for a friend?", "voice": "en_US-joe-medium", "asr_s": 0.349, "speech_s": 5.863}
+{"t": 14.821, "wall": "2026-12-17T16:23:04.768", "event": "user_utterance", "text": "You all did. Nice to meet you. Do you guys happen to have a match a lot to ask me for a friend?", "turn": 1}
+{"t": 16.418, "wall": "2026-12-17T16:23:06.365", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 17.792, "wall": "2026-12-17T16:23:07.739", "event": "robot_reply", "text": "Sorry, we don’t serve matches — how about an espresso instead?"}
+{"t": 17.792, "wall": "2026-12-17T16:23:07.739", "event": "robot_speech_queued", "since_request_s": 2.972}
+{"t": 17.793, "wall": "2026-12-17T16:23:07.739", "event": "response_latency", "seconds": 6.32}
+{"t": 22.448, "wall": "2026-12-17T16:23:08.691", "event": "robot_turn_end"}
+{"t": 33.156, "wall": "2026-12-17T16:25:50.022", "event": "sim_participant_said", "text": "Matches, lol, like for lighting a fire? Nah dude, matcha. Whatever, no worries. I'll take a large cappuccino with whole milk and an extra shot.", "heard": "matches well like for lighting a buyer not do match it whatever no worries I'll take a large cappuccino with whole milk and an extra shot", "voice": "en_US-joe-medium", "asr_s": 0.348, "speech_s": 9.636}
+{"t": 36.505, "wall": "2026-12-17T16:25:50.022", "event": "user_utterance", "text": "matches well like for lighting a buyer not do match it whatever no worries I'll take a large cappuccino with whole milk and an extra shot", "turn": 2}
+{"t": 38.472, "wall": "2026-12-17T16:25:51.989", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 39.963, "wall": "2026-12-17T16:25:53.480", "event": "robot_reply", "text": "Large cappuccino with whole milk, extra shot — coming right up!"}
+{"t": 39.963, "wall": "2026-12-17T16:25:53.480", "event": "robot_speech_queued", "since_request_s": 3.458}
+{"t": 39.963, "wall": "2026-12-17T16:25:53.480", "event": "response_latency", "seconds": 6.807}
+{"t": 44.677, "wall": "2026-12-17T16:25:54.494", "event": "robot_turn_end"}
+{"t": 44.727, "wall": "2026-12-17T16:25:54.544", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 44.727, "wall": "2026-12-17T16:25:54.544", "event": "session_end", "reason": "order_confirmed", "duration_s": 44.727, "user_turns": 2, "replies_with_tag": 2, "replies_without_tag": 0, "tag_counts": {"APOLOGETIC": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 38.472, "mean_response_latency_s": 6.56347506900056}

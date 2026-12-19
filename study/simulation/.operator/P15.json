@@ -1,0 +1,54 @@
+{
+ "participant": "P15",
+ "stage": "done",
+ "sessions": {
+  "1": {
+   "condition": "baseline",
+   "card": "B"
+  },
+  "2": {
+   "condition": "improved",
+   "card": "A"
+  }
+ },
+ "current": {
+  "session": 2,
+  "condition": "improved",
+  "card": "A",
+  "history": [
+   [
+    "[customer walked up to the counter]",
+    "[HAPPY] Hi! What can I make you today?"
+   ],
+   [
+    "Hello, first I want to ask, do you have a pumpkin spice lye?",
+    "[APOLOGETIC] Sorry, we don’t serve pumpkin spice lye, but we do have seasonal hot chocolate with vanilla syrup. Would that interest you?"
+   ],
+   [
+    "No, thank you. No hot chocolate. I would like a medium latte without no cant vanilla syrup. Please.",
+    "[PLAYFUL] Medium latte, oat milk, going right now!"
+   ]
+  ],
+  "vclock": 39.772,
+  "has_greeted": true,
+  "replies": 3,
+  "log_path": "/home/stego/uni/ATIR/ATIR-Mandatory1/study/simulation/logs/P15_improved_sim-s2.jsonl",
+  "logger": {
+   "_turns": 2,
+   "_tagged_replies": 2,
+   "_untagged_replies": 0,
+   "_tag_counts": {
+    "APOLOGETIC": 1,
+    "PLAYFUL": 1
+   },
+   "_first_order_confirmed_at": 35.299,
+   "_latencies": [
+    6.649363569999878,
+    6.41853816800085
+   ]
+  },
+  "ended": "order_confirmed"
+ },
+ "created": "2026-12-17T16:18:04",
+ "finished": "2026-12-17T16:27:13"
+}

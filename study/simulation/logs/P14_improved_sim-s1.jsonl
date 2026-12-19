@@ -1,0 +1,27 @@
+{"t": 0.0, "wall": "2026-12-17T16:18:08.910", "event": "session_start", "participant": "P14", "condition": "improved", "session_index": 1, "camera_hint": false, "simulated": true, "card": "A"}
+{"t": 0.0, "wall": "2026-12-17T16:18:08.910", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T16:18:08.910", "event": "greeting", "text": "Hi! What can I make you today?"}
+{"t": 3.273, "wall": "2026-12-17T16:18:18.199", "event": "robot_turn_end"}
+{"t": 7.071, "wall": "2026-12-17T16:18:49.154", "event": "sim_participant_said", "text": "Uh, do you have pumpkin spice latte?", "heard": "You have pump and space locked in.", "voice": "en_US-joe-medium", "asr_s": 0.295, "speech_s": 2.798}
+{"t": 10.366, "wall": "2026-12-17T16:18:49.154", "event": "user_utterance", "text": "You have pump and space locked in.", "turn": 1}
+{"t": 11.521, "wall": "2026-12-17T16:18:50.309", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 12.946, "wall": "2026-12-17T16:18:51.733", "event": "robot_reply", "text": "Sorry, we don't take pumps or cups—how about an espresso shot?"}
+{"t": 12.946, "wall": "2026-12-17T16:18:51.734", "event": "robot_speech_queued", "since_request_s": 2.58}
+{"t": 12.946, "wall": "2026-12-17T16:18:51.734", "event": "response_latency", "seconds": 5.875}
+{"t": 17.288, "wall": "2026-12-17T16:18:52.661", "event": "robot_turn_end"}
+{"t": 27.555, "wall": "2026-12-17T16:20:46.413", "event": "sim_participant_said", "text": "Uh... pumpkin spice. Like, a latte. No? Okay. Then, uh, medium latte. Oat milk, vanilla.", "heard": "of pumpkin spice like a lot. Okay, no. Okay, no.", "voice": "en_US-joe-medium", "asr_s": 0.359, "speech_s": 9.207}
+{"t": 30.914, "wall": "2026-12-17T16:20:46.422", "event": "user_utterance", "text": "of pumpkin spice like a lot. Okay, no. Okay, no.", "turn": 2}
+{"t": 33.09, "wall": "2026-12-17T16:20:48.598", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 35.533, "wall": "2026-12-17T16:20:51.040", "event": "robot_reply", "text": "I'm sorry, but we can't make pumpkin anything, as it's not on our menu—try a latte instead?"}
+{"t": 35.533, "wall": "2026-12-17T16:20:51.040", "event": "robot_speech_queued", "since_request_s": 4.618}
+{"t": 35.533, "wall": "2026-12-17T16:20:51.040", "event": "response_latency", "seconds": 7.978}
+{"t": 41.93, "wall": "2026-12-17T16:20:52.210", "event": "robot_turn_end"}
+{"t": 47.471, "wall": "2026-12-17T16:22:57.020", "event": "sim_participant_said", "text": "Yeah. Latte. Medium, with oat milk and vanilla.", "heard": "Yeah, life in, medium with oatmeal can vanilla.", "voice": "en_US-joe-medium", "asr_s": 0.329, "speech_s": 4.458}
+{"t": 50.8, "wall": "2026-12-17T16:22:57.028", "event": "user_utterance", "text": "Yeah, life in, medium with oatmeal can vanilla.", "turn": 3}
+{"t": 53.043, "wall": "2026-12-17T16:22:59.271", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 54.357, "wall": "2026-12-17T16:23:00.585", "event": "robot_reply", "text": "Medium oat milk latte with vanilla syrup, coming right up!"}
+{"t": 54.357, "wall": "2026-12-17T16:23:00.585", "event": "robot_speech_queued", "since_request_s": 3.557}
+{"t": 54.357, "wall": "2026-12-17T16:23:00.585", "event": "response_latency", "seconds": 6.886}
+{"t": 58.572, "wall": "2026-12-17T16:23:01.582", "event": "robot_turn_end"}
+{"t": 58.675, "wall": "2026-12-17T16:23:01.686", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 58.675, "wall": "2026-12-17T16:23:01.686", "event": "session_end", "reason": "order_confirmed", "duration_s": 58.675, "user_turns": 3, "replies_with_tag": 3, "replies_without_tag": 0, "tag_counts": {"APOLOGETIC": 2, "PLAYFUL": 1}, "time_to_order_confirmed_s": 53.043, "mean_response_latency_s": 6.912885192333306}

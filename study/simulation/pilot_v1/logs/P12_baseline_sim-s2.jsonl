@@ -1,0 +1,18 @@
+{"t": 0.0, "wall": "2026-12-17T15:40:30.714", "event": "session_start", "participant": "P12", "condition": "baseline", "session_index": 2, "camera_hint": false, "simulated": true, "card": "A"}
+{"t": 0.0, "wall": "2026-12-17T15:40:30.714", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T15:40:30.715", "event": "greeting", "text": "Hey there, welcome in! What can I get started for you?"}
+{"t": 4.875, "wall": "2026-12-17T15:40:30.715", "event": "robot_turn_end"}
+{"t": 25.675, "wall": "2026-12-17T15:40:45.982", "event": "user_utterance", "text": "Hello again, my dear! It's me once more, I'm back for another one. Tell me, do you have the pumpkin spice latte? My grandson says it is very popular with the young people in autumn, but I have never tried it.", "turn": 1}
+{"t": 26.806, "wall": "2026-12-17T15:40:47.113", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 28.664, "wall": "2026-12-17T15:40:48.971", "event": "robot_reply", "text": "Oops, we don't have pumpkin spice latte—how about a vanilla latte instead?"}
+{"t": 28.664, "wall": "2026-12-17T15:40:48.971", "event": "robot_speech_queued", "since_request_s": 2.988}
+{"t": 28.664, "wall": "2026-12-17T15:40:48.971", "event": "response_latency", "seconds": 6.389}
+{"t": 33.108, "wall": "2026-12-17T15:40:48.973", "event": "robot_turn_end"}
+{"t": 53.909, "wall": "2026-12-17T15:41:22.439", "event": "user_utterance", "text": "Oh, you must have read my mind! Yes, a vanilla latte is just what I wanted. A medium one, please. And with the oat milk, if you have it. My stomach doesn't like so much ordinary milk in the afternoon anymore.", "turn": 2}
+{"t": 55.979, "wall": "2026-12-17T15:41:24.509", "event": "reply_tag", "tag": "HAPPY"}
+{"t": 57.115, "wall": "2026-12-17T15:41:25.645", "event": "robot_reply", "text": "Medium vanilla latte with oat milk—coming right up!"}
+{"t": 57.115, "wall": "2026-12-17T15:41:25.645", "event": "robot_speech_queued", "since_request_s": 3.206}
+{"t": 57.115, "wall": "2026-12-17T15:41:25.645", "event": "response_latency", "seconds": 6.606}
+{"t": 60.078, "wall": "2026-12-17T15:41:25.647", "event": "robot_turn_end"}
+{"t": 60.079, "wall": "2026-12-17T15:41:25.648", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "confirmation phrase without PLAYFUL tag"}
+{"t": 60.079, "wall": "2026-12-17T15:41:25.648", "event": "session_end", "reason": "order_confirmed", "duration_s": 60.079, "user_turns": 2, "replies_with_tag": 2, "replies_without_tag": 0, "tag_counts": {"APOLOGETIC": 1, "HAPPY": 1}, "time_to_order_confirmed_s": null, "mean_response_latency_s": 6.497546236500057}

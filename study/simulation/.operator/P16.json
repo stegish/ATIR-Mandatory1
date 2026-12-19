@@ -1,0 +1,65 @@
+{
+ "participant": "P16",
+ "stage": "done",
+ "sessions": {
+  "1": {
+   "condition": "improved",
+   "card": "B"
+  },
+  "2": {
+   "condition": "baseline",
+   "card": "A"
+  }
+ },
+ "current": {
+  "session": 2,
+  "condition": "baseline",
+  "card": "A",
+  "history": [
+   [
+    "[customer walked up to the counter]",
+    "[HAPPY] Hi! What can I make you today?"
+   ],
+   [
+    "You got pumpkin spice latte.",
+    "[SURPRISED] Pumpkin spice isn’t on the menu, but I’d love a regular latte with caramel syrup instead!"
+   ],
+   [
+    "Now I'm Eric Harano, medium latte oatmeal quickener zero.",
+    "[APOLOGETIC] No pumpkin spice or \"oatmeal quickener\" on the menu — how about a medium oat latte with caramel syrup instead?"
+   ],
+   [
+    "Due to I said vanilla not caramel. Medium latte, oh no, coconut syrup.",
+    "[SURPRISED] Coconut isn’t an extra, but I’ll make your medium oat latte with vanilla syrup — enjoy!"
+   ],
+   [
+    "Yeah, that's it. Thanks.",
+    "[PLAYFUL] Medium oat latte with vanilla syrup coming right up!"
+   ]
+  ],
+  "vclock": 71.632,
+  "has_greeted": true,
+  "replies": 5,
+  "log_path": "/home/stego/uni/ATIR/ATIR-Mandatory1/study/simulation/logs/P16_baseline_sim-s2.jsonl",
+  "logger": {
+   "_turns": 4,
+   "_tagged_replies": 4,
+   "_untagged_replies": 0,
+   "_tag_counts": {
+    "SURPRISED": 2,
+    "APOLOGETIC": 1,
+    "PLAYFUL": 1
+   },
+   "_first_order_confirmed_at": 66.746,
+   "_latencies": [
+    7.036785749000046,
+    7.687939912000729,
+    7.166986858999735,
+    5.9157384560003266
+   ]
+  },
+  "ended": "order_confirmed"
+ },
+ "created": "2026-12-17T16:27:30",
+ "finished": "2026-12-17T16:29:39"
+}

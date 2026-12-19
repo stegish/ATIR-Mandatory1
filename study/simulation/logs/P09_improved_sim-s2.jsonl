@@ -1,0 +1,20 @@
+{"t": 0.0, "wall": "2026-12-17T16:21:46.753", "event": "session_start", "participant": "P09", "condition": "improved", "session_index": 2, "camera_hint": false, "simulated": true, "card": "B"}
+{"t": 0.0, "wall": "2026-12-17T16:21:46.753", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T16:21:46.753", "event": "greeting", "text": "Hi! What can I make you today?"}
+{"t": 3.227, "wall": "2026-12-17T16:21:48.699", "event": "robot_turn_end"}
+{"t": 5.922, "wall": "2026-12-17T16:23:40.586", "event": "sim_participant_said", "text": "Hi. Do you guys do matcha latte?", "heard": "Alright, do you guys do match a lot, hey?", "voice": "en_US-ryan-medium", "asr_s": 0.32, "speech_s": 1.695}
+{"t": 9.242, "wall": "2026-12-17T16:23:40.586", "event": "user_utterance", "text": "Alright, do you guys do match a lot, hey?", "turn": 1}
+{"t": 10.822, "wall": "2026-12-17T16:23:42.165", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 11.768, "wall": "2026-12-17T16:23:43.112", "event": "robot_speech_queued", "since_request_s": 2.525}
+{"t": 11.777, "wall": "2026-12-17T16:23:43.121", "event": "response_latency", "seconds": 5.846}
+{"t": 12.205, "wall": "2026-12-17T16:23:43.549", "event": "robot_reply", "text": "Sorry, we only have espresso for matching. Maybe an espresso?"}
+{"t": 16.919, "wall": "2026-12-17T16:23:44.547", "event": "robot_turn_end"}
+{"t": 23.855, "wall": "2026-12-17T16:25:11.577", "event": "sim_participant_said", "text": "Espresso for matching? Okay, never mind. Can I get a large cappuccino, whole milk, with an extra shot?", "heard": "Espresso for matching? Okay, never mind. Can I get a large taperchino whole milk with an extra shot?", "voice": "en_US-ryan-medium", "asr_s": 0.366, "speech_s": 5.886}
+{"t": 27.221, "wall": "2026-12-17T16:25:11.577", "event": "user_utterance", "text": "Espresso for matching? Okay, never mind. Can I get a large taperchino whole milk with an extra shot?", "turn": 2}
+{"t": 29.114, "wall": "2026-12-17T16:25:13.470", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 30.346, "wall": "2026-12-17T16:25:14.701", "event": "robot_reply", "text": "Large espresso with whole milk and extra shot on the way!"}
+{"t": 30.346, "wall": "2026-12-17T16:25:14.701", "event": "robot_speech_queued", "since_request_s": 3.124}
+{"t": 30.346, "wall": "2026-12-17T16:25:14.702", "event": "response_latency", "seconds": 6.49}
+{"t": 34.2, "wall": "2026-12-17T16:25:15.748", "event": "robot_turn_end"}
+{"t": 34.251, "wall": "2026-12-17T16:25:15.798", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 34.251, "wall": "2026-12-17T16:25:15.798", "event": "session_end", "reason": "order_confirmed", "duration_s": 34.251, "user_turns": 2, "replies_with_tag": 2, "replies_without_tag": 0, "tag_counts": {"APOLOGETIC": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 29.114, "mean_response_latency_s": 6.168079166499865}

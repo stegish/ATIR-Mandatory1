@@ -1,0 +1,20 @@
+{"t": 0.0, "wall": "2026-12-17T16:18:15.550", "event": "session_start", "participant": "P12", "condition": "improved", "session_index": 1, "camera_hint": false, "simulated": true, "card": "B"}
+{"t": 0.0, "wall": "2026-12-17T16:18:15.550", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T16:18:15.550", "event": "greeting", "text": "Hi! What can I make you today?"}
+{"t": 3.262, "wall": "2026-12-17T16:18:20.061", "event": "robot_turn_end"}
+{"t": 13.504, "wall": "2026-12-17T16:19:03.477", "event": "sim_participant_said", "text": "Oh, hello there! Aren't you a sweet little thing. Tell me, my dear, do you have a matcha latte? My grandson keeps talking about it.", "heard": "Oh, hello there, and she was sweet little thing. Tell me, my dear, do you have a matcha-larity? My grandson keeps talking about it.", "voice": "en_US-kristin-medium", "asr_s": 0.367, "speech_s": 9.242}
+{"t": 16.871, "wall": "2026-12-17T16:19:03.485", "event": "user_utterance", "text": "Oh, hello there, and she was sweet little thing. Tell me, my dear, do you have a matcha-larity? My grandson keeps talking about it.", "turn": 1}
+{"t": 18.411, "wall": "2026-12-17T16:19:05.025", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 20.608, "wall": "2026-12-17T16:19:07.222", "event": "robot_reply", "text": "Sorry, we don’t serve matcha latte, but I can make a green tea latte for you if you’d like?"}
+{"t": 20.608, "wall": "2026-12-17T16:19:07.223", "event": "robot_speech_queued", "since_request_s": 3.737}
+{"t": 20.608, "wall": "2026-12-17T16:19:07.223", "event": "response_latency", "seconds": 7.105}
+{"t": 26.46, "wall": "2026-12-17T16:19:08.287", "event": "robot_turn_end"}
+{"t": 44.297, "wall": "2026-12-17T16:21:04.518", "event": "sim_participant_said", "text": "Oh, that's alright, dear, I think that is nearly the same thing anyway, isn't it? No, I will have a cappuccino please. A large one, with whole milk, and an extra shot of coffee in it. I need to keep up with my grandson today.", "heard": "Oh, that's all right. Dear, I think that is nearly the same thing. Anyways, isn't it? No. I will have a cappuccino please. A large one. With home milk and an extra shot of coffee in it, I need to keep up with my grants in today.", "voice": "en_US-kristin-medium", "asr_s": 0.419, "speech_s": 16.8}
+{"t": 47.716, "wall": "2026-12-17T16:21:04.519", "event": "user_utterance", "text": "Oh, that's all right. Dear, I think that is nearly the same thing. Anyways, isn't it? No. I will have a cappuccino please. A large one. With home milk and an extra shot of coffee in it, I need to keep up with my grants in today.", "turn": 2}
+{"t": 49.98, "wall": "2026-12-17T16:21:06.783", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 51.469, "wall": "2026-12-17T16:21:08.272", "event": "robot_reply", "text": "Large cappuccino with whole milk and extra shot — coming right up!"}
+{"t": 51.469, "wall": "2026-12-17T16:21:08.272", "event": "robot_speech_queued", "since_request_s": 3.753}
+{"t": 51.469, "wall": "2026-12-17T16:21:08.272", "event": "response_latency", "seconds": 7.172}
+{"t": 56.241, "wall": "2026-12-17T16:21:09.248", "event": "robot_turn_end"}
+{"t": 56.314, "wall": "2026-12-17T16:21:09.322", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 56.314, "wall": "2026-12-17T16:21:09.322", "event": "session_end", "reason": "order_confirmed", "duration_s": 56.314, "user_turns": 2, "replies_with_tag": 2, "replies_without_tag": 0, "tag_counts": {"APOLOGETIC": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 49.98, "mean_response_latency_s": 7.138336511000034}

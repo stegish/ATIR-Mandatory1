@@ -1,0 +1,15 @@
+file,participant,condition,session_index,duration_s,user_turns,robot_replies,tagged_replies,non_neutral_tags,tag_counts,median_latency_s,time_to_first_confirmation_s,llm_errors
+P01_baseline_20261208-141005.jsonl,P01,baseline,1,40.94,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",7.555,20.617,0
+P01_improved_20261208-141458.jsonl,P01,improved,2,56.078,3,3,3,2,"{'APOLOGETIC': 1, 'NEUTRAL': 1, 'PLAYFUL': 1}",6.943,34.5,0
+P02_baseline_20261208-150649.jsonl,P02,baseline,2,39.761,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.942,20.429000000000002,0
+P02_improved_20261208-150212.jsonl,P02,improved,1,38.086,2,2,2,2,"{'APOLOGETIC': 1, 'HAPPY': 1}",6.6705000000000005,,0
+P03_baseline_20261209-100305.jsonl,P03,baseline,1,58.085,3,3,3,3,"{'SURPRISED': 1, 'APOLOGETIC': 1, 'PLAYFUL': 1}",6.932,36.756,0
+P03_improved_20261209-100812.jsonl,P03,improved,2,42.754,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",7.191000000000001,18.938999999999997,0
+P04_baseline_20261209-113531.jsonl,P04,baseline,2,70.814,4,4,4,3,"{'APOLOGETIC': 2, 'NEUTRAL': 1, 'PLAYFUL': 1}",6.786,50.46,0
+P04_improved_20261209-113020.jsonl,P04,improved,1,40.723,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.663,20.690000000000005,0
+P05_baseline_20261210-160544.jsonl,P05,baseline,1,44.132,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.896,20.866,0
+P05_improved_20261210-161027.jsonl,P05,improved,2,95.235,5,5,5,5,"{'APOLOGETIC': 2, 'SURPRISED': 1, 'HAPPY': 1, 'PLAYFUL': 1}",6.81,73.335,0
+P06_baseline_20261211-094441.jsonl,P06,baseline,2,31.246,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.6765,14.823,0
+P06_improved_20261211-094010.jsonl,P06,improved,1,52.24,3,3,3,2,"{'APOLOGETIC': 1, 'NEUTRAL': 1, 'PLAYFUL': 1}",6.678,31.166,0
+P07_baseline_20261211-131533.jsonl,P07,baseline,1,55.044,3,3,3,3,"{'HAPPY': 2, 'APOLOGETIC': 1}",7.058,,0
+P07_improved_20261211-132009.jsonl,P07,improved,2,39.137,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.963,18.903000000000002,0

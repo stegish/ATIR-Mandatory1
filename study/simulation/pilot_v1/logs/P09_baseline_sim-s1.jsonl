@@ -1,0 +1,18 @@
+{"t": 0.0, "wall": "2026-12-17T15:39:07.614", "event": "session_start", "participant": "P09", "condition": "baseline", "session_index": 1, "camera_hint": false, "simulated": true, "card": "A"}
+{"t": 0.0, "wall": "2026-12-17T15:39:07.615", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T15:39:07.615", "event": "greeting", "text": "Hi! What can I make you today?"}
+{"t": 3.393, "wall": "2026-12-17T15:39:07.615", "event": "robot_turn_end"}
+{"t": 12.193, "wall": "2026-12-17T15:39:40.871", "event": "user_utterance", "text": "Hey. Quick question first, do you have a pumpkin spice latte?", "turn": 1}
+{"t": 13.291, "wall": "2026-12-17T15:39:41.969", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 15.264, "wall": "2026-12-17T15:39:43.941", "event": "robot_reply", "text": "We don't have pumpkin spice lattes, but we've got a cozy mocha if you'd like!"}
+{"t": 15.264, "wall": "2026-12-17T15:39:43.941", "event": "robot_speech_queued", "since_request_s": 3.071}
+{"t": 15.264, "wall": "2026-12-17T15:39:43.941", "event": "response_latency", "seconds": 6.471}
+{"t": 20.819, "wall": "2026-12-17T15:39:43.943", "event": "robot_turn_end"}
+{"t": 31.22, "wall": "2026-12-17T15:40:18.255", "event": "user_utterance", "text": "No worries. Then I'll take a medium latte with oat milk and vanilla syrup, please.", "turn": 2}
+{"t": 32.912, "wall": "2026-12-17T15:40:19.946", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 33.961, "wall": "2026-12-17T15:40:20.995", "event": "robot_reply", "text": "Medium oat latte with vanilla syrup is on its way!"}
+{"t": 33.961, "wall": "2026-12-17T15:40:20.995", "event": "robot_speech_queued", "since_request_s": 2.741}
+{"t": 33.961, "wall": "2026-12-17T15:40:20.996", "event": "response_latency", "seconds": 6.141}
+{"t": 37.665, "wall": "2026-12-17T15:40:20.998", "event": "robot_turn_end"}
+{"t": 37.665, "wall": "2026-12-17T15:40:20.998", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 37.666, "wall": "2026-12-17T15:40:20.998", "event": "session_end", "reason": "order_confirmed", "duration_s": 37.666, "user_turns": 2, "replies_with_tag": 2, "replies_without_tag": 0, "tag_counts": {"APOLOGETIC": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 32.912, "mean_response_latency_s": 6.305845101000159}

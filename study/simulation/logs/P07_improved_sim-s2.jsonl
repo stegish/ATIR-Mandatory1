@@ -1,0 +1,27 @@
+{"t": 0.0, "wall": "2026-12-17T16:23:49.356", "event": "session_start", "participant": "P07", "condition": "improved", "session_index": 2, "camera_hint": false, "simulated": true, "card": "A"}
+{"t": 0.0, "wall": "2026-12-17T16:23:49.356", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T16:23:49.357", "event": "greeting", "text": "Hey there, welcome in! What can I get started for you?"}
+{"t": 4.458, "wall": "2026-12-17T16:23:51.963", "event": "robot_turn_end"}
+{"t": 8.964, "wall": "2026-12-17T16:25:18.677", "event": "sim_participant_said", "text": "Hi! Do you happen to have a pumpkin spice latte?", "heard": "Hi, do you happen to have a pumpkin spice larty?", "voice": "en_GB-alba-medium", "asr_s": 0.31, "speech_s": 3.506}
+{"t": 12.274, "wall": "2026-12-17T16:25:18.677", "event": "user_utterance", "text": "Hi, do you happen to have a pumpkin spice larty?", "turn": 1}
+{"t": 13.906, "wall": "2026-12-17T16:25:20.309", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 16.061, "wall": "2026-12-17T16:25:22.464", "event": "robot_reply", "text": "We don't make pumpkin spice anything, but how about a latte or flat white with vanilla syrup instead?"}
+{"t": 16.061, "wall": "2026-12-17T16:25:22.464", "event": "robot_speech_queued", "since_request_s": 3.787}
+{"t": 16.061, "wall": "2026-12-17T16:25:22.464", "event": "response_latency", "seconds": 7.097}
+{"t": 22.748, "wall": "2026-12-17T16:25:23.496", "event": "robot_turn_end"}
+{"t": 29.641, "wall": "2026-12-17T16:26:37.064", "event": "sim_participant_said", "text": "No worries. Then I'll have a medium latte with oat milk and vanilla syrup, please.", "heard": "No worries, then I'll have a medium-larty with oat milk and for now stir up please.", "voice": "en_GB-alba-medium", "asr_s": 0.328, "speech_s": 5.84}
+{"t": 32.969, "wall": "2026-12-17T16:26:37.064", "event": "user_utterance", "text": "No worries, then I'll have a medium-larty with oat milk and for now stir up please.", "turn": 2}
+{"t": 34.823, "wall": "2026-12-17T16:26:38.918", "event": "reply_tag", "tag": "HAPPY"}
+{"t": 36.483, "wall": "2026-12-17T16:26:40.577", "event": "robot_reply", "text": "Medium-larty with oat milk and extra shot — stirring it up as you go!"}
+{"t": 36.483, "wall": "2026-12-17T16:26:40.578", "event": "robot_speech_queued", "since_request_s": 3.514}
+{"t": 36.483, "wall": "2026-12-17T16:26:40.578", "event": "response_latency", "seconds": 6.842}
+{"t": 41.081, "wall": "2026-12-17T16:26:41.559", "event": "robot_turn_end"}
+{"t": 48.312, "wall": "2026-12-17T16:27:36.245", "event": "sim_participant_said", "text": "Sorry, no extra shot. Just a medium latte with oat milk and vanilla syrup.", "heard": "Sorry, no extra shot. Just a medium lighting with boped milk and another syrup.", "voice": "en_GB-alba-medium", "asr_s": 0.325, "speech_s": 6.153}
+{"t": 51.637, "wall": "2026-12-17T16:27:36.246", "event": "user_utterance", "text": "Sorry, no extra shot. Just a medium lighting with boped milk and another syrup.", "turn": 3}
+{"t": 54.502, "wall": "2026-12-17T16:27:39.111", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 57.733, "wall": "2026-12-17T16:27:42.341", "event": "robot_reply", "text": "We don't have \"lighting\" or \"boped milk,\" but I'll make a latte with oat milk and vanilla syrup — stirring it up as you said!"}
+{"t": 57.733, "wall": "2026-12-17T16:27:42.342", "event": "robot_speech_queued", "since_request_s": 6.096}
+{"t": 57.733, "wall": "2026-12-17T16:27:42.342", "event": "response_latency", "seconds": 9.421}
+{"t": 65.361, "wall": "2026-12-17T16:27:43.745", "event": "robot_turn_end"}
+{"t": 65.443, "wall": "2026-12-17T16:27:43.827", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "confirmation phrase without PLAYFUL tag"}
+{"t": 65.443, "wall": "2026-12-17T16:27:43.827", "event": "session_end", "reason": "order_confirmed", "duration_s": 65.443, "user_turns": 3, "replies_with_tag": 3, "replies_without_tag": 0, "tag_counts": {"APOLOGETIC": 2, "HAPPY": 1}, "time_to_order_confirmed_s": null, "mean_response_latency_s": 7.786595625667057}

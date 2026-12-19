@@ -1,0 +1,27 @@
+{"t": 0.0, "wall": "2026-12-17T16:18:17.741", "event": "session_start", "participant": "P02", "condition": "improved", "session_index": 1, "camera_hint": false, "simulated": true, "card": "A"}
+{"t": 0.0, "wall": "2026-12-17T16:18:17.741", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T16:18:17.741", "event": "greeting", "text": "Hey there, welcome in! What can I get started for you?"}
+{"t": 4.713, "wall": "2026-12-17T16:18:25.516", "event": "robot_turn_end"}
+{"t": 12.203, "wall": "2026-12-17T16:20:09.313", "event": "sim_participant_said", "text": "Ciao! Oh, you are so cute! Hi. Um, before I order, can I ask, do you have the pumpkin spice latte?", "heard": "Ciao! Oh, you are so cute. Hi. Um, before I order, can I ask, do you have the pumpkin spice latte?", "voice": "en_US-lessac-medium", "asr_s": 0.343, "speech_s": 6.49}
+{"t": 15.546, "wall": "2026-12-17T16:20:09.322", "event": "user_utterance", "text": "Ciao! Oh, you are so cute. Hi. Um, before I order, can I ask, do you have the pumpkin spice latte?", "turn": 1}
+{"t": 17.119, "wall": "2026-12-17T16:20:10.895", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 18.99, "wall": "2026-12-17T16:20:12.766", "event": "robot_reply", "text": "Sorry, we don’t have that — but our mocha is warm and spiced with vanilla syrup instead!"}
+{"t": 18.99, "wall": "2026-12-17T16:20:12.766", "event": "robot_speech_queued", "since_request_s": 3.445}
+{"t": 18.99, "wall": "2026-12-17T16:20:12.767", "event": "response_latency", "seconds": 6.787}
+{"t": 25.016, "wall": "2026-12-17T16:20:13.702", "event": "robot_turn_end"}
+{"t": 33.443, "wall": "2026-12-17T16:22:23.048", "event": "sim_participant_said", "text": "Oh no, that's okay, don't worry! Maybe next time. Then I would like a medium latte, please, with oat milk and vanilla syrup.", "heard": "Oh no, that's okay, don't worry. Maybe next time, then I would like a medium latte. Please, without milk and vanilla syrup.", "voice": "en_US-lessac-medium", "asr_s": 0.362, "speech_s": 7.361}
+{"t": 36.805, "wall": "2026-12-17T16:22:23.049", "event": "user_utterance", "text": "Oh no, that's okay, don't worry. Maybe next time, then I would like a medium latte. Please, without milk and vanilla syrup.", "turn": 2}
+{"t": 38.678, "wall": "2026-12-17T16:22:24.922", "event": "reply_tag", "tag": "NEUTRAL"}
+{"t": 39.878, "wall": "2026-12-17T16:22:26.123", "event": "robot_speech_queued", "since_request_s": 3.073}
+{"t": 39.879, "wall": "2026-12-17T16:22:26.123", "event": "response_latency", "seconds": 6.436}
+{"t": 41.188, "wall": "2026-12-17T16:22:27.432", "event": "robot_reply", "text": "Got it — medium latte, no milk or vanilla syrup? That’s an espresso with oat milk and whipped cream on top!"}
+{"t": 47.506, "wall": "2026-12-17T16:22:28.553", "event": "robot_turn_end"}
+{"t": 56.624, "wall": "2026-12-17T16:24:25.413", "event": "sim_participant_said", "text": "No no, sorry, maybe I said it bad. I want the latte WITH oat milk, and WITH vanilla syrup. Medium. No whipped cream, please.", "heard": "No, no, sorry. Media said it bad. I wut the latte with oat milk. And with vanilla syrup. Medium, no whipped cream, please.", "voice": "en_US-lessac-medium", "asr_s": 0.352, "speech_s": 8.069}
+{"t": 59.976, "wall": "2026-12-17T16:24:25.413", "event": "user_utterance", "text": "No, no, sorry. Media said it bad. I wut the latte with oat milk. And with vanilla syrup. Medium, no whipped cream, please.", "turn": 3}
+{"t": 62.607, "wall": "2026-12-17T16:24:28.044", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 63.995, "wall": "2026-12-17T16:24:29.432", "event": "robot_reply", "text": "Medium latte with oat milk and vanilla syrup, coming right up!"}
+{"t": 63.995, "wall": "2026-12-17T16:24:29.432", "event": "robot_speech_queued", "since_request_s": 4.019}
+{"t": 63.995, "wall": "2026-12-17T16:24:29.432", "event": "response_latency", "seconds": 7.371}
+{"t": 68.43, "wall": "2026-12-17T16:24:30.437", "event": "robot_turn_end"}
+{"t": 68.527, "wall": "2026-12-17T16:24:30.534", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 68.527, "wall": "2026-12-17T16:24:30.534", "event": "session_end", "reason": "order_confirmed", "duration_s": 68.527, "user_turns": 3, "replies_with_tag": 3, "replies_without_tag": 0, "tag_counts": {"APOLOGETIC": 1, "NEUTRAL": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 62.607, "mean_response_latency_s": 6.864682963666685}

@@ -1,0 +1,18 @@
+{"t": 0.0, "wall": "2026-12-17T15:40:43.586", "event": "session_start", "participant": "P08", "condition": "baseline", "session_index": 2, "camera_hint": false, "simulated": true, "card": "A"}
+{"t": 0.0, "wall": "2026-12-17T15:40:43.586", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T15:40:43.586", "event": "greeting", "text": "Hey there, welcome in! What can I get started for you?"}
+{"t": 4.875, "wall": "2026-12-17T15:40:43.586", "event": "robot_turn_end"}
+{"t": 16.875, "wall": "2026-12-17T15:41:12.683", "event": "user_utterance", "text": "Hello again! Nice to see you. I was wondering, do you have a pumpkin spice latte by any chance?", "turn": 1}
+{"t": 18.371, "wall": "2026-12-17T15:41:14.179", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 19.974, "wall": "2026-12-17T15:41:15.781", "event": "robot_reply", "text": "Sorry, we don’t make that one — how about an oat milk latte instead?"}
+{"t": 19.974, "wall": "2026-12-17T15:41:15.782", "event": "robot_speech_queued", "since_request_s": 3.099}
+{"t": 19.974, "wall": "2026-12-17T15:41:15.782", "event": "response_latency", "seconds": 6.499}
+{"t": 25.16, "wall": "2026-12-17T15:41:15.784", "event": "robot_turn_end"}
+{"t": 39.56, "wall": "2026-12-17T15:41:40.401", "event": "user_utterance", "text": "Oh, you must be reading my mind! Yes, that's lovely. A medium oat milk latte, please, and could you add some vanilla syrup to it?", "turn": 2}
+{"t": 41.398, "wall": "2026-12-17T15:41:42.239", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 42.777, "wall": "2026-12-17T15:41:43.617", "event": "robot_reply", "text": "Medium oat latte with extra shot and vanilla syrup — on the way!"}
+{"t": 42.777, "wall": "2026-12-17T15:41:43.617", "event": "robot_speech_queued", "since_request_s": 3.217}
+{"t": 42.777, "wall": "2026-12-17T15:41:43.617", "event": "response_latency", "seconds": 6.617}
+{"t": 47.592, "wall": "2026-12-17T15:41:43.619", "event": "robot_turn_end"}
+{"t": 47.592, "wall": "2026-12-17T15:41:43.619", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 47.592, "wall": "2026-12-17T15:41:43.620", "event": "session_end", "reason": "order_confirmed", "duration_s": 47.592, "user_turns": 2, "replies_with_tag": 2, "replies_without_tag": 0, "tag_counts": {"APOLOGETIC": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 41.398, "mean_response_latency_s": 6.557964675500102}

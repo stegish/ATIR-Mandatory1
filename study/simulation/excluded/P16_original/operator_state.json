@@ -1,0 +1,48 @@
+{
+ "participant": "P16",
+ "stage": "done",
+ "sessions": {
+  "1": {
+   "condition": "improved",
+   "card": "B"
+  },
+  "2": {
+   "condition": "baseline",
+   "card": "A"
+  }
+ },
+ "current": {
+  "session": 2,
+  "condition": "baseline",
+  "card": "A",
+  "history": [
+   [
+    "[customer walked up to the counter]",
+    "[HAPPY] Hi! What can I make you today?"
+   ],
+   [
+    "We're going to pump in space later, you've got that.",
+    "[SURPRISED] Oh wow, space? We'll get it on the menu soon!"
+   ]
+  ],
+  "vclock": 16.42,
+  "has_greeted": true,
+  "replies": 2,
+  "log_path": "/home/stego/uni/ATIR/ATIR-Mandatory1/study/simulation/logs/P16_baseline_sim-s2.jsonl",
+  "logger": {
+   "_turns": 1,
+   "_tagged_replies": 1,
+   "_untagged_replies": 0,
+   "_tag_counts": {
+    "SURPRISED": 1
+   },
+   "_first_order_confirmed_at": null,
+   "_latencies": [
+    5.528524381000352
+   ]
+  },
+  "ended": "order_confirmed"
+ },
+ "created": "2026-12-17T16:18:03",
+ "finished": "2026-12-17T16:26:17"
+}

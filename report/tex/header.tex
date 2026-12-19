@@ -1,0 +1,16 @@
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\usepackage{url}
+\usepackage{float}
+\floatplacement{figure}{htbp}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+% Compact title block instead of the default one, which leaves a large gap at the top.
+\makeatletter
+\renewcommand\@maketitle{\begin{center}{\Large\bfseries\@title\par}\end{center}\vskip 0.3em}
+\makeatother
+\setlength{\tabcolsep}{4pt}
+\usepackage{enumitem}
+\setlist{topsep=3pt}
+\usepackage{booktabs}
+\captionsetup[table]{position=top}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}

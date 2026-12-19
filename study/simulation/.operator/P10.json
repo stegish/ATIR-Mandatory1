@@ -1,0 +1,54 @@
+{
+ "participant": "P10",
+ "stage": "done",
+ "sessions": {
+  "1": {
+   "condition": "improved",
+   "card": "A"
+  },
+  "2": {
+   "condition": "baseline",
+   "card": "B"
+  }
+ },
+ "current": {
+  "session": 2,
+  "condition": "baseline",
+  "card": "B",
+  "history": [
+   [
+    "[customer walked up to the counter]",
+    "[HAPPY] Hi! What can I make you today?"
+   ],
+   [
+    "Hi, do you have matcha larty?",
+    "[APOLOGETIC] We don't offer matcha larty, but we have a latte with oat milk that's close by."
+   ],
+   [
+    "That's not really the same thing, but okay. Then I'd like a large cappuccino with whole milk and extra shot, please.",
+    "[PLAYFUL] Large cappuccino with whole milk and an extra shot is on its way!"
+   ]
+  ],
+  "vclock": 39.024,
+  "has_greeted": true,
+  "replies": 3,
+  "log_path": "/home/stego/uni/ATIR/ATIR-Mandatory1/study/simulation/logs/P10_baseline_sim-s2.jsonl",
+  "logger": {
+   "_turns": 2,
+   "_tagged_replies": 2,
+   "_untagged_replies": 0,
+   "_tag_counts": {
+    "APOLOGETIC": 1,
+    "PLAYFUL": 1
+   },
+   "_first_order_confirmed_at": 33.145,
+   "_latencies": [
+    7.054836772999806,
+    6.826132230999974
+   ]
+  },
+  "ended": "order_confirmed"
+ },
+ "created": "2026-12-17T16:18:02",
+ "finished": "2026-12-17T16:27:30"
+}

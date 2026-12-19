@@ -1,0 +1,3 @@
+This time the face felt more alive: happy squinty eyes with little pink blush marks when it spoke, brows and eyes changing. Warmer and cuter than the first one, I think.
+But the actual replies were messy. It said "medium-larty" and added an extra shot I never asked for, then after I corrected it, it started talking about "lighting" and "boped milk", which made no sense. Not sure the vanilla and oat milk got through properly, it sounded like it was reading garbled speech recognition back at me. Slightly confusing to end on.
+Pumpkin spice answer was fine and polite. Waits of 7-9 seconds were noticeable again.

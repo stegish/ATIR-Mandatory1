@@ -1,0 +1,20 @@
+{"t": 0.0, "wall": "2026-12-17T16:22:02.866", "event": "session_start", "participant": "P01", "condition": "improved", "session_index": 2, "camera_hint": false, "simulated": true, "card": "B"}
+{"t": 0.0, "wall": "2026-12-17T16:22:02.866", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T16:22:02.866", "event": "greeting", "text": "Hi! What can I make you today?"}
+{"t": 3.296, "wall": "2026-12-17T16:22:04.250", "event": "robot_turn_end"}
+{"t": 6.921, "wall": "2026-12-17T16:23:56.251", "event": "sim_participant_said", "text": "Hi. Do you have matcha latte?", "heard": "Hi, do you have match and artie?", "voice": "en_GB-alan-medium", "asr_s": 0.31, "speech_s": 2.624}
+{"t": 10.231, "wall": "2026-12-17T16:23:56.251", "event": "user_utterance", "text": "Hi, do you have match and artie?", "turn": 1}
+{"t": 11.89, "wall": "2026-12-17T16:23:57.910", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 13.617, "wall": "2026-12-17T16:23:59.638", "event": "robot_reply", "text": "Oops, we don’t have those—maybe a mocha or flat white instead?"}
+{"t": 13.618, "wall": "2026-12-17T16:23:59.638", "event": "robot_speech_queued", "since_request_s": 3.386}
+{"t": 13.618, "wall": "2026-12-17T16:23:59.638", "event": "response_latency", "seconds": 6.697}
+{"t": 17.913, "wall": "2026-12-17T16:24:00.695", "event": "robot_turn_end"}
+{"t": 25.435, "wall": "2026-12-17T16:25:42.494", "event": "sim_participant_said", "text": "No, that's fine. A large cappuccino with whole milk and an extra shot, please.", "heard": "No, that's fine. A large cappuccino with whole milk and an extra shot, please.", "voice": "en_GB-alan-medium", "asr_s": 0.333, "speech_s": 6.467}
+{"t": 28.768, "wall": "2026-12-17T16:25:42.494", "event": "user_utterance", "text": "No, that's fine. A large cappuccino with whole milk and an extra shot, please.", "turn": 2}
+{"t": 30.391, "wall": "2026-12-17T16:25:44.117", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 31.877, "wall": "2026-12-17T16:25:45.603", "event": "robot_reply", "text": "Large cappuccino with whole milk and extra shot, on the way!"}
+{"t": 31.878, "wall": "2026-12-17T16:25:45.603", "event": "robot_speech_queued", "since_request_s": 3.109}
+{"t": 31.878, "wall": "2026-12-17T16:25:45.603", "event": "response_latency", "seconds": 6.443}
+{"t": 35.906, "wall": "2026-12-17T16:25:46.660", "event": "robot_turn_end"}
+{"t": 35.951, "wall": "2026-12-17T16:25:46.705", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 35.951, "wall": "2026-12-17T16:25:46.705", "event": "session_end", "reason": "order_confirmed", "duration_s": 35.951, "user_turns": 2, "replies_with_tag": 2, "replies_without_tag": 0, "tag_counts": {"APOLOGETIC": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 30.391, "mean_response_latency_s": 6.56968262700002}

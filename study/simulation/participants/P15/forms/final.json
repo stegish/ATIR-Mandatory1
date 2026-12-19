@@ -1,0 +1,16 @@
+{
+ "participant": "P15",
+ "submitted": "2026-12-17T16:27:05",
+ "preferred": "none",
+ "preferred_why": "In both I got my coffee but the robot did not understand me well the first time in both. In the first it repeated my full order, in the second the face was nicer. So I cannot say one is better.",
+ "noticed_difference": "yes",
+ "difference_description": "In the second conversation the face moved more, it had pink cheeks and eyebrows moving. In the first the face was more simple. Also in the second the robot did not say vanilla syrup when it repeated my order.",
+ "comments": "The waiting before it answers is long. It would be good if it repeats the whole order so I can check it.",
+ "raw": {
+  "q2": "none",
+  "q3": "In both I got my coffee but the robot did not understand me well the first time in both. In the first it repeated my full order, in the second the face was nicer. So I cannot say one is better.",
+  "q4": "yes",
+  "q5": "In the second conversation the face moved more, it had pink cheeks and eyebrows moving. In the first the face was more simple. Also in the second the robot did not say vanilla syrup when it repeated my order.",
+  "q6": "The waiting before it answers is long. It would be good if it repeats the whole order so I can check it."
+ }
+}

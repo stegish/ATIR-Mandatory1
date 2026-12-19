@@ -1,0 +1,20 @@
+{"t": 0.003, "wall": "2026-12-17T16:18:09.104", "event": "session_start", "participant": "P05", "condition": "baseline", "session_index": 1, "camera_hint": false, "simulated": true, "card": "A"}
+{"t": 0.003, "wall": "2026-12-17T16:18:09.104", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T16:18:09.104", "event": "greeting", "text": "Hi! What can I make you today?"}
+{"t": 3.227, "wall": "2026-12-17T16:18:18.548", "event": "robot_turn_end"}
+{"t": 9.44, "wall": "2026-12-17T16:18:41.755", "event": "sim_participant_said", "text": "Yo, what's up! Quick question first, do you guys have a pumpkin spice latte?", "heard": "Yo, what's up? Quick question first. Do you guys have a pumpkin spice lot?", "voice": "en_US-joe-medium", "asr_s": 0.316, "speech_s": 5.213}
+{"t": 12.756, "wall": "2026-12-17T16:18:41.755", "event": "user_utterance", "text": "Yo, what's up? Quick question first. Do you guys have a pumpkin spice lot?", "turn": 1}
+{"t": 14.285, "wall": "2026-12-17T16:18:43.284", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 16.318, "wall": "2026-12-17T16:18:45.317", "event": "robot_reply", "text": "We don't have pumpkin spice lot, but we do have caramel syrup — would that work for your drink?"}
+{"t": 16.318, "wall": "2026-12-17T16:18:45.317", "event": "robot_speech_queued", "since_request_s": 3.562}
+{"t": 16.318, "wall": "2026-12-17T16:18:45.317", "event": "response_latency", "seconds": 6.878}
+{"t": 22.204, "wall": "2026-12-17T16:18:46.458", "event": "robot_turn_end"}
+{"t": 30.985, "wall": "2026-12-17T16:20:38.979", "event": "sim_participant_said", "text": "Haha no pumpkin spice, rip. Nah caramel's fine, but actually I'll just take a medium latte with oat milk and vanilla syrup.", "heard": "I don't pumpkins spice rip, not caramels fine, but actually I'll just take a medium latte with oat coconut vanilla syrup.", "voice": "en_US-joe-medium", "asr_s": 0.358, "speech_s": 7.721}
+{"t": 34.343, "wall": "2026-12-17T16:20:38.988", "event": "user_utterance", "text": "I don't pumpkins spice rip, not caramels fine, but actually I'll just take a medium latte with oat coconut vanilla syrup.", "turn": 2}
+{"t": 36.245, "wall": "2026-12-17T16:20:40.890", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 37.656, "wall": "2026-12-17T16:20:42.300", "event": "robot_reply", "text": "Medium latte with oat milk and vanilla syrup — that's being made!"}
+{"t": 37.656, "wall": "2026-12-17T16:20:42.300", "event": "robot_speech_queued", "since_request_s": 3.313}
+{"t": 37.656, "wall": "2026-12-17T16:20:42.300", "event": "response_latency", "seconds": 6.671}
+{"t": 42.126, "wall": "2026-12-17T16:20:43.268", "event": "robot_turn_end"}
+{"t": 42.196, "wall": "2026-12-17T16:20:43.338", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 42.196, "wall": "2026-12-17T16:20:43.338", "event": "session_end", "reason": "order_confirmed", "duration_s": 42.196, "user_turns": 2, "replies_with_tag": 2, "replies_without_tag": 0, "tag_counts": {"APOLOGETIC": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 36.245, "mean_response_latency_s": 6.774525063999818}

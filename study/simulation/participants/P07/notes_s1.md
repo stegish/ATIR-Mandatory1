@@ -1,0 +1,3 @@
+Fairly pleasant, friendly little guy. Greeting was warm. The face was cute: dots, eyes that squint/blink, mouth that changes shape when it talks. It did seem to change expression a bit, though I didn't really read much into it.
+Odd bits: the "no teeth to worry about" joke for the matcha question was a weird non-sequitur. Then it said "we don't serve gin" and offered a flat white when I'd said cappuccino, so it clearly misheard/mixed things up. Had to repeat myself. It got there in the end, but the "Oh wow" before confirming felt a bit off.
+The wait of ~6-7 seconds before each answer felt long, you start wondering if it heard you. Didn't mind much, but a real barista would react faster.

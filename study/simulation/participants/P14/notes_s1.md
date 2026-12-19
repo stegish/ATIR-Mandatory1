@@ -1,0 +1,1 @@
+ok so it asked what i want. i asked about pumpkin spice and it said something weird about pumps and cups?? didnt really get it. then said no pumpkin. fine. ordered the latte and it got it in the end. took a while before it answered, kinda awkward waiting. face had eyes that changed a bit, ok i guess. a bit cringe talking to it but not terrible.

@@ -1,0 +1,48 @@
+{"t": 0.0, "wall": "2026-12-17T16:18:17.184", "event": "session_start", "participant": "P03", "condition": "baseline", "session_index": 1, "camera_hint": false, "simulated": true, "card": "B"}
+{"t": 0.0, "wall": "2026-12-17T16:18:17.184", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T16:18:17.185", "event": "greeting", "text": "Hi! What can I make you today?"}
+{"t": 3.273, "wall": "2026-12-17T16:18:24.745", "event": "robot_turn_end"}
+{"t": 7.187, "wall": "2026-12-17T16:20:02.258", "event": "sim_participant_said", "text": "Yes, hello. Eh... do you have matcha latte?", "heard": "This is the love I do have much love to eat.", "voice": "en_GB-northern_english_male-medium", "asr_s": 0.308, "speech_s": 2.914}
+{"t": 10.495, "wall": "2026-12-17T16:20:02.267", "event": "user_utterance", "text": "This is the love I do have much love to eat.", "turn": 1}
+{"t": 12.006, "wall": "2026-12-17T16:20:03.778", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 13.391, "wall": "2026-12-17T16:20:05.163", "event": "robot_reply", "text": "Sorry, that's not on the menu—how about a mocha instead?"}
+{"t": 13.391, "wall": "2026-12-17T16:20:05.163", "event": "robot_speech_queued", "since_request_s": 2.896}
+{"t": 13.391, "wall": "2026-12-17T16:20:05.163", "event": "response_latency", "seconds": 6.204}
+{"t": 17.327, "wall": "2026-12-17T16:20:06.173", "event": "robot_turn_end"}
+{"t": 25.213, "wall": "2026-12-17T16:22:14.708", "event": "sim_participant_said", "text": "No. No mocha. I want a large cappuccino. With whole milk. And extra shot.", "heard": "No, no, Moke. I want a large capri genome. With old milk. And extra shots.", "voice": "en_GB-northern_english_male-medium", "asr_s": 0.341, "speech_s": 6.815}
+{"t": 28.555, "wall": "2026-12-17T16:22:14.709", "event": "user_utterance", "text": "No, no, Moke. I want a large capri genome. With old milk. And extra shots.", "turn": 2}
+{"t": 30.635, "wall": "2026-12-17T16:22:16.790", "event": "reply_tag", "tag": "SURPRISED"}
+{"t": 32.36, "wall": "2026-12-17T16:22:18.515", "event": "robot_reply", "text": "A large capricine mocha with whole milk and two espresso shots—got it!"}
+{"t": 32.36, "wall": "2026-12-17T16:22:18.515", "event": "robot_speech_queued", "since_request_s": 3.806}
+{"t": 32.36, "wall": "2026-12-17T16:22:18.515", "event": "response_latency", "seconds": 7.147}
+{"t": 37.016, "wall": "2026-12-17T16:22:19.460", "event": "robot_turn_end"}
+{"t": 46.253, "wall": "2026-12-17T16:24:16.456", "event": "sim_participant_said", "text": "No. Not mocha. Cappuccino. Just a cappuccino. Large. Whole milk, one extra shot.", "heard": "No, not America. Capuchinum. Just a Capuchinum. Lodge. Hold up one extra shot.", "voice": "en_GB-northern_english_male-medium", "asr_s": 0.341, "speech_s": 8.185}
+{"t": 49.594, "wall": "2026-12-17T16:24:16.456", "event": "user_utterance", "text": "No, not America. Capuchinum. Just a Capuchinum. Lodge. Hold up one extra shot.", "turn": 3}
+{"t": 51.962, "wall": "2026-12-17T16:24:18.825", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 53.958, "wall": "2026-12-17T16:24:20.820", "event": "robot_reply", "text": "Sorry, there's no Capuchinum on the menu—how about a large capri mocha instead?"}
+{"t": 53.958, "wall": "2026-12-17T16:24:20.820", "event": "robot_speech_queued", "since_request_s": 4.364}
+{"t": 53.958, "wall": "2026-12-17T16:24:20.820", "event": "response_latency", "seconds": 7.705}
+{"t": 59.357, "wall": "2026-12-17T16:24:21.879", "event": "robot_turn_end"}
+{"t": 66.073, "wall": "2026-12-17T16:26:19.942", "event": "sim_participant_said", "text": "Cap... pu... ccino. Cappuccino. Coffee with milk foam. You don't have that?", "heard": "Caprici Cina, Capricina, Cofer with Milk Phone, you don't know that.", "voice": "en_GB-northern_english_male-medium", "asr_s": 0.33, "speech_s": 5.643}
+{"t": 69.403, "wall": "2026-12-17T16:26:19.943", "event": "user_utterance", "text": "Caprici Cina, Capricina, Cofer with Milk Phone, you don't know that.", "turn": 4}
+{"t": 72.183, "wall": "2026-12-17T16:26:22.723", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 73.951, "wall": "2026-12-17T16:26:24.491", "event": "robot_reply", "text": "Sorry, I only make drinks from the standard menu like lattes or cappuccinos."}
+{"t": 73.951, "wall": "2026-12-17T16:26:24.491", "event": "robot_speech_queued", "since_request_s": 4.549}
+{"t": 73.952, "wall": "2026-12-17T16:26:24.491", "event": "response_latency", "seconds": 7.879}
+{"t": 79.432, "wall": "2026-12-17T16:26:25.490", "event": "robot_turn_end"}
+{"t": 88.329, "wall": "2026-12-17T16:27:08.017", "event": "sim_participant_said", "text": "Yes. Cappuccino. That is what I say. One large cappuccino, whole milk, extra shot. Please.", "heard": "Yes, Capucina, 30s from Dasei, one large Capucina whole milk extra shot. Please!", "voice": "en_GB-northern_english_male-medium", "asr_s": 0.382, "speech_s": 7.825}
+{"t": 91.712, "wall": "2026-12-17T16:27:08.018", "event": "user_utterance", "text": "Yes, Capucina, 30s from Dasei, one large Capucina whole milk extra shot. Please!", "turn": 5}
+{"t": 94.995, "wall": "2026-12-17T16:27:11.301", "event": "reply_tag", "tag": "HAPPY"}
+{"t": 96.848, "wall": "2026-12-17T16:27:13.154", "event": "robot_reply", "text": "Large capruca mocha with whole milk and an espresso shot—perfect choice!"}
+{"t": 96.848, "wall": "2026-12-17T16:27:13.154", "event": "robot_speech_queued", "since_request_s": 5.137}
+{"t": 96.848, "wall": "2026-12-17T16:27:13.154", "event": "response_latency", "seconds": 8.519}
+{"t": 101.562, "wall": "2026-12-17T16:27:14.215", "event": "robot_turn_end"}
+{"t": 109.216, "wall": "2026-12-17T16:27:50.877", "event": "sim_participant_said", "text": "No! No mocha. No chocolate. Only cappuccino. Do you understand?", "heard": "No, no marker. No chocolate. Only capital G now. Do you understand?", "voice": "en_GB-northern_english_male-medium", "asr_s": 0.663, "speech_s": 6.583}
+{"t": 112.879, "wall": "2026-12-17T16:27:50.878", "event": "user_utterance", "text": "No, no marker. No chocolate. Only capital G now. Do you understand?", "turn": 6}
+{"t": 116.548, "wall": "2026-12-17T16:27:54.547", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 118.867, "wall": "2026-12-17T16:27:56.866", "event": "robot_reply", "text": "Sorry for the confusion—I'll make a large capruca mocha without chocolate and with one extra shot of espresso."}
+{"t": 118.867, "wall": "2026-12-17T16:27:56.866", "event": "robot_speech_queued", "since_request_s": 5.988}
+{"t": 118.867, "wall": "2026-12-17T16:27:56.866", "event": "response_latency", "seconds": 9.651}
+{"t": 125.705, "wall": "2026-12-17T16:27:57.235", "event": "robot_turn_end"}
+{"t": 125.775, "wall": "2026-12-17T16:27:57.304", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "confirmation phrase without PLAYFUL tag"}
+{"t": 125.775, "wall": "2026-12-17T16:27:57.304", "event": "session_end", "reason": "order_confirmed", "duration_s": 125.775, "user_turns": 6, "replies_with_tag": 6, "replies_without_tag": 0, "tag_counts": {"APOLOGETIC": 4, "SURPRISED": 1, "HAPPY": 1}, "time_to_order_confirmed_s": null, "mean_response_latency_s": 7.850861379333007}

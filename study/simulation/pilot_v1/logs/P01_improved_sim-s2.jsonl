@@ -1,0 +1,24 @@
+{"t": 0.0, "wall": "2026-12-17T15:40:34.110", "event": "session_start", "participant": "P01", "condition": "improved", "session_index": 2, "camera_hint": false, "simulated": true, "card": "B"}
+{"t": 0.0, "wall": "2026-12-17T15:40:34.110", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T15:40:34.111", "event": "greeting", "text": "Hi! What can I make you today?"}
+{"t": 3.393, "wall": "2026-12-17T15:40:34.111", "event": "robot_turn_end"}
+{"t": 10.193, "wall": "2026-12-17T15:40:55.566", "event": "user_utterance", "text": "Hi. Do you have matcha latte?", "turn": 1}
+{"t": 11.764, "wall": "2026-12-17T15:40:57.136", "event": "reply_tag", "tag": "SURPRISED"}
+{"t": 13.99, "wall": "2026-12-17T15:40:59.363", "event": "robot_reply", "text": "Matcha isn't on our menu, but we've got a green tea latte that's close — want to try that instead?"}
+{"t": 13.99, "wall": "2026-12-17T15:40:59.363", "event": "robot_speech_queued", "since_request_s": 3.797}
+{"t": 13.99, "wall": "2026-12-17T15:40:59.363", "event": "response_latency", "seconds": 7.197}
+{"t": 21.398, "wall": "2026-12-17T15:40:59.365", "event": "robot_turn_end"}
+{"t": 28.998, "wall": "2026-12-17T15:41:29.032", "event": "user_utterance", "text": "Matcha is green tea. What is the difference?", "turn": 2}
+{"t": 30.636, "wall": "2026-12-17T15:41:30.670", "event": "reply_tag", "tag": "NEUTRAL"}
+{"t": 33.458, "wall": "2026-12-17T15:41:33.492", "event": "robot_reply", "text": "It's basically the same base tea; matcha just means it's ground into a paste, so it's more intense and creamy than loose-leaf green tea."}
+{"t": 33.458, "wall": "2026-12-17T15:41:33.492", "event": "robot_speech_queued", "since_request_s": 4.46}
+{"t": 33.458, "wall": "2026-12-17T15:41:33.492", "event": "response_latency", "seconds": 7.86}
+{"t": 42.347, "wall": "2026-12-17T15:41:33.493", "event": "robot_turn_end"}
+{"t": 53.548, "wall": "2026-12-17T15:41:47.308", "event": "user_utterance", "text": "Powder, not paste. Anyway, no thanks. A large cappuccino with whole milk and an extra shot, please.", "turn": 3}
+{"t": 55.695, "wall": "2026-12-17T15:41:49.455", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 56.925, "wall": "2026-12-17T15:41:50.685", "event": "robot_reply", "text": "Large cappuccino with whole milk, extra shot coming up!"}
+{"t": 56.926, "wall": "2026-12-17T15:41:50.685", "event": "robot_speech_queued", "since_request_s": 3.377}
+{"t": 56.926, "wall": "2026-12-17T15:41:50.685", "event": "response_latency", "seconds": 6.778}
+{"t": 60.259, "wall": "2026-12-17T15:41:50.688", "event": "robot_turn_end"}
+{"t": 60.26, "wall": "2026-12-17T15:41:50.688", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 60.26, "wall": "2026-12-17T15:41:50.689", "event": "session_end", "reason": "order_confirmed", "duration_s": 60.26, "user_turns": 3, "replies_with_tag": 3, "replies_without_tag": 0, "tag_counts": {"SURPRISED": 1, "NEUTRAL": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 55.695, "mean_response_latency_s": 7.278374016333449}

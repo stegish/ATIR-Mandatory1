@@ -1,0 +1,54 @@
+{
+ "participant": "P06",
+ "stage": "done",
+ "sessions": {
+  "1": {
+   "condition": "improved",
+   "card": "A"
+  },
+  "2": {
+   "condition": "baseline",
+   "card": "B"
+  }
+ },
+ "current": {
+  "session": 2,
+  "condition": "baseline",
+  "card": "B",
+  "history": [
+   [
+    "[customer walked up to the counter]",
+    "[HAPPY] Hey there, welcome in! What can I get started for you?"
+   ],
+   [
+    "Hello. Um, do you have matcha latte?",
+    "[APOLOGETIC] We don't serve matcha, but we do have a classic latte with oat or almond milk — what size and how would you like it?"
+   ],
+   [
+    "Ah, okay. Sorry... I want large cappuccino. With whole milk, and one extra shot. Thank you.",
+    "[PLAYFUL] Large cappuccino with whole milk and an extra shot — going to be ready in a sec!"
+   ]
+  ],
+  "vclock": 46.131,
+  "has_greeted": true,
+  "replies": 3,
+  "log_path": "/home/stego/uni/ATIR/ATIR-Mandatory1/study/simulation/logs/P06_baseline_sim-s2.jsonl",
+  "logger": {
+   "_turns": 2,
+   "_tagged_replies": 2,
+   "_untagged_replies": 0,
+   "_tag_counts": {
+    "APOLOGETIC": 1,
+    "PLAYFUL": 1
+   },
+   "_first_order_confirmed_at": 38.079,
+   "_latencies": [
+    7.57427635099998,
+    6.92615964100014
+   ]
+  },
+  "ended": "order_confirmed"
+ },
+ "created": "2026-12-17T15:38:56",
+ "finished": "2026-12-17T15:41:38"
+}

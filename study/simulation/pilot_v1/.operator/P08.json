@@ -1,0 +1,54 @@
+{
+ "participant": "P08",
+ "stage": "done",
+ "sessions": {
+  "1": {
+   "condition": "improved",
+   "card": "B"
+  },
+  "2": {
+   "condition": "baseline",
+   "card": "A"
+  }
+ },
+ "current": {
+  "session": 2,
+  "condition": "baseline",
+  "card": "A",
+  "history": [
+   [
+    "[customer walked up to the counter]",
+    "[HAPPY] Hey there, welcome in! What can I get started for you?"
+   ],
+   [
+    "Hello again! Nice to see you. I was wondering, do you have a pumpkin spice latte by any chance?",
+    "[APOLOGETIC] Sorry, we don’t make that one — how about an oat milk latte instead?"
+   ],
+   [
+    "Oh, you must be reading my mind! Yes, that's lovely. A medium oat milk latte, please, and could you add some vanilla syrup to it?",
+    "[PLAYFUL] Medium oat latte with extra shot and vanilla syrup — on the way!"
+   ]
+  ],
+  "vclock": 47.592,
+  "has_greeted": true,
+  "replies": 3,
+  "log_path": "/home/stego/uni/ATIR/ATIR-Mandatory1/study/simulation/logs/P08_baseline_sim-s2.jsonl",
+  "logger": {
+   "_turns": 2,
+   "_tagged_replies": 2,
+   "_untagged_replies": 0,
+   "_tag_counts": {
+    "APOLOGETIC": 1,
+    "PLAYFUL": 1
+   },
+   "_first_order_confirmed_at": 41.398,
+   "_latencies": [
+    6.499170748000097,
+    6.6167586030001075
+   ]
+  },
+  "ended": "order_confirmed"
+ },
+ "created": "2026-12-17T15:38:56",
+ "finished": "2026-12-17T15:42:20"
+}

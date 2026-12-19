@@ -1,0 +1,60 @@
+{
+ "participant": "P14",
+ "stage": "done",
+ "sessions": {
+  "1": {
+   "condition": "improved",
+   "card": "A"
+  },
+  "2": {
+   "condition": "baseline",
+   "card": "B"
+  }
+ },
+ "current": {
+  "session": 2,
+  "condition": "baseline",
+  "card": "B",
+  "history": [
+   [
+    "[customer walked up to the counter]",
+    "[HAPPY] Hi! What can I make you today?"
+   ],
+   [
+    "Do you have match or latte?",
+    "[NEUTRAL] We don't have match, but we do have lattes. Want a small one with oat milk?"
+   ],
+   [
+    "No, FPG watch, all note and action.",
+    "[APOLOGETIC] Sorry, I didn't understand your order—do you want a flat white or a cappuccino instead?"
+   ],
+   [
+    "Appuccino, large, old milk, extra shot.",
+    "[PLAYFUL] Large apple pie cappuccino with oat milk and an extra shot is being made!"
+   ]
+  ],
+  "vclock": 56.197,
+  "has_greeted": true,
+  "replies": 4,
+  "log_path": "/home/stego/uni/ATIR/ATIR-Mandatory1/study/simulation/logs/P14_baseline_sim-s2.jsonl",
+  "logger": {
+   "_turns": 3,
+   "_tagged_replies": 3,
+   "_untagged_replies": 0,
+   "_tag_counts": {
+    "NEUTRAL": 1,
+    "APOLOGETIC": 1,
+    "PLAYFUL": 1
+   },
+   "_first_order_confirmed_at": 49.288,
+   "_latencies": [
+    5.510864522000702,
+    7.387701921000371,
+    8.027750160999858
+   ]
+  },
+  "ended": "order_confirmed"
+ },
+ "created": "2026-12-17T16:18:03",
+ "finished": "2026-12-17T16:28:04"
+}

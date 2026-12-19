@@ -1,0 +1,12 @@
+{"t": 0.0, "wall": "2026-12-17T15:40:20.722", "event": "session_start", "participant": "P02", "condition": "baseline", "session_index": 2, "camera_hint": false, "simulated": true, "card": "B"}
+{"t": 0.0, "wall": "2026-12-17T15:40:20.722", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T15:40:20.722", "event": "greeting", "text": "Hi! What can I make you today?"}
+{"t": 3.393, "wall": "2026-12-17T15:40:20.722", "event": "robot_turn_end"}
+{"t": 16.593, "wall": "2026-12-17T15:40:38.719", "event": "user_utterance", "text": "Ciao again! Nice to see you again. So, um, first I want to ask, do you have matcha latte? I love matcha.", "turn": 1}
+{"t": 18.031, "wall": "2026-12-17T15:40:40.157", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 19.734, "wall": "2026-12-17T15:40:41.860", "event": "robot_reply", "text": "Matcha latte coming right up — extra shot for that rich vibe, on the house!"}
+{"t": 19.734, "wall": "2026-12-17T15:40:41.860", "event": "robot_speech_queued", "since_request_s": 3.141}
+{"t": 19.735, "wall": "2026-12-17T15:40:41.860", "event": "response_latency", "seconds": 6.541}
+{"t": 25.29, "wall": "2026-12-17T15:40:41.862", "event": "robot_turn_end"}
+{"t": 25.291, "wall": "2026-12-17T15:40:41.862", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 25.291, "wall": "2026-12-17T15:40:41.863", "event": "session_end", "reason": "order_confirmed", "duration_s": 25.291, "user_turns": 1, "replies_with_tag": 1, "replies_without_tag": 0, "tag_counts": {"PLAYFUL": 1}, "time_to_order_confirmed_s": 18.031, "mean_response_latency_s": 6.5414656650000325}

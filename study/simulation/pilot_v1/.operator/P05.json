@@ -1,0 +1,54 @@
+{
+ "participant": "P05",
+ "stage": "done",
+ "sessions": {
+  "1": {
+   "condition": "baseline",
+   "card": "A"
+  },
+  "2": {
+   "condition": "improved",
+   "card": "B"
+  }
+ },
+ "current": {
+  "session": 2,
+  "condition": "improved",
+  "card": "B",
+  "history": [
+   [
+    "[customer walked up to the counter]",
+    "[HAPPY] Hey there, welcome in! What can I get started for you?"
+   ],
+   [
+    "Yo, I'm back! Dude, are you blushing? Chill, it's just me. Okay so, do you have matcha latte? My friend says it tastes like grass but I'm curious",
+    "[HAPPY] Matcha latte is our bestseller — let’s try it and see if your friend was right!"
+   ],
+   [
+    "Haha, you're a good salesman, but nah, I'm not drinking lawn today. Give me a large cappuccino with whole milk and an extra shot. I need the caffeine, uni is killing me",
+    "[PLAYFUL] Your large cappuccino with whole milk and extra shot is being made!"
+   ]
+  ],
+  "vclock": 54.499,
+  "has_greeted": true,
+  "replies": 3,
+  "log_path": "/home/stego/uni/ATIR/ATIR-Mandatory1/study/simulation/logs/P05_improved_sim-s2.jsonl",
+  "logger": {
+   "_turns": 2,
+   "_tagged_replies": 2,
+   "_untagged_replies": 0,
+   "_tag_counts": {
+    "HAPPY": 1,
+    "PLAYFUL": 1
+   },
+   "_first_order_confirmed_at": 48.613,
+   "_latencies": [
+    6.535393896999949,
+    6.7168941970001015
+   ]
+  },
+  "ended": "order_confirmed"
+ },
+ "created": "2026-12-17T15:38:56",
+ "finished": "2026-12-17T15:42:19"
+}

@@ -1,0 +1,54 @@
+{
+ "participant": "P03",
+ "stage": "done",
+ "sessions": {
+  "1": {
+   "condition": "baseline",
+   "card": "B"
+  },
+  "2": {
+   "condition": "improved",
+   "card": "A"
+  }
+ },
+ "current": {
+  "session": 2,
+  "condition": "improved",
+  "card": "A",
+  "history": [
+   [
+    "[customer walked up to the counter]",
+    "[HAPPY] Hi! What can I make you today?"
+   ],
+   [
+    "Hello again. Do you have the pumpkin spice latte?",
+    "[SURPRISED] We don’t do pumpkin spice here, but we’ve got caramel syrup that’s close!"
+   ],
+   [
+    "Caramel is not pumpkin. No. I want a medium latte, with oat milk and vanilla syrup.",
+    "[PLAYFUL] Medium oat latte with vanilla syrup — on the way!"
+   ]
+  ],
+  "vclock": 36.633,
+  "has_greeted": true,
+  "replies": 3,
+  "log_path": "/home/stego/uni/ATIR/ATIR-Mandatory1/study/simulation/logs/P03_improved_sim-s2.jsonl",
+  "logger": {
+   "_turns": 2,
+   "_tagged_replies": 2,
+   "_untagged_replies": 0,
+   "_tag_counts": {
+    "SURPRISED": 1,
+    "PLAYFUL": 1
+   },
+   "_first_order_confirmed_at": 31.81,
+   "_latencies": [
+    6.747804812999902,
+    5.9711100520000855
+   ]
+  },
+  "ended": "order_confirmed"
+ },
+ "created": "2026-12-17T15:38:56",
+ "finished": "2026-12-17T15:41:39"
+}

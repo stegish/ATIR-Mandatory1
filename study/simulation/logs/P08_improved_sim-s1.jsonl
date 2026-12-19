@@ -1,0 +1,20 @@
+{"t": 0.0, "wall": "2026-12-17T16:18:09.025", "event": "session_start", "participant": "P08", "condition": "improved", "session_index": 1, "camera_hint": false, "simulated": true, "card": "B"}
+{"t": 0.0, "wall": "2026-12-17T16:18:09.025", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T16:18:09.025", "event": "greeting", "text": "Hey there, welcome in! What can I get started for you?"}
+{"t": 4.492, "wall": "2026-12-17T16:18:19.007", "event": "robot_turn_end"}
+{"t": 10.972, "wall": "2026-12-17T16:18:55.835", "event": "sim_participant_said", "text": "Hello, good morning! Oh, you look lovely. Tell me, do you happen to have a matcha latte?", "heard": "Hello, good morning. Oh, you look lovely. Tell me do you happen to have a match a lot, eh?", "voice": "en_US-lessac-medium", "asr_s": 0.326, "speech_s": 5.48}
+{"t": 14.298, "wall": "2026-12-17T16:18:55.844", "event": "user_utterance", "text": "Hello, good morning. Oh, you look lovely. Tell me do you happen to have a match a lot, eh?", "turn": 1}
+{"t": 15.768, "wall": "2026-12-17T16:18:57.313", "event": "reply_tag", "tag": "NEUTRAL"}
+{"t": 16.077, "wall": "2026-12-17T16:18:57.622", "event": "robot_speech_queued", "since_request_s": 1.779}
+{"t": 16.077, "wall": "2026-12-17T16:18:57.623", "event": "response_latency", "seconds": 5.105}
+{"t": 17.576, "wall": "2026-12-17T16:18:59.122", "event": "robot_reply", "text": "Good morning! We don’t make matches here — just coffee and cream. What can I get for you?"}
+{"t": 22.67, "wall": "2026-12-17T16:19:00.175", "event": "robot_turn_end"}
+{"t": 31.237, "wall": "2026-12-17T16:20:56.190", "event": "sim_participant_said", "text": "Oh, that's alright, no worries, thank you for telling me. Then I would like a large cappuccino with whole milk, please, and an extra shot.", "heard": "Oh, that's all right. No worries. Thank you for telling me. Then I would like a large cappuccino with whole milk. Please, and an extra shot.", "voice": "en_US-lessac-medium", "asr_s": 0.354, "speech_s": 7.465}
+{"t": 34.592, "wall": "2026-12-17T16:20:56.199", "event": "user_utterance", "text": "Oh, that's all right. No worries. Thank you for telling me. Then I would like a large cappuccino with whole milk. Please, and an extra shot.", "turn": 2}
+{"t": 36.527, "wall": "2026-12-17T16:20:58.134", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 38.076, "wall": "2026-12-17T16:20:59.683", "event": "robot_reply", "text": "Large cappuccino with whole milk and one extra shot is on the way!"}
+{"t": 38.076, "wall": "2026-12-17T16:20:59.683", "event": "robot_speech_queued", "since_request_s": 3.484}
+{"t": 38.076, "wall": "2026-12-17T16:20:59.683", "event": "response_latency", "seconds": 6.839}
+{"t": 42.488, "wall": "2026-12-17T16:21:00.784", "event": "robot_turn_end"}
+{"t": 42.55, "wall": "2026-12-17T16:21:00.846", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 42.55, "wall": "2026-12-17T16:21:00.846", "event": "session_end", "reason": "order_confirmed", "duration_s": 42.55, "user_turns": 2, "replies_with_tag": 2, "replies_without_tag": 0, "tag_counts": {"NEUTRAL": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 36.527, "mean_response_latency_s": 5.97185241550028}

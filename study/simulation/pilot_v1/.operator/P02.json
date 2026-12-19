@@ -1,0 +1,48 @@
+{
+ "participant": "P02",
+ "stage": "done",
+ "sessions": {
+  "1": {
+   "condition": "improved",
+   "card": "A"
+  },
+  "2": {
+   "condition": "baseline",
+   "card": "B"
+  }
+ },
+ "current": {
+  "session": 2,
+  "condition": "baseline",
+  "card": "B",
+  "history": [
+   [
+    "[customer walked up to the counter]",
+    "[HAPPY] Hi! What can I make you today?"
+   ],
+   [
+    "Ciao again! Nice to see you again. So, um, first I want to ask, do you have matcha latte? I love matcha.",
+    "[PLAYFUL] Matcha latte coming right up — extra shot for that rich vibe, on the house!"
+   ]
+  ],
+  "vclock": 25.291,
+  "has_greeted": true,
+  "replies": 2,
+  "log_path": "/home/stego/uni/ATIR/ATIR-Mandatory1/study/simulation/logs/P02_baseline_sim-s2.jsonl",
+  "logger": {
+   "_turns": 1,
+   "_tagged_replies": 1,
+   "_untagged_replies": 0,
+   "_tag_counts": {
+    "PLAYFUL": 1
+   },
+   "_first_order_confirmed_at": 18.031,
+   "_latencies": [
+    6.5414656650000325
+   ]
+  },
+  "ended": "order_confirmed"
+ },
+ "created": "2026-12-17T15:38:56",
+ "finished": "2026-12-17T15:41:26"
+}

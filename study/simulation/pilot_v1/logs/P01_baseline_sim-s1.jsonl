@@ -1,0 +1,18 @@
+{"t": 0.0, "wall": "2026-12-17T15:39:07.600", "event": "session_start", "participant": "P01", "condition": "baseline", "session_index": 1, "camera_hint": false, "simulated": true, "card": "A"}
+{"t": 0.0, "wall": "2026-12-17T15:39:07.600", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T15:39:07.600", "event": "greeting", "text": "Hi! What can I make you today?"}
+{"t": 3.393, "wall": "2026-12-17T15:39:07.600", "event": "robot_turn_end"}
+{"t": 10.593, "wall": "2026-12-17T15:39:34.971", "event": "user_utterance", "text": "Hi. Do you have pumpkin spice latte?", "turn": 1}
+{"t": 12.043, "wall": "2026-12-17T15:39:36.422", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 13.334, "wall": "2026-12-17T15:39:37.712", "event": "robot_reply", "text": "Oops, we don’t do that — how about a mocha instead?"}
+{"t": 13.334, "wall": "2026-12-17T15:39:37.712", "event": "robot_speech_queued", "since_request_s": 2.741}
+{"t": 13.334, "wall": "2026-12-17T15:39:37.712", "event": "response_latency", "seconds": 6.141}
+{"t": 17.408, "wall": "2026-12-17T15:39:37.715", "event": "robot_turn_end"}
+{"t": 27.009, "wall": "2026-12-17T15:40:12.189", "event": "user_utterance", "text": "No thanks. Then a medium latte with oat milk and vanilla syrup, please.", "turn": 2}
+{"t": 28.645, "wall": "2026-12-17T15:40:13.825", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 29.854, "wall": "2026-12-17T15:40:15.033", "event": "robot_reply", "text": "Medium latte with oat milk and vanilla syrup, coming right up!"}
+{"t": 29.854, "wall": "2026-12-17T15:40:15.034", "event": "robot_speech_queued", "since_request_s": 2.845}
+{"t": 29.854, "wall": "2026-12-17T15:40:15.034", "event": "response_latency", "seconds": 6.245}
+{"t": 33.928, "wall": "2026-12-17T15:40:15.036", "event": "robot_turn_end"}
+{"t": 33.929, "wall": "2026-12-17T15:40:15.037", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 33.929, "wall": "2026-12-17T15:40:15.037", "event": "session_end", "reason": "order_confirmed", "duration_s": 33.929, "user_turns": 2, "replies_with_tag": 2, "replies_without_tag": 0, "tag_counts": {"APOLOGETIC": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 28.645, "mean_response_latency_s": 6.193087210000044}

@@ -1,0 +1,27 @@
+{"t": 0.003, "wall": "2026-12-17T16:18:13.437", "event": "session_start", "participant": "P10", "condition": "improved", "session_index": 1, "camera_hint": false, "simulated": true, "card": "A"}
+{"t": 0.003, "wall": "2026-12-17T16:18:13.438", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T16:18:13.438", "event": "greeting", "text": "Hey there, welcome in! What can I get started for you?"}
+{"t": 4.504, "wall": "2026-12-17T16:18:23.115", "event": "robot_turn_end"}
+{"t": 8.732, "wall": "2026-12-17T16:19:25.227", "event": "sim_participant_said", "text": "Hi. Um, do you have a pumpkin spice latte?", "heard": "Hi, how did you have a pumpkin spice larty?", "voice": "en_GB-alba-medium", "asr_s": 0.305, "speech_s": 3.228}
+{"t": 12.037, "wall": "2026-12-17T16:19:25.227", "event": "user_utterance", "text": "Hi, how did you have a pumpkin spice larty?", "turn": 1}
+{"t": 13.616, "wall": "2026-12-17T16:19:26.806", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 15.3, "wall": "2026-12-17T16:19:28.490", "event": "robot_speech_queued", "since_request_s": 3.263}
+{"t": 15.3, "wall": "2026-12-17T16:19:28.490", "event": "response_latency", "seconds": 6.568}
+{"t": 15.806, "wall": "2026-12-17T16:19:28.995", "event": "robot_reply", "text": "We don't make pumpkin spice larties here—how about a latte instead? It's our best choice!"}
+{"t": 21.743, "wall": "2026-12-17T16:19:29.945", "event": "robot_turn_end"}
+{"t": 28.409, "wall": "2026-12-17T16:21:30.874", "event": "sim_participant_said", "text": "Okay. Can I ask, do you actually like coffee? Or is that just something you say?", "heard": "Okay, can I ask, do you actually like coffee? Or is that just something you say?", "voice": "en_GB-alba-medium", "asr_s": 0.328, "speech_s": 5.596}
+{"t": 31.737, "wall": "2026-12-17T16:21:30.875", "event": "user_utterance", "text": "Okay, can I ask, do you actually like coffee? Or is that just something you say?", "turn": 2}
+{"t": 33.677, "wall": "2026-12-17T16:21:32.814", "event": "reply_tag", "tag": "HAPPY"}
+{"t": 35.484, "wall": "2026-12-17T16:21:34.622", "event": "robot_speech_queued", "since_request_s": 3.747}
+{"t": 35.484, "wall": "2026-12-17T16:21:34.622", "event": "response_latency", "seconds": 7.075}
+{"t": 35.941, "wall": "2026-12-17T16:21:35.078", "event": "robot_reply", "text": "Oh we do love it—this espresso machine runs on passion and perfect pours every time. What are your thoughts?"}
+{"t": 42.972, "wall": "2026-12-17T16:21:36.251", "event": "robot_turn_end"}
+{"t": 50.65, "wall": "2026-12-17T16:23:33.352", "event": "sim_participant_said", "text": "Right. Okay, I'll just have a medium latte with oat milk and vanilla syrup, please.", "heard": "Right. Okay, I'll just have a medium-art team of oat milk and for now syrup, please.", "voice": "en_GB-alba-medium", "asr_s": 0.361, "speech_s": 6.606}
+{"t": 54.011, "wall": "2026-12-17T16:23:33.352", "event": "user_utterance", "text": "Right. Okay, I'll just have a medium-art team of oat milk and for now syrup, please.", "turn": 3}
+{"t": 56.008, "wall": "2026-12-17T16:23:35.349", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 57.479, "wall": "2026-12-17T16:23:36.821", "event": "robot_reply", "text": "Medium oat latte with vanilla syrup—your art team is brewing!"}
+{"t": 57.48, "wall": "2026-12-17T16:23:36.821", "event": "robot_speech_queued", "since_request_s": 3.469}
+{"t": 57.48, "wall": "2026-12-17T16:23:36.821", "event": "response_latency", "seconds": 6.829}
+{"t": 61.508, "wall": "2026-12-17T16:23:37.782", "event": "robot_turn_end"}
+{"t": 61.557, "wall": "2026-12-17T16:23:37.831", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 61.557, "wall": "2026-12-17T16:23:37.831", "event": "session_end", "reason": "order_confirmed", "duration_s": 61.557, "user_turns": 3, "replies_with_tag": 3, "replies_without_tag": 0, "tag_counts": {"APOLOGETIC": 1, "HAPPY": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 56.008, "mean_response_latency_s": 6.824256294333584}

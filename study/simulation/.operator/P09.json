@@ -1,0 +1,54 @@
+{
+ "participant": "P09",
+ "stage": "done",
+ "sessions": {
+  "1": {
+   "condition": "baseline",
+   "card": "A"
+  },
+  "2": {
+   "condition": "improved",
+   "card": "B"
+  }
+ },
+ "current": {
+  "session": 2,
+  "condition": "improved",
+  "card": "B",
+  "history": [
+   [
+    "[customer walked up to the counter]",
+    "[HAPPY] Hi! What can I make you today?"
+   ],
+   [
+    "Alright, do you guys do match a lot, hey?",
+    "[APOLOGETIC] Sorry, we only have espresso for matching. Maybe an espresso?"
+   ],
+   [
+    "Espresso for matching? Okay, never mind. Can I get a large taperchino whole milk with an extra shot?",
+    "[PLAYFUL] Large espresso with whole milk and extra shot on the way!"
+   ]
+  ],
+  "vclock": 34.251,
+  "has_greeted": true,
+  "replies": 3,
+  "log_path": "/home/stego/uni/ATIR/ATIR-Mandatory1/study/simulation/logs/P09_improved_sim-s2.jsonl",
+  "logger": {
+   "_turns": 2,
+   "_tagged_replies": 2,
+   "_untagged_replies": 0,
+   "_tag_counts": {
+    "APOLOGETIC": 1,
+    "PLAYFUL": 1
+   },
+   "_first_order_confirmed_at": 29.114,
+   "_latencies": [
+    5.845779731999755,
+    6.490378600999975
+   ]
+  },
+  "ended": "order_confirmed"
+ },
+ "created": "2026-12-17T16:18:02",
+ "finished": "2026-12-17T16:25:56"
+}

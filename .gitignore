@@ -37,3 +37,19 @@ slides/
 # Real study data (participants' answers) and the demo analysis output
 study/data/*.csv
 analysis/results_demo/
+
+# Simulated study: downloaded Piper voices (large) and harness debug output.
+# The simulated session logs contain no personal data and are needed to reproduce
+# the analysis, so they are re-included despite the logs/ rule above.
+study/simulation/voices/
+study/simulation/**/.operator/*.log
+study/simulation/**/.operator/llm.lock
+!study/simulation/logs/
+!study/simulation/pilot_v1/logs/
+report/build/
+
+# Real study data received from the group (questionnaires, session notes): personal data
+report/robot_barista_data_*/
+# Per-participant outputs of the real analysis (demographics, open answers)
+analysis/results/participants.csv
+analysis/results/open_answers.csv

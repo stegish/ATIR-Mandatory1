@@ -1,0 +1,13 @@
+{"t": 0.0, "wall": "2026-12-17T16:18:21.155", "event": "session_start", "participant": "P04", "condition": "improved", "session_index": 1, "camera_hint": false, "simulated": true, "card": "B"}
+{"t": 0.0, "wall": "2026-12-17T16:18:21.156", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T16:18:21.156", "event": "greeting", "text": "Hey there, welcome in! What can I get started for you?"}
+{"t": 4.469, "wall": "2026-12-17T16:18:25.908", "event": "robot_turn_end"}
+{"t": 10.392, "wall": "2026-12-17T16:20:16.655", "event": "sim_participant_said", "text": "Hi, before I order, could I just ask, do you have a matcha latte?", "heard": "Hi, before I order, could I just ask? Do you have a match up, R.A.?", "voice": "en_GB-jenny_dioco-medium", "asr_s": 0.324, "speech_s": 4.923}
+{"t": 13.716, "wall": "2026-12-17T16:20:16.664", "event": "user_utterance", "text": "Hi, before I order, could I just ask? Do you have a match up, R.A.?", "turn": 1}
+{"t": 14.784, "wall": "2026-12-17T16:20:17.732", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 16.489, "wall": "2026-12-17T16:20:19.436", "event": "robot_reply", "text": "Matcha latte, coming right up with that earthy swirl — extra shot it is!"}
+{"t": 16.489, "wall": "2026-12-17T16:20:19.436", "event": "robot_speech_queued", "since_request_s": 2.772}
+{"t": 16.489, "wall": "2026-12-17T16:20:19.436", "event": "response_latency", "seconds": 6.097}
+{"t": 21.574, "wall": "2026-12-17T16:20:20.384", "event": "robot_turn_end"}
+{"t": 21.642, "wall": "2026-12-17T16:20:20.452", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 21.642, "wall": "2026-12-17T16:20:20.452", "event": "session_end", "reason": "order_confirmed", "duration_s": 21.642, "user_turns": 1, "replies_with_tag": 1, "replies_without_tag": 0, "tag_counts": {"PLAYFUL": 1}, "time_to_order_confirmed_s": 14.784, "mean_response_latency_s": 6.097015859999374}

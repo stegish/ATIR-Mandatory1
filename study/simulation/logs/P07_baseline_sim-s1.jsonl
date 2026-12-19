@@ -1,0 +1,28 @@
+{"t": 0.0, "wall": "2026-12-17T16:18:08.316", "event": "session_start", "participant": "P07", "condition": "baseline", "session_index": 1, "camera_hint": false, "simulated": true, "card": "B"}
+{"t": 0.0, "wall": "2026-12-17T16:18:08.317", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T16:18:08.317", "event": "greeting", "text": "Hey there, welcome in! What can I get started for you?"}
+{"t": 4.516, "wall": "2026-12-17T16:18:15.654", "event": "robot_turn_end"}
+{"t": 10.218, "wall": "2026-12-17T16:18:34.430", "event": "sim_participant_said", "text": "Hi, thanks! Quick question first, do you have matcha lattes?", "heard": "Hi, thanks. Quick question first. Do you have much of our teeth?", "voice": "en_GB-alba-medium", "asr_s": 0.325, "speech_s": 4.702}
+{"t": 13.543, "wall": "2026-12-17T16:18:34.430", "event": "user_utterance", "text": "Hi, thanks. Quick question first. Do you have much of our teeth?", "turn": 1}
+{"t": 15.001, "wall": "2026-12-17T16:18:35.888", "event": "reply_tag", "tag": "NEUTRAL"}
+{"t": 16.413, "wall": "2026-12-17T16:18:37.300", "event": "robot_speech_queued", "since_request_s": 2.87}
+{"t": 16.413, "wall": "2026-12-17T16:18:37.300", "event": "response_latency", "seconds": 6.195}
+{"t": 17.046, "wall": "2026-12-17T16:18:37.932", "event": "robot_reply", "text": "Nope, we’ve got plenty of smooth coffee and no teeth to worry about. What’d you like to order today?"}
+{"t": 23.413, "wall": "2026-12-17T16:18:38.971", "event": "robot_turn_end"}
+{"t": 31.559, "wall": "2026-12-17T16:20:30.336", "event": "sim_participant_said", "text": "Ha, okay, no matcha then. Then I'll have a large cappuccino with whole milk, and an extra shot please.", "heard": "Hi, okay, no match again. Then I'll have a large cup of gin and with whole milk as an extra shot please.", "voice": "en_GB-alba-medium", "asr_s": 0.335, "speech_s": 7.094}
+{"t": 34.894, "wall": "2026-12-17T16:20:30.344", "event": "user_utterance", "text": "Hi, okay, no match again. Then I'll have a large cup of gin and with whole milk as an extra shot please.", "turn": 2}
+{"t": 36.761, "wall": "2026-12-17T16:20:32.212", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 38.66, "wall": "2026-12-17T16:20:34.111", "event": "robot_reply", "text": "Sorry, we don’t serve gin — how about a large flat white with whole milk and an extra shot?"}
+{"t": 38.66, "wall": "2026-12-17T16:20:34.111", "event": "robot_speech_queued", "since_request_s": 3.766}
+{"t": 38.66, "wall": "2026-12-17T16:20:34.111", "event": "response_latency", "seconds": 7.102}
+{"t": 44.849, "wall": "2026-12-17T16:20:35.191", "event": "robot_turn_end"}
+{"t": 53.837, "wall": "2026-12-17T16:22:31.678", "event": "sim_participant_said", "text": "Sorry, I said cappuccino, not flat white. A large cappuccino with whole milk and an extra shot, please.", "heard": "Sorry I said Capricino, not flat white. A large Capricino with whole milk as an extra shot, please.", "voice": "en_GB-alba-medium", "asr_s": 0.352, "speech_s": 7.918}
+{"t": 57.189, "wall": "2026-12-17T16:22:31.678", "event": "user_utterance", "text": "Sorry I said Capricino, not flat white. A large Capricino with whole milk as an extra shot, please.", "turn": 3}
+{"t": 59.822, "wall": "2026-12-17T16:22:34.312", "event": "reply_tag", "tag": "SURPRISED"}
+{"t": 61.535, "wall": "2026-12-17T16:22:36.024", "event": "robot_speech_queued", "since_request_s": 4.346}
+{"t": 61.535, "wall": "2026-12-17T16:22:36.025", "event": "response_latency", "seconds": 7.698}
+{"t": 64.136, "wall": "2026-12-17T16:22:38.626", "event": "robot_reply", "text": "Oh wow, you mean a large cappuccino with whole milk and an extra shot? That’ll be brewed right up! [PLAYFUL] Large cappuccino, whole milk, extra shot — on the way!"}
+{"t": 64.136, "wall": "2026-12-17T16:22:38.626", "event": "late_tag", "tag": "PLAYFUL"}
+{"t": 72.54, "wall": "2026-12-17T16:22:39.886", "event": "robot_turn_end"}
+{"t": 72.59, "wall": "2026-12-17T16:22:39.936", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 72.59, "wall": "2026-12-17T16:22:39.936", "event": "session_end", "reason": "order_confirmed", "duration_s": 72.59, "user_turns": 3, "replies_with_tag": 3, "replies_without_tag": 0, "tag_counts": {"NEUTRAL": 1, "APOLOGETIC": 1, "SURPRISED": 1}, "time_to_order_confirmed_s": 64.136, "mean_response_latency_s": 6.998043671666892}

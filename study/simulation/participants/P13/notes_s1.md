@@ -1,0 +1,1 @@
+Quick and easy. Asked for pumpkin spice, it said no and suggested a plain latte, fair enough. Ordered my oat vanilla latte and it repeated it back right. Bit slow to answer, a few seconds of awkward silence, like a laggy Google Assistant. Face was cute, glowing dots, blinked and the mouth moved, but nothing much more than that. Voice was fine, a bit robotic. Does the job.

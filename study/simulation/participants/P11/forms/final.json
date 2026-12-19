@@ -1,0 +1,16 @@
+{
+ "participant": "P11",
+ "submitted": "2026-12-17T16:25:25",
+ "preferred": "2",
+ "preferred_why": "In 2 it understood my order and was quick. In 1 it heard wrong and made an order I never asked, I never got to order my cappuccino.",
+ "noticed_difference": "yes",
+ "difference_description": "First one it got everything wrong, second one correct. Also in the second the face did more, pink cheeks, wink, looked a bit sorry when it said they don't have pumpkin spice. First one was mostly just smiling.",
+ "comments": "The wait before it answers is too long when you are in a hurry. And it should ask before it decides the order for you.",
+ "raw": {
+  "q2": "2",
+  "q3": "In 2 it understood my order and was quick. In 1 it heard wrong and made an order I never asked, I never got to order my cappuccino.",
+  "q4": "yes",
+  "q5": "First one it got everything wrong, second one correct. Also in the second the face did more, pink cheeks, wink, looked a bit sorry when it said they don't have pumpkin spice. First one was mostly just smiling.",
+  "q6": "The wait before it answers is too long when you are in a hurry. And it should ask before it decides the order for you."
+ }
+}

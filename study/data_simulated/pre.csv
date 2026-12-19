@@ -1,0 +1,17 @@
+participant,age,gender,field_of_study,english_comfort,ai_chatbot_use,voice_assistant_use,robot_experience,programming_experience,nars_1,nars_2,nars_3,nars_4,nars_5,nars_6,nars_7,nars_8,nars_9,nars_10,nars_11,nars_12,nars_13,nars_14
+P01,24,man,MSc Robotics,5,5,2,5,5,2,2,4,1,2,2,1,1,3,1,3,1,2,2
+P02,21,woman,Psychology (BA),3,4,3,1,1,2,3,4,2,4,4,1,2,3,1,3,1,2,3
+P03,58,man,"Finance office, administration",2,1,3,1,1,4,4,2,3,1,2,2,3,5,2,5,2,4,3
+P04,27,woman,"PhD, Biomedical Engineering (signal processing for wearables)",5,5,2,3,4,3,3,4,1,2,2,2,2,3,1,3,1,2,3
+P05,22,man,BSc Software Engineering,4,5,3,2,5,2,2,5,1,4,3,1,1,2,1,3,1,2,2
+P06,25,woman,MSc Business and Marketing,2,4,2,1,1,3,3,3,3,3,3,1,4,3,3,3,2,3,3
+P07,30,non-binary,UX researcher / part-time master's in Interaction Design,5,3,4,2,2,3,2,4,1,3,3,1,2,3,1,3,1,2,2
+P08,45,woman,High-school teacher (English and history),4,2,5,1,1,3,3,4,2,4,4,1,2,2,1,3,1,4,2
+P09,23,man,"Mechanical Engineering (BSc), part-time barista",5,4,1,3,3,3,3,4,2,3,3,2,2,3,2,4,2,3,3
+P10,20,woman,"Philosophy (BA, 1st year)",4,2,1,1,1,4,4,2,3,1,1,2,3,5,2,5,3,4,3
+P11,34,man,Physics (postdoc),4,5,2,1,5,3,3,4,2,2,3,3,2,3,2,3,2,3,3
+P12,63,woman,Nurse (retired),3,1,1,1,1,3,3,3,3,3,2,2,4,4,2,4,1,3,2
+P13,29,woman,MSc Public Health,5,5,5,1,2,2,3,4,2,4,3,1,2,2,1,3,1,2,3
+P14,19,man,BSc Computer Science,4,5,1,2,3,3,3,3,2,3,3,1,3,3,2,3,2,2,2
+P15,41,woman,"Laboratory technician, chemistry department",3,2,2,1,1,4,4,2,4,2,2,1,4,5,3,4,2,3,3
+P16,27,man,MSc Sports Science / part-time fitness coach,5,3,3,1,1,2,2,4,2,3,3,1,1,2,1,3,1,2,2

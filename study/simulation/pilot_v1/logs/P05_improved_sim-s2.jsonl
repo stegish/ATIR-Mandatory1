@@ -1,0 +1,18 @@
+{"t": 0.0, "wall": "2026-12-17T15:40:40.255", "event": "session_start", "participant": "P05", "condition": "improved", "session_index": 2, "camera_hint": false, "simulated": true, "card": "B"}
+{"t": 0.0, "wall": "2026-12-17T15:40:40.255", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T15:40:40.255", "event": "greeting", "text": "Hey there, welcome in! What can I get started for you?"}
+{"t": 4.875, "wall": "2026-12-17T15:40:40.255", "event": "robot_turn_end"}
+{"t": 20.475, "wall": "2026-12-17T15:41:05.935", "event": "user_utterance", "text": "Yo, I'm back! Dude, are you blushing? Chill, it's just me. Okay so, do you have matcha latte? My friend says it tastes like grass but I'm curious", "turn": 1}
+{"t": 21.844, "wall": "2026-12-17T15:41:07.304", "event": "reply_tag", "tag": "HAPPY"}
+{"t": 23.61, "wall": "2026-12-17T15:41:09.070", "event": "robot_reply", "text": "Matcha latte is our bestseller — let’s try it and see if your friend was right!"}
+{"t": 23.61, "wall": "2026-12-17T15:41:09.070", "event": "robot_speech_queued", "since_request_s": 3.135}
+{"t": 23.61, "wall": "2026-12-17T15:41:09.070", "event": "response_latency", "seconds": 6.535}
+{"t": 29.537, "wall": "2026-12-17T15:41:09.073", "event": "robot_turn_end"}
+{"t": 46.737, "wall": "2026-12-17T15:41:33.633", "event": "user_utterance", "text": "Haha, you're a good salesman, but nah, I'm not drinking lawn today. Give me a large cappuccino with whole milk and an extra shot. I need the caffeine, uni is killing me", "turn": 2}
+{"t": 48.613, "wall": "2026-12-17T15:41:35.508", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 50.054, "wall": "2026-12-17T15:41:36.949", "event": "robot_reply", "text": "Your large cappuccino with whole milk and extra shot is being made!"}
+{"t": 50.054, "wall": "2026-12-17T15:41:36.949", "event": "robot_speech_queued", "since_request_s": 3.317}
+{"t": 50.054, "wall": "2026-12-17T15:41:36.949", "event": "response_latency", "seconds": 6.717}
+{"t": 54.498, "wall": "2026-12-17T15:41:36.951", "event": "robot_turn_end"}
+{"t": 54.499, "wall": "2026-12-17T15:41:36.951", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 54.499, "wall": "2026-12-17T15:41:36.952", "event": "session_end", "reason": "order_confirmed", "duration_s": 54.499, "user_turns": 2, "replies_with_tag": 2, "replies_without_tag": 0, "tag_counts": {"HAPPY": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 48.613, "mean_response_latency_s": 6.626144047000025}

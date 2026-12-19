@@ -1,0 +1,54 @@
+{
+ "participant": "P13",
+ "stage": "done",
+ "sessions": {
+  "1": {
+   "condition": "baseline",
+   "card": "A"
+  },
+  "2": {
+   "condition": "improved",
+   "card": "B"
+  }
+ },
+ "current": {
+  "session": 2,
+  "condition": "improved",
+  "card": "B",
+  "history": [
+   [
+    "[customer walked up to the counter]",
+    "[HAPPY] Hi! What can I make you today?"
+   ],
+   [
+    "Hi, quick question first. Do you have much of art, eh?",
+    "[NEUTRAL] We're all about coffee and treats, not art — what'll it be?"
+   ],
+   [
+    "Ah, okay, no matter then, can I get a large cappuccino with whole milk and an extra shot please?",
+    "[PLAYFUL] Large cappuccino with whole milk and extra shot, coming right up!"
+   ]
+  ],
+  "vclock": 36.024,
+  "has_greeted": true,
+  "replies": 3,
+  "log_path": "/home/stego/uni/ATIR/ATIR-Mandatory1/study/simulation/logs/P13_improved_sim-s2.jsonl",
+  "logger": {
+   "_turns": 2,
+   "_tagged_replies": 2,
+   "_untagged_replies": 0,
+   "_tag_counts": {
+    "NEUTRAL": 1,
+    "PLAYFUL": 1
+   },
+   "_first_order_confirmed_at": 30.008,
+   "_latencies": [
+    6.230165929000577,
+    6.686716530999547
+   ]
+  },
+  "ended": "order_confirmed"
+ },
+ "created": "2026-12-17T16:18:03",
+ "finished": "2026-12-17T16:24:53"
+}

@@ -1,0 +1,15 @@
+{"t": 0.0, "wall": "2026-12-17T16:22:10.448", "event": "session_start", "participant": "P16", "condition": "baseline", "session_index": 2, "camera_hint": false, "simulated": true, "card": "A"}
+{"t": 0.0, "wall": "2026-12-17T16:22:10.448", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T16:22:10.449", "event": "greeting", "text": "Hi! What can I make you today?"}
+{"t": 3.227, "wall": "2026-12-17T16:22:12.165", "event": "robot_turn_end"}
+{"t": 6.921, "wall": "2026-12-17T16:24:04.024", "event": "sim_participant_said", "text": "Yo. Do you have a pumpkin spice latte?", "heard": "Here, D, we have a pumpkin spice latte.", "voice": "en_GB-northern_english_male-medium", "asr_s": 0.389, "speech_s": 2.694}
+{"t": 10.31, "wall": "2026-12-17T16:24:04.025", "event": "user_utterance", "text": "Here, D, we have a pumpkin spice latte.", "turn": 1}
+{"t": 7.083, "wall": "2026-12-17T16:25:57.375", "event": "sim_participant_said", "text": "Hello? Pumpkin spice latte, you got that?", "heard": "We're going to pump in space later, you've got that.", "voice": "en_GB-northern_english_male-medium", "asr_s": 0.318, "speech_s": 2.856}
+{"t": 10.401, "wall": "2026-12-17T16:25:57.375", "event": "user_utterance", "text": "We're going to pump in space later, you've got that.", "turn": 1}
+{"t": 12.095, "wall": "2026-12-17T16:25:59.070", "event": "reply_tag", "tag": "SURPRISED"}
+{"t": 12.612, "wall": "2026-12-17T16:25:59.586", "event": "robot_speech_queued", "since_request_s": 2.211}
+{"t": 12.612, "wall": "2026-12-17T16:25:59.586", "event": "response_latency", "seconds": 5.529}
+{"t": 13.395, "wall": "2026-12-17T16:26:00.369", "event": "robot_reply", "text": "Oh wow, space? We'll get it on the menu soon!"}
+{"t": 16.349, "wall": "2026-12-17T16:26:01.274", "event": "robot_turn_end"}
+{"t": 16.42, "wall": "2026-12-17T16:26:01.344", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "confirmation phrase without PLAYFUL tag"}
+{"t": 16.42, "wall": "2026-12-17T16:26:01.344", "event": "session_end", "reason": "order_confirmed", "duration_s": 16.42, "user_turns": 1, "replies_with_tag": 1, "replies_without_tag": 0, "tag_counts": {"SURPRISED": 1}, "time_to_order_confirmed_s": null, "mean_response_latency_s": 5.528524381000352}

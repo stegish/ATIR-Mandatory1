@@ -1,0 +1,60 @@
+{
+ "participant": "P06",
+ "stage": "done",
+ "sessions": {
+  "1": {
+   "condition": "improved",
+   "card": "A"
+  },
+  "2": {
+   "condition": "baseline",
+   "card": "B"
+  }
+ },
+ "current": {
+  "session": 2,
+  "condition": "baseline",
+  "card": "B",
+  "history": [
+   [
+    "[customer walked up to the counter]",
+    "[HAPPY] Hey there, welcome in! What can I get started for you?"
+   ],
+   [
+    "Hello, sorry dude, match in our tape.",
+    "[APOLOGETIC] Oops, my bad — that’s not what we’re serving up. We’ve got espresso and flat whites ready if you’d like one!"
+   ],
+   [
+    "Okay, no match of sorry. Large cappuccino, please, with whole milk and extra shot.",
+    "[HAPPY] Large cappuccino with whole milk and an extra shot — that’s a perfect combo!"
+   ],
+   [
+    "Yes, thank you very much.",
+    "[PLAYFUL] Your large cappuccino is on its way with whole milk and that extra shot — so good to hear that!"
+   ]
+  ],
+  "vclock": 60.141,
+  "has_greeted": true,
+  "replies": 4,
+  "log_path": "/home/stego/uni/ATIR/ATIR-Mandatory1/study/simulation/logs/P06_baseline_sim-s2.jsonl",
+  "logger": {
+   "_turns": 3,
+   "_tagged_replies": 3,
+   "_untagged_replies": 0,
+   "_tag_counts": {
+    "APOLOGETIC": 1,
+    "HAPPY": 1,
+    "PLAYFUL": 1
+   },
+   "_first_order_confirmed_at": 51.527,
+   "_latencies": [
+    6.374213377999695,
+    7.358543789999203,
+    8.834048411999902
+   ]
+  },
+  "ended": "order_confirmed"
+ },
+ "created": "2026-12-17T16:18:03",
+ "finished": "2026-12-17T16:28:33"
+}

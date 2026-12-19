@@ -1,0 +1,27 @@
+{"t": 0.0, "wall": "2026-12-17T16:24:10.444", "event": "session_start", "participant": "P14", "condition": "baseline", "session_index": 2, "camera_hint": false, "simulated": true, "card": "B"}
+{"t": 0.0, "wall": "2026-12-17T16:24:10.444", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T16:24:10.444", "event": "greeting", "text": "Hi! What can I make you today?"}
+{"t": 3.297, "wall": "2026-12-17T16:24:12.505", "event": "robot_turn_end"}
+{"t": 6.607, "wall": "2026-12-17T16:26:04.203", "event": "sim_participant_said", "text": "Uh, do you have matcha latte?", "heard": "Do you have match or latte?", "voice": "en_US-joe-medium", "asr_s": 0.305, "speech_s": 2.31}
+{"t": 9.913, "wall": "2026-12-17T16:26:04.203", "event": "user_utterance", "text": "Do you have match or latte?", "turn": 1}
+{"t": 10.918, "wall": "2026-12-17T16:26:05.208", "event": "reply_tag", "tag": "NEUTRAL"}
+{"t": 12.118, "wall": "2026-12-17T16:26:06.408", "event": "robot_speech_queued", "since_request_s": 2.205}
+{"t": 12.119, "wall": "2026-12-17T16:26:06.408", "event": "response_latency", "seconds": 5.511}
+{"t": 12.903, "wall": "2026-12-17T16:26:07.193", "event": "robot_reply", "text": "We don't have match, but we do have lattes. Want a small one with oat milk?"}
+{"t": 17.865, "wall": "2026-12-17T16:26:08.406", "event": "robot_turn_end"}
+{"t": 24.787, "wall": "2026-12-17T16:26:59.627", "event": "sim_participant_said", "text": "No. Uh, cappuccino. Large. Whole milk, and extra shot.", "heard": "No, FPG watch, all note and action.", "voice": "en_US-joe-medium", "asr_s": 0.323, "speech_s": 5.851}
+{"t": 28.111, "wall": "2026-12-17T16:26:59.627", "event": "user_utterance", "text": "No, FPG watch, all note and action.", "turn": 2}
+{"t": 30.057, "wall": "2026-12-17T16:27:01.573", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 32.175, "wall": "2026-12-17T16:27:03.691", "event": "robot_reply", "text": "Sorry, I didn't understand your order—do you want a flat white or a cappuccino instead?"}
+{"t": 32.175, "wall": "2026-12-17T16:27:03.691", "event": "robot_speech_queued", "since_request_s": 4.064}
+{"t": 32.175, "wall": "2026-12-17T16:27:03.692", "event": "response_latency", "seconds": 7.388}
+{"t": 37.899, "wall": "2026-12-17T16:27:04.735", "event": "robot_turn_end"}
+{"t": 43.024, "wall": "2026-12-17T16:27:44.948", "event": "sim_participant_said", "text": "Cappuccino. Large, whole milk, extra shot.", "heard": "Appuccino, large, old milk, extra shot.", "voice": "en_US-joe-medium", "asr_s": 0.655, "speech_s": 4.075}
+{"t": 46.679, "wall": "2026-12-17T16:27:44.949", "event": "user_utterance", "text": "Appuccino, large, old milk, extra shot.", "turn": 3}
+{"t": 49.288, "wall": "2026-12-17T16:27:47.559", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 51.052, "wall": "2026-12-17T16:27:49.322", "event": "robot_reply", "text": "Large apple pie cappuccino with oat milk and an extra shot is being made!"}
+{"t": 51.052, "wall": "2026-12-17T16:27:49.322", "event": "robot_speech_queued", "since_request_s": 4.373}
+{"t": 51.052, "wall": "2026-12-17T16:27:49.322", "event": "response_latency", "seconds": 8.028}
+{"t": 56.126, "wall": "2026-12-17T16:27:49.554", "event": "robot_turn_end"}
+{"t": 56.197, "wall": "2026-12-17T16:27:49.625", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 56.197, "wall": "2026-12-17T16:27:49.625", "event": "session_end", "reason": "order_confirmed", "duration_s": 56.197, "user_turns": 3, "replies_with_tag": 3, "replies_without_tag": 0, "tag_counts": {"NEUTRAL": 1, "APOLOGETIC": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 49.288, "mean_response_latency_s": 6.97543886800031}

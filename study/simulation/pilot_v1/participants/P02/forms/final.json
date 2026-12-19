@@ -1,0 +1,16 @@
+{
+ "participant": "P02",
+ "submitted": "2026-12-17T15:41:07",
+ "preferred": "1",
+ "preferred_why": "In the first one the robot understood my order perfectly and it was so cute, with the pink cheeks and the little wink at the end, and it looked a bit sorry when it didn't have the pumpkin spice. In the second one it gave me a matcha when I only asked if they have it, so I couldn't order my cappuccino.",
+ "noticed_difference": "yes",
+ "difference_description": "The face! In the first conversation the face changed a lot: happy eyes with pink cheeks, sad eyebrows, a wink with the tongue. In the second it was just round eyes and the mouth, more like a machine. Also the second time it didn't understand me and finished too quickly.",
+ "comments": "I really liked it, it's very cute. Maybe it should wait a bit less before answering, and it should ask 'do you want to order this?' before making the drink. Also it could say thank you when you give it a compliment!",
+ "raw": {
+  "q2": "1",
+  "q3": "In the first one the robot understood my order perfectly and it was so cute, with the pink cheeks and the little wink at the end, and it looked a bit sorry when it didn't have the pumpkin spice. In the second one it gave me a matcha when I only asked if they have it, so I couldn't order my cappuccino.",
+  "q4": "yes",
+  "q5": "The face! In the first conversation the face changed a lot: happy eyes with pink cheeks, sad eyebrows, a wink with the tongue. In the second it was just round eyes and the mouth, more like a machine. Also the second time it didn't understand me and finished too quickly.",
+  "q6": "I really liked it, it's very cute. Maybe it should wait a bit less before answering, and it should ask 'do you want to order this?' before making the drink. Also it could say thank you when you give it a compliment!"
+ }
+}

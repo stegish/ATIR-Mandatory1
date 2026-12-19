@@ -1,0 +1,33 @@
+file,participant,condition,session_index,duration_s,user_turns,robot_replies,tagged_replies,non_neutral_tags,tag_counts,median_latency_s,time_to_first_confirmation_s,llm_errors
+P01_baseline_sim-s1.jsonl,P01,baseline,1,38.132,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.7245,21.481,0
+P01_improved_sim-s2.jsonl,P01,improved,2,35.951,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.57,20.159999999999997,0
+P02_baseline_sim-s2.jsonl,P02,baseline,2,43.976,2,2,2,2,"{'APOLOGETIC': 1, 'HAPPY': 1}",7.076499999999999,,0
+P02_improved_sim-s1.jsonl,P02,improved,1,68.527,3,3,3,2,"{'APOLOGETIC': 1, 'NEUTRAL': 1, 'PLAYFUL': 1}",6.787,47.061,0
+P03_baseline_sim-s1.jsonl,P03,baseline,1,125.775,6,6,6,6,"{'APOLOGETIC': 4, 'SURPRISED': 1, 'HAPPY': 1}",7.792,,0
+P03_improved_sim-s2.jsonl,P03,improved,2,35.78,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.604,19.887,0
+P04_baseline_sim-s2.jsonl,P04,baseline,2,39.574,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.5535,19.532999999999998,0
+P04_improved_sim-s1.jsonl,P04,improved,1,21.642,1,1,1,1,{'PLAYFUL': 1},6.097,1.0680000000000014,0
+P05_baseline_sim-s1.jsonl,P05,baseline,1,42.196,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.7745,23.488999999999997,0
+P05_improved_sim-s2.jsonl,P05,improved,2,44.727,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.5635,23.651000000000003,0
+P06_baseline_sim-s2.jsonl,P06,baseline,2,60.141,3,3,3,3,"{'APOLOGETIC': 1, 'HAPPY': 1, 'PLAYFUL': 1}",7.359,39.696,0
+P06_improved_sim-s1.jsonl,P06,improved,1,84.562,4,4,4,4,"{'APOLOGETIC': 3, 'HAPPY': 1}",7.3825,,0
+P07_baseline_sim-s1.jsonl,P07,baseline,1,72.59,3,3,3,2,"{'NEUTRAL': 1, 'APOLOGETIC': 1, 'SURPRISED': 1}",7.102,50.592999999999996,0
+P07_improved_sim-s2.jsonl,P07,improved,2,65.443,3,3,3,3,"{'APOLOGETIC': 2, 'HAPPY': 1}",7.097,,0
+P08_baseline_sim-s2.jsonl,P08,baseline,2,40.533,2,2,2,1,"{'APOLOGETIC': 1, 'NEUTRAL': 1}",6.4350000000000005,,0
+P08_improved_sim-s1.jsonl,P08,improved,1,42.55,2,2,2,1,"{'NEUTRAL': 1, 'PLAYFUL': 1}",5.972,22.229,0
+P09_baseline_sim-s1.jsonl,P09,baseline,1,34.18,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.0715,18.758000000000003,0
+P09_improved_sim-s2.jsonl,P09,improved,2,34.251,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.168,19.872,0
+P10_baseline_sim-s2.jsonl,P10,baseline,2,39.024,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.9405,23.1,0
+P10_improved_sim-s1.jsonl,P10,improved,1,61.557,3,3,3,3,"{'APOLOGETIC': 1, 'HAPPY': 1, 'PLAYFUL': 1}",6.829,43.971000000000004,0
+P11_baseline_sim-s1.jsonl,P11,baseline,1,39.911,2,2,2,2,"{'APOLOGETIC': 1, 'HAPPY': 1}",6.332,22.912999999999997,0
+P11_improved_sim-s2.jsonl,P11,improved,2,35.537,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.4559999999999995,18.826999999999998,0
+P12_baseline_sim-s2.jsonl,P12,baseline,2,51.626,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.5225,28.189,0
+P12_improved_sim-s1.jsonl,P12,improved,1,56.314,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",7.1385000000000005,33.108999999999995,0
+P13_baseline_sim-s1.jsonl,P13,baseline,1,35.682,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.4935,19.485999999999997,0
+P13_improved_sim-s2.jsonl,P13,improved,2,36.024,2,2,2,1,"{'NEUTRAL': 1, 'PLAYFUL': 1}",6.458500000000001,19.272,0
+P14_baseline_sim-s2.jsonl,P14,baseline,2,56.197,3,3,3,2,"{'NEUTRAL': 1, 'APOLOGETIC': 1, 'PLAYFUL': 1}",7.388,39.375,0
+P14_improved_sim-s1.jsonl,P14,improved,1,58.675,3,3,3,3,"{'APOLOGETIC': 2, 'PLAYFUL': 1}",6.886,42.677,0
+P15_baseline_sim-s1.jsonl,P15,baseline,1,64.652,3,3,3,2,"{'NEUTRAL': 1, 'APOLOGETIC': 1, 'PLAYFUL': 1}",7.721,43.736,0
+P15_improved_sim-s2.jsonl,P15,improved,2,39.771,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",6.534,23.724,0
+P16_baseline_sim-s2.jsonl,P16,baseline,2,71.632,4,4,4,4,"{'SURPRISED': 2, 'APOLOGETIC': 1, 'PLAYFUL': 1}",7.102,56.37,0
+P16_improved_sim-s1.jsonl,P16,improved,1,37.049,2,2,2,2,"{'APOLOGETIC': 1, 'PLAYFUL': 1}",7.204000000000001,20.657,0

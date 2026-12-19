@@ -1,0 +1,1 @@
+This one was funnier. Asked for matcha, robot heard "matches" and offered me an espresso, lol, glitch achieved. Still got my cappuccino order through no problem. The face did way more stuff this time, winked, stuck its tongue out, little blush marks, felt more alive and kinda cute. Still the 6-7 sec wait before it talks, bit annoying. Voice same TTS lady.

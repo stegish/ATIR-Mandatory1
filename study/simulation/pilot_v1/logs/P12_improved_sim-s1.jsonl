@@ -1,0 +1,18 @@
+{"t": 0.0, "wall": "2026-12-17T15:39:06.646", "event": "session_start", "participant": "P12", "condition": "improved", "session_index": 1, "camera_hint": false, "simulated": true, "card": "B"}
+{"t": 0.0, "wall": "2026-12-17T15:39:06.646", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T15:39:06.646", "event": "greeting", "text": "Hi! What can I make you today?"}
+{"t": 3.393, "wall": "2026-12-17T15:39:06.646", "event": "robot_turn_end"}
+{"t": 22.993, "wall": "2026-12-17T15:39:27.827", "event": "user_utterance", "text": "Oh, hello there! Aren't you a sweet little thing, with your rosy cheeks. Now, before I order, I wanted to ask you, do you have the matcha latte? My granddaughter-in-law drinks it all the time, the green one.", "turn": 1}
+{"t": 24.586, "wall": "2026-12-17T15:39:29.420", "event": "reply_tag", "tag": "SURPRISED"}
+{"t": 26.476, "wall": "2026-12-17T15:39:31.310", "event": "robot_reply", "text": "We don't serve matcha lattes, but we can make a classic latte with oat milk for her!"}
+{"t": 26.476, "wall": "2026-12-17T15:39:31.310", "event": "robot_speech_queued", "since_request_s": 3.483}
+{"t": 26.476, "wall": "2026-12-17T15:39:31.310", "event": "response_latency", "seconds": 6.883}
+{"t": 32.773, "wall": "2026-12-17T15:39:31.311", "event": "robot_turn_end"}
+{"t": 59.173, "wall": "2026-12-17T15:40:05.414", "event": "user_utterance", "text": "Oh no, no, dear, it's not for her, she isn't even here. It was just for me to know. That's quite alright. Then I will have a cappuccino please, a large one, with whole milk. And could you put an extra shot of coffee in it? I need to keep up with my grandson today.", "turn": 2}
+{"t": 61.365, "wall": "2026-12-17T15:40:07.606", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 62.579, "wall": "2026-12-17T15:40:08.820", "event": "robot_reply", "text": "A large whole milk cappuccino with extra shot is being made!"}
+{"t": 62.579, "wall": "2026-12-17T15:40:08.820", "event": "robot_speech_queued", "since_request_s": 3.406}
+{"t": 62.579, "wall": "2026-12-17T15:40:08.820", "event": "response_latency", "seconds": 6.806}
+{"t": 66.653, "wall": "2026-12-17T15:40:08.822", "event": "robot_turn_end"}
+{"t": 66.654, "wall": "2026-12-17T15:40:08.823", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 66.654, "wall": "2026-12-17T15:40:08.823", "event": "session_end", "reason": "order_confirmed", "duration_s": 66.654, "user_turns": 2, "replies_with_tag": 2, "replies_without_tag": 0, "tag_counts": {"SURPRISED": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 61.365, "mean_response_latency_s": 6.844507610500045}

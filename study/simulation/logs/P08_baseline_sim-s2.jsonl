@@ -1,0 +1,20 @@
+{"t": 0.0, "wall": "2026-12-17T16:21:09.685", "event": "session_start", "participant": "P08", "condition": "baseline", "session_index": 2, "camera_hint": false, "simulated": true, "card": "A"}
+{"t": 0.0, "wall": "2026-12-17T16:21:09.685", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T16:21:09.686", "event": "greeting", "text": "Hey there, welcome in! What can I get started for you?"}
+{"t": 4.62, "wall": "2026-12-17T16:21:11.612", "event": "robot_turn_end"}
+{"t": 10.74, "wall": "2026-12-17T16:23:11.825", "event": "sim_participant_said", "text": "Hello again, thank you, how are you today? Do you happen to have a pumpkin spice latte?", "heard": "Hello again. Thank you. How are you today? Do you happen to have a pumpkin spice lotty?", "voice": "en_US-lessac-medium", "asr_s": 0.328, "speech_s": 5.12}
+{"t": 14.068, "wall": "2026-12-17T16:23:11.834", "event": "user_utterance", "text": "Hello again. Thank you. How are you today? Do you happen to have a pumpkin spice lotty?", "turn": 1}
+{"t": 15.271, "wall": "2026-12-17T16:23:13.037", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 17.235, "wall": "2026-12-17T16:23:15.001", "event": "robot_reply", "text": "Oops, we don’t do pumpkin spice latte—how about a regular latte instead?"}
+{"t": 17.236, "wall": "2026-12-17T16:23:15.002", "event": "robot_speech_queued", "since_request_s": 3.168}
+{"t": 17.236, "wall": "2026-12-17T16:23:15.002", "event": "response_latency", "seconds": 6.496}
+{"t": 22.425, "wall": "2026-12-17T16:23:15.988", "event": "robot_turn_end"}
+{"t": 30.926, "wall": "2026-12-17T16:24:48.736", "event": "sim_participant_said", "text": "Oh, that's alright, thank you. Yes, a latte would be lovely. A medium one, please, with oat milk and vanilla syrup.", "heard": "Oh, that's all right. Thank you. Yes, Alate would be lovely. A medium one, please. Without milk and vanilla syrup.", "voice": "en_US-lessac-medium", "asr_s": 0.368, "speech_s": 7.43}
+{"t": 34.295, "wall": "2026-12-17T16:24:48.737", "event": "user_utterance", "text": "Oh, that's all right. Thank you. Yes, Alate would be lovely. A medium one, please. Without milk and vanilla syrup.", "turn": 2}
+{"t": 36.178, "wall": "2026-12-17T16:24:50.620", "event": "reply_tag", "tag": "NEUTRAL"}
+{"t": 37.301, "wall": "2026-12-17T16:24:51.743", "event": "robot_reply", "text": "Got it, your black medium is coming right up."}
+{"t": 37.301, "wall": "2026-12-17T16:24:51.743", "event": "robot_speech_queued", "since_request_s": 3.006}
+{"t": 37.301, "wall": "2026-12-17T16:24:51.743", "event": "response_latency", "seconds": 6.374}
+{"t": 40.482, "wall": "2026-12-17T16:24:52.785", "event": "robot_turn_end"}
+{"t": 40.533, "wall": "2026-12-17T16:24:52.836", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "confirmation phrase without PLAYFUL tag"}
+{"t": 40.533, "wall": "2026-12-17T16:24:52.836", "event": "session_end", "reason": "order_confirmed", "duration_s": 40.533, "user_turns": 2, "replies_with_tag": 2, "replies_without_tag": 0, "tag_counts": {"APOLOGETIC": 1, "NEUTRAL": 1}, "time_to_order_confirmed_s": null, "mean_response_latency_s": 6.43492112649983}

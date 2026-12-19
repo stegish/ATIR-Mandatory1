@@ -1,0 +1,60 @@
+{
+ "participant": "P01",
+ "stage": "done",
+ "sessions": {
+  "1": {
+   "condition": "baseline",
+   "card": "A"
+  },
+  "2": {
+   "condition": "improved",
+   "card": "B"
+  }
+ },
+ "current": {
+  "session": 2,
+  "condition": "improved",
+  "card": "B",
+  "history": [
+   [
+    "[customer walked up to the counter]",
+    "[HAPPY] Hi! What can I make you today?"
+   ],
+   [
+    "Hi. Do you have matcha latte?",
+    "[SURPRISED] Matcha isn't on our menu, but we've got a green tea latte that's close — want to try that instead?"
+   ],
+   [
+    "Matcha is green tea. What is the difference?",
+    "[NEUTRAL] It's basically the same base tea; matcha just means it's ground into a paste, so it's more intense and creamy than loose-leaf green tea."
+   ],
+   [
+    "Powder, not paste. Anyway, no thanks. A large cappuccino with whole milk and an extra shot, please.",
+    "[PLAYFUL] Large cappuccino with whole milk, extra shot coming up!"
+   ]
+  ],
+  "vclock": 60.26,
+  "has_greeted": true,
+  "replies": 4,
+  "log_path": "/home/stego/uni/ATIR/ATIR-Mandatory1/study/simulation/logs/P01_improved_sim-s2.jsonl",
+  "logger": {
+   "_turns": 3,
+   "_tagged_replies": 3,
+   "_untagged_replies": 0,
+   "_tag_counts": {
+    "SURPRISED": 1,
+    "NEUTRAL": 1,
+    "PLAYFUL": 1
+   },
+   "_first_order_confirmed_at": 55.695,
+   "_latencies": [
+    7.197438212000179,
+    7.860141400999964,
+    6.7775424360002035
+   ]
+  },
+  "ended": "order_confirmed"
+ },
+ "created": "2026-12-17T15:38:56",
+ "finished": "2026-12-17T15:42:32"
+}

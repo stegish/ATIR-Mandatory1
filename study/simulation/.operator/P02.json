@@ -1,0 +1,54 @@
+{
+ "participant": "P02",
+ "stage": "done",
+ "sessions": {
+  "1": {
+   "condition": "improved",
+   "card": "A"
+  },
+  "2": {
+   "condition": "baseline",
+   "card": "B"
+  }
+ },
+ "current": {
+  "session": 2,
+  "condition": "baseline",
+  "card": "B",
+  "history": [
+   [
+    "[customer walked up to the counter]",
+    "[HAPPY] Hi! What can I make you today?"
+   ],
+   [
+    "Ciao again. Hello. So I wanted to ask, do you have metallate? I love metcha.",
+    "[APOLOGETIC] Sorry, we don’t serve metallate, but our mocha might be what you’re craving!"
+   ],
+   [
+    "Medlate, hot no matcha, the green T1, but it's fine, no problem. So can I have a large cappuccino? Please, with whole milk and one extra shot of espresso.",
+    "[HAPPY] A large cappuccino with whole milk and an extra shot is being made!"
+   ]
+  ],
+  "vclock": 43.976,
+  "has_greeted": true,
+  "replies": 3,
+  "log_path": "/home/stego/uni/ATIR/ATIR-Mandatory1/study/simulation/logs/P02_baseline_sim-s2.jsonl",
+  "logger": {
+   "_turns": 2,
+   "_tagged_replies": 2,
+   "_untagged_replies": 0,
+   "_tag_counts": {
+    "APOLOGETIC": 1,
+    "HAPPY": 1
+   },
+   "_first_order_confirmed_at": null,
+   "_latencies": [
+    6.919099632000325,
+    7.23441903299954
+   ]
+  },
+  "ended": "order_confirmed"
+ },
+ "created": "2026-12-17T16:18:03",
+ "finished": "2026-12-17T16:28:13"
+}

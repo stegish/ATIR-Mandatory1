@@ -1,0 +1,59 @@
+{
+ "participant": "P07",
+ "stage": "done",
+ "sessions": {
+  "1": {
+   "condition": "baseline",
+   "card": "B"
+  },
+  "2": {
+   "condition": "improved",
+   "card": "A"
+  }
+ },
+ "current": {
+  "session": 2,
+  "condition": "improved",
+  "card": "A",
+  "history": [
+   [
+    "[customer walked up to the counter]",
+    "[HAPPY] Hey there, welcome in! What can I get started for you?"
+   ],
+   [
+    "Hi, do you happen to have a pumpkin spice larty?",
+    "[APOLOGETIC] We don't make pumpkin spice anything, but how about a latte or flat white with vanilla syrup instead?"
+   ],
+   [
+    "No worries, then I'll have a medium-larty with oat milk and for now stir up please.",
+    "[HAPPY] Medium-larty with oat milk and extra shot — stirring it up as you go!"
+   ],
+   [
+    "Sorry, no extra shot. Just a medium lighting with boped milk and another syrup.",
+    "[APOLOGETIC] We don't have \"lighting\" or \"boped milk,\" but I'll make a latte with oat milk and vanilla syrup — stirring it up as you said!"
+   ]
+  ],
+  "vclock": 65.443,
+  "has_greeted": true,
+  "replies": 4,
+  "log_path": "/home/stego/uni/ATIR/ATIR-Mandatory1/study/simulation/logs/P07_improved_sim-s2.jsonl",
+  "logger": {
+   "_turns": 3,
+   "_tagged_replies": 3,
+   "_untagged_replies": 0,
+   "_tag_counts": {
+    "APOLOGETIC": 2,
+    "HAPPY": 1
+   },
+   "_first_order_confirmed_at": null,
+   "_latencies": [
+    7.096717775000798,
+    6.842125886000758,
+    9.420943215999614
+   ]
+  },
+  "ended": "order_confirmed"
+ },
+ "created": "2026-12-17T16:18:03",
+ "finished": "2026-12-17T16:28:01"
+}

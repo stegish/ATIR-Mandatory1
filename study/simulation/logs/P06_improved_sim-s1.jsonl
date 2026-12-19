@@ -1,0 +1,34 @@
+{"t": 0.0, "wall": "2026-12-17T16:18:12.023", "event": "session_start", "participant": "P06", "condition": "improved", "session_index": 1, "camera_hint": false, "simulated": true, "card": "A"}
+{"t": 0.0, "wall": "2026-12-17T16:18:12.023", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T16:18:12.023", "event": "greeting", "text": "Hey there, welcome in! What can I get started for you?"}
+{"t": 4.562, "wall": "2026-12-17T16:18:24.928", "event": "robot_turn_end"}
+{"t": 9.463, "wall": "2026-12-17T16:19:54.458", "event": "sim_participant_said", "text": "Hello. Sorry, do you have pumpkin spice latte?", "heard": "Hello, sorry, do you have pumpkin spice latte?", "voice": "en_US-kristin-medium", "asr_s": 0.308, "speech_s": 3.901}
+{"t": 12.771, "wall": "2026-12-17T16:19:54.459", "event": "user_utterance", "text": "Hello, sorry, do you have pumpkin spice latte?", "turn": 1}
+{"t": 14.282, "wall": "2026-12-17T16:19:55.971", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 16.635, "wall": "2026-12-17T16:19:58.324", "event": "robot_reply", "text": "We don't have pumpkin spice, but we could try a regular latte with caramel syrup if that's something you like."}
+{"t": 16.635, "wall": "2026-12-17T16:19:58.324", "event": "robot_speech_queued", "since_request_s": 3.865}
+{"t": 16.636, "wall": "2026-12-17T16:19:58.324", "event": "response_latency", "seconds": 7.172}
+{"t": 23.16, "wall": "2026-12-17T16:19:59.476", "event": "robot_turn_end"}
+{"t": 31.786, "wall": "2026-12-17T16:22:04.604", "event": "sim_participant_said", "text": "Oh, okay, sorry. No caramel. Medium latte, please. With oat milk, and vanilla.", "heard": "Oh okay, sorry, no caramel, medium, large tech fees, with a milk and vanilla.", "voice": "en_US-kristin-medium", "asr_s": 0.655, "speech_s": 7.558}
+{"t": 35.441, "wall": "2026-12-17T16:22:04.612", "event": "user_utterance", "text": "Oh okay, sorry, no caramel, medium, large tech fees, with a milk and vanilla.", "turn": 2}
+{"t": 37.451, "wall": "2026-12-17T16:22:06.622", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 40.343, "wall": "2026-12-17T16:22:09.514", "event": "robot_reply", "text": "We don't have pumpkin spice or tech fees, but I can make a latte large with oat milk and vanilla syrup if that sounds good?"}
+{"t": 40.343, "wall": "2026-12-17T16:22:09.514", "event": "robot_speech_queued", "since_request_s": 4.902}
+{"t": 40.343, "wall": "2026-12-17T16:22:09.514", "event": "response_latency", "seconds": 8.557}
+{"t": 48.052, "wall": "2026-12-17T16:22:10.792", "event": "robot_turn_end"}
+{"t": 54.018, "wall": "2026-12-17T16:24:07.586", "event": "sim_participant_said", "text": "Sorry, not large. Medium, please. Medium latte.", "heard": "Sorry, not large. Medium, please. Medium, large, a.", "voice": "en_US-kristin-medium", "asr_s": 0.338, "speech_s": 4.911}
+{"t": 57.357, "wall": "2026-12-17T16:24:07.586", "event": "user_utterance", "text": "Sorry, not large. Medium, please. Medium, large, a.", "turn": 3}
+{"t": 59.774, "wall": "2026-12-17T16:24:10.004", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 61.611, "wall": "2026-12-17T16:24:11.841", "event": "robot_reply", "text": "Medium is fine, no extra shot since you said \"a\" might mean almond milk?"}
+{"t": 61.611, "wall": "2026-12-17T16:24:11.841", "event": "robot_speech_queued", "since_request_s": 4.254}
+{"t": 61.611, "wall": "2026-12-17T16:24:11.841", "event": "response_latency", "seconds": 7.593}
+{"t": 66.453, "wall": "2026-12-17T16:24:13.253", "event": "robot_turn_end"}
+{"t": 74.188, "wall": "2026-12-17T16:26:11.860", "event": "sim_participant_said", "text": "Sorry. No almond. Oat milk. Medium latte, oat milk, vanilla. Thank you.", "heard": "Sorry, no almond but milk. Meeting Larti, oat milk, the miller. Thank you.", "voice": "en_US-kristin-medium", "asr_s": 0.338, "speech_s": 6.664}
+{"t": 77.526, "wall": "2026-12-17T16:26:11.860", "event": "user_utterance", "text": "Sorry, no almond but milk. Meeting Larti, oat milk, the miller. Thank you.", "turn": 4}
+{"t": 80.169, "wall": "2026-12-17T16:26:14.503", "event": "reply_tag", "tag": "HAPPY"}
+{"t": 80.513, "wall": "2026-12-17T16:26:14.847", "event": "robot_speech_queued", "since_request_s": 2.986}
+{"t": 80.513, "wall": "2026-12-17T16:26:14.847", "event": "response_latency", "seconds": 6.325}
+{"t": 81.479, "wall": "2026-12-17T16:26:15.813", "event": "robot_reply", "text": "Great choice! Oat milk latte is coming up right now."}
+{"t": 84.494, "wall": "2026-12-17T16:26:16.832", "event": "robot_turn_end"}
+{"t": 84.562, "wall": "2026-12-17T16:26:16.899", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "confirmation phrase without PLAYFUL tag"}
+{"t": 84.562, "wall": "2026-12-17T16:26:16.899", "event": "session_end", "reason": "order_confirmed", "duration_s": 84.562, "user_turns": 4, "replies_with_tag": 4, "replies_without_tag": 0, "tag_counts": {"APOLOGETIC": 3, "HAPPY": 1}, "time_to_order_confirmed_s": null, "mean_response_latency_s": 7.411696747000178}

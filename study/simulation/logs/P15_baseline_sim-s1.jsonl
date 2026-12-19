@@ -1,0 +1,27 @@
+{"t": 0.0, "wall": "2026-12-17T16:18:17.036", "event": "session_start", "participant": "P15", "condition": "baseline", "session_index": 1, "camera_hint": false, "simulated": true, "card": "B"}
+{"t": 0.0, "wall": "2026-12-17T16:18:17.036", "event": "face_detected"}
+{"t": 0.8, "wall": "2026-12-17T16:18:17.037", "event": "greeting", "text": "Hey there, welcome in! What can I get started for you?"}
+{"t": 4.516, "wall": "2026-12-17T16:18:24.776", "event": "robot_turn_end"}
+{"t": 10.81, "wall": "2026-12-17T16:19:40.364", "event": "sim_participant_said", "text": "Hello, good morning. Before I order, I want to ask, do you have a matcha latte?", "heard": "Hello, good morning. Before I order, I want to ask, do you have a match a latte?", "voice": "en_US-lessac-medium", "asr_s": 0.324, "speech_s": 5.294}
+{"t": 14.134, "wall": "2026-12-17T16:19:40.373", "event": "user_utterance", "text": "Hello, good morning. Before I order, I want to ask, do you have a match a latte?", "turn": 1}
+{"t": 15.546, "wall": "2026-12-17T16:19:41.784", "event": "reply_tag", "tag": "NEUTRAL"}
+{"t": 17.24, "wall": "2026-12-17T16:19:43.478", "event": "robot_reply", "text": "Yes, we have lattes — would you like that with oat milk and vanilla syrup today?"}
+{"t": 17.24, "wall": "2026-12-17T16:19:43.479", "event": "robot_speech_queued", "since_request_s": 3.106}
+{"t": 17.24, "wall": "2026-12-17T16:19:43.479", "event": "response_latency", "seconds": 6.43}
+{"t": 22.36, "wall": "2026-12-17T16:19:44.455", "event": "robot_turn_end"}
+{"t": 29.338, "wall": "2026-12-17T16:21:47.680", "event": "sim_participant_said", "text": "Sorry, I asked about matcha latte, the green tea. Do you have matcha latte, yes or no?", "heard": "Sorry, I asked about a matcha latte. The green tea. Do you have matcha latte? Yes or no?", "voice": "en_US-lessac-medium", "asr_s": 0.599, "speech_s": 5.933}
+{"t": 32.937, "wall": "2026-12-17T16:21:47.681", "event": "user_utterance", "text": "Sorry, I asked about a matcha latte. The green tea. Do you have matcha latte? Yes or no?", "turn": 2}
+{"t": 35.084, "wall": "2026-12-17T16:21:49.828", "event": "reply_tag", "tag": "APOLOGETIC"}
+{"t": 37.165, "wall": "2026-12-17T16:21:51.910", "event": "robot_reply", "text": "We don't make matcha lattes — we can offer oat milk lattes with caramel syrup instead?"}
+{"t": 37.165, "wall": "2026-12-17T16:21:51.910", "event": "robot_speech_queued", "since_request_s": 4.229}
+{"t": 37.166, "wall": "2026-12-17T16:21:51.910", "event": "response_latency", "seconds": 7.828}
+{"t": 42.971, "wall": "2026-12-17T16:21:52.990", "event": "robot_turn_end"}
+{"t": 52.011, "wall": "2026-12-17T16:23:47.914", "event": "sim_participant_said", "text": "Okay, no matcha, thank you. Then I would like a large cappuccino with whole milk, and one extra shot of espresso, please.", "heard": "Okay, no match up, thank you, then I would like a large cappuccino with whole milk and one extra shot of espresso, please.", "voice": "en_US-lessac-medium", "asr_s": 0.382, "speech_s": 7.988}
+{"t": 55.393, "wall": "2026-12-17T16:23:47.914", "event": "user_utterance", "text": "Okay, no match up, thank you, then I would like a large cappuccino with whole milk and one extra shot of espresso, please.", "turn": 3}
+{"t": 57.87, "wall": "2026-12-17T16:23:50.391", "event": "reply_tag", "tag": "PLAYFUL"}
+{"t": 59.732, "wall": "2026-12-17T16:23:52.253", "event": "robot_reply", "text": "A large cappuccino with whole milk and an extra shot — it's being made!"}
+{"t": 59.732, "wall": "2026-12-17T16:23:52.253", "event": "robot_speech_queued", "since_request_s": 4.339}
+{"t": 59.732, "wall": "2026-12-17T16:23:52.253", "event": "response_latency", "seconds": 7.721}
+{"t": 64.596, "wall": "2026-12-17T16:23:53.333", "event": "robot_turn_end"}
+{"t": 64.652, "wall": "2026-12-17T16:23:53.388", "event": "facilitator_stop", "reason": "order_confirmed", "rule": "PLAYFUL tag"}
+{"t": 64.652, "wall": "2026-12-17T16:23:53.388", "event": "session_end", "reason": "order_confirmed", "duration_s": 64.652, "user_turns": 3, "replies_with_tag": 3, "replies_without_tag": 0, "tag_counts": {"NEUTRAL": 1, "APOLOGETIC": 1, "PLAYFUL": 1}, "time_to_order_confirmed_s": 57.87, "mean_response_latency_s": 7.326154634333761}
