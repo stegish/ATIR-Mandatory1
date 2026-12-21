@@ -54,9 +54,8 @@
 
 ## D. Report
 
-- [ ] Completate `report/shared_report_draft.md`: riempite le parti tra [parentesi]
-  con i numeri di `summary.md`. Ricordate che nella parte condivisa i risultati si
-  presentano senza discuterli.
+- [x] Completate `report/report_draft.md` con i numeri di `summary.md` (fatto).
+  Ricordate che nella parte condivisa i risultati si presentano senza discuterli.
 - [ ] Ognuno scrive la sua riflessione individuale seguendo
   `report/individual_reflection_guide.md`.
 - [ ] Verificate le regole del corso sull'uso dell'AI nei report e, se richiesto,

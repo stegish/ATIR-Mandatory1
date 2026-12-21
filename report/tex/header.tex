@@ -14,3 +14,7 @@
 \usepackage{booktabs}
 \captionsetup[table]{position=top}
 \setlength{\parskip}{4pt plus 1pt minus 1pt}
+% Tighter space around section headings (article default: 3.5ex before, 2.3ex after).
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.2ex \@plus -1ex \@minus -.2ex}{1.2ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\makeatother

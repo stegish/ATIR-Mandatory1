@@ -31,9 +31,14 @@ function Para(el)
         pandoc.RawBlock("latex", "\\end{figure}"),
       }
     end
+    img.attributes.width = img.attributes.width or "80%"  -- {width=...} in the draft wins
+    if pandoc.Figure then
+      -- pandoc 3: a caption is a property of a Figure block, not of the image.
+      img.caption = {}
+      return pandoc.Figure({pandoc.Plain({img})}, {pandoc.Plain(cap)})
+    end
     img.caption = cap
     img.title = "fig:"
-    img.attributes.width = img.attributes.width or "80%"  -- {width=...} in the draft wins
     return pandoc.Para({img})
   end
 end

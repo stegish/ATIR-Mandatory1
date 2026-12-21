@@ -1,8 +1,9 @@
 # Simulated study: LLM agents as participants
 
-There was no time to run the study with people, so it was run with **16 simulated
-participants**: independent LLM agents, each playing a different persona, who went
-through the full protocol with the real robot software. A first run with 12 agents
+A test of the study procedure with **16 simulated participants**: independent LLM
+agents, each playing a different persona, who went through the full protocol with the
+real robot software. It is separate from the study with people (P01–P07) reported in
+`report/`: none of the numbers in the report come from it. A first run with 12 agents
 (`pilot_v1/`) served as a pilot. Its problems led to the changes listed below.
 
 > **This is not human-subject data.** Every number derived from it must be reported

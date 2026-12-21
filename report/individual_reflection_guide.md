@@ -64,7 +64,7 @@ nella slide "The Reports". Scrivetela in inglese, come il resto del report.
 
 ## 3. Results discussion: cosa significano i risultati
 
-- Si possono confermare o rifiutare le ipotesi? Ricordate che con N ≈ 12–16 un
+- Si possono confermare o rifiutare le ipotesi? Ricordate che con N = 7 un
   risultato nullo **non** dimostra che l'effetto non esiste.
 - Il manipulation check è riuscito? Se no, i risultati del Godspeed non si possono
   attribuire alle espressioni.
