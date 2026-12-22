@@ -97,12 +97,12 @@ not supported: the face does not change what the robot understands. H4 holds for
 task items and the latency, but not fully for Perceived Safety.
 
 Perceived Safety was the result I did not expect: it was lower with the expressions
-for four participants and equal for three. At first this surprised me, because I
-thought a more human-like robot would feel safer. Looking closer, the drop comes almost
-entirely from one item, *Still–Surprised*, and I think the robot's misunderstandings
-explain much of it. Three participants noticed the robot winking or looking happy
-while it confirmed their wrong order, and an expression at the wrong moment makes an
-error more visible.
+for four participants and equal for three. At first this surprised me, because we
+expected no change (H4) and, if anything, I thought a more human-like robot would feel
+safer. Looking closer, the drop comes almost entirely from one item, *Still–Surprised*, and I
+think the robot's misunderstandings explain much of it. Three participants noticed the
+robot winking or looking happy while it confirmed their wrong order, and an expression
+at the wrong moment makes an error more visible.
 
 With seven participants, no result could be significant after the Holm correction, but
 a non-significant result does not show that there is no effect. The face makes the
